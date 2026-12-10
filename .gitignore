@@ -4,3 +4,4 @@ target/
 node_modules/
 dist/
 docs/results/*DEMO*
+docs/results/*PARTIAL*
