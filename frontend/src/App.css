@@ -174,10 +174,21 @@ button:disabled {
 }
 
 button.secondary {
-  margin-top: 16px;
   background: #fff;
   color: #2459d6;
   border: 1px solid #2459d6;
+}
+
+button.secondary:disabled {
+  background: #fff;
+  color: #9aa5bd;
+  border-color: #9aa5bd;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .error {

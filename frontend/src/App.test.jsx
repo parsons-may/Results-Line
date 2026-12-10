@@ -142,6 +142,20 @@ describe('call screen', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong')
   })
 
+  it('ending the call returns to the opening screen and clears the transcript', async () => {
+    api.verify.mockResolvedValue({ outcome: 'FAILED', message: 'Try again.' })
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    await fillAndVerify(user)
+    await screen.findByText('Try again.')
+    await user.click(screen.getByRole('button', { name: 'End call' }))
+    expect(screen.getByText(/simulated phone line/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Start a call' })).toBeInTheDocument()
+    expect(screen.queryByText('Try again.')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Full name')).not.toBeInTheDocument()
+  })
+
   it('starting a new call resets the transcript', async () => {
     api.verify.mockResolvedValue({ outcome: 'FAILED', message: 'Try again.' })
     const user = userEvent.setup()

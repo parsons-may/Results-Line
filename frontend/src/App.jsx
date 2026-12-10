@@ -48,6 +48,16 @@ export default function App() {
     }
   }
 
+  function endCall() {
+    setSessionId(null)
+    setMessages([])
+    setName('')
+    setDob('')
+    setQuestion('')
+    setError('')
+    setStage('idle')
+  }
+
   async function submitVerify(event) {
     event.preventDefault()
     setBusy(true)
@@ -210,9 +220,14 @@ export default function App() {
 
           {stage === 'ended' && <p className="ended">This call has ended.</p>}
 
-          <button className="secondary" onClick={startCall} disabled={busy}>
-            Start a new call
-          </button>
+          <div className="actions">
+            <button className="secondary" onClick={endCall} disabled={busy}>
+              End call
+            </button>
+            <button className="secondary" onClick={startCall} disabled={busy}>
+              Start a new call
+            </button>
+          </div>
         </>
       )}
     </main>
