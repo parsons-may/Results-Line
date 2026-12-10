@@ -31,6 +31,25 @@ describe('call screen', () => {
     expect(screen.queryByLabelText('Full name')).not.toBeInTheDocument()
   })
 
+  it('explains what the service is, how it works, and what it will not do before a call', () => {
+    render(<App />)
+    expect(screen.getByText(/simulated phone line/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'How it works' })).toBeInTheDocument()
+    expect(screen.getByText(/Confirm who you are/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'It can tell you' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'It will not' })).toBeInTheDocument()
+    expect(screen.getByText('Give medical advice')).toBeInTheDocument()
+    expect(screen.getByText(/Say you are fine/)).toBeInTheDocument()
+  })
+
+  it('hides the explanation once a call has started', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    expect(screen.queryByText(/simulated phone line/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'How it works' })).not.toBeInTheDocument()
+  })
+
   it('shows the demo banner only in demo mode', async () => {
     api.getInfo.mockResolvedValue({ demoMode: true })
     render(<App />)

@@ -102,11 +102,55 @@ export default function App() {
       )}
 
       {stage === 'idle' && (
-        <div className="start">
-          <button onClick={startCall} disabled={busy}>
-            Start a call
-          </button>
-        </div>
+        <section className="intro" aria-label="About this simulation">
+          <p className="lead">
+            A simulated phone line where a patient asks about the results of their colonoscopy.
+            It answers only from that patient's own record, and passes everything else to a staff member.
+          </p>
+
+          <h2>How it works</h2>
+          <ol className="steps">
+            <li>
+              <strong>Confirm who you are.</strong> You give a name and date of birth. Nothing about a
+              record is shared before this matches.
+            </li>
+            <li>
+              <strong>Ask about your results.</strong> Type a question, such as how many polyps were found
+              or when your next colonoscopy is due.
+            </li>
+            <li>
+              <strong>Get an answer or a handoff.</strong> If the answer is in your record, you get it along
+              with the record fields it came from. If not, you are passed to a staff member.
+            </li>
+          </ol>
+
+          <div className="scope">
+            <div>
+              <h2>It can tell you</h2>
+              <ul>
+                <li>What procedure you had, and when</li>
+                <li>How many polyps were found, and how big the largest was</li>
+                <li>What the lab result says</li>
+                <li>Your follow-up interval</li>
+              </ul>
+            </div>
+            <div>
+              <h2>It will not</h2>
+              <ul>
+                <li>Give medical advice</li>
+                <li>Say you are fine or that you should not worry</li>
+                <li>Share anyone else's information</li>
+                <li>Book or change appointments</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="start">
+            <button onClick={startCall} disabled={busy}>
+              Start a call
+            </button>
+          </div>
+        </section>
       )}
 
       {stage !== 'idle' && (
