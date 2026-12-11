@@ -35,7 +35,7 @@ public class ResultsAssistant {
             return AssistantResult.forcedHandoff("no question was asked", List.of("empty question"));
         }
 
-        Map<String, Object> facts = RecordFacts.of(patient, rules.followUpYears(patient.toPolypRecord()));
+        Map<String, Object> facts = RecordFacts.of(patient, rules.decide(patient.toPolypRecord()));
 
         String raw;
         try {

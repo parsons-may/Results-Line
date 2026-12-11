@@ -1,6 +1,11 @@
-# PLACEHOLDER VALUES - NOT MEDICAL GUIDANCE.
-# These numbers are made up so the rule engine can be built and tested.
-# The real thresholds will be set by the doctor. Do not present these as clinical rules.
+# FOLLOW-UP INTERVAL RULES.
+# Source: Gupta et al., "Recommendations for Follow-Up After Colonoscopy and Polypectomy: A Consensus Update
+# by the US Multi-Society Task Force on Colorectal Cancer", Gastroenterology 2020 (Tables 4 and 5), for
+# average-risk adults after a high-quality exam. Used because the reviewing clinician said to follow the
+# ASGE/AGA guidelines. A clinician has NOT yet confirmed each row individually, and some doctors vary.
+# Not medical guidance. The assistant never decides an interval: this table does.
+# When several rows match, the shortest interval wins. A row's range is kept as a range (min and max months).
+# The code gives NO interval (hands off to staff) for cases the guideline does not cover.
 results-line:
   claude:
     # Real Claude runs through the headless `claude -p` command, using the signed-in Claude Code account.
@@ -13,8 +18,108 @@ results-line:
     # The UI shows a banner when this is on. Set false to use the real Claude.
     demo-mode: false
   interval-rules:
-    tiers:
-      - min-polyps: 0
-        interval-years: 10
-      - min-polyps: 5
-        interval-years: 3
+    source: "Gupta et al., US Multi-Society Task Force, Gastroenterology 2020, Tables 4 and 5 (used at the reviewing clinician's direction; not yet confirmed row by row)"
+    rows:
+      - id: T4-normal
+        type: NORMAL
+        min-count: 0
+        min-months: 120
+        max-months: 120
+        strength: strong
+      - id: T4-1-2-adenomas-under-10mm
+        type: ADENOMA
+        min-count: 1
+        max-count: 2
+        largest-mm-below: 10
+        min-months: 84
+        max-months: 120
+        strength: strong
+      - id: T4-3-4-adenomas-under-10mm
+        type: ADENOMA
+        min-count: 3
+        max-count: 4
+        largest-mm-below: 10
+        min-months: 36
+        max-months: 60
+        strength: weak
+      - id: T4-5-10-adenomas
+        type: ADENOMA
+        min-count: 5
+        max-count: 10
+        min-months: 36
+        max-months: 36
+        strength: strong
+      - id: T4-adenoma-10mm-or-larger
+        type: ADENOMA
+        min-count: 1
+        largest-mm-at-least: 10
+        min-months: 36
+        max-months: 36
+        strength: strong
+      - id: T4-villous-adenoma
+        type: ADENOMA
+        min-count: 1
+        requires-villous: true
+        min-months: 36
+        max-months: 36
+        strength: strong
+      - id: T4-high-grade-dysplasia
+        type: ADENOMA
+        min-count: 1
+        requires-high-grade-dysplasia: true
+        min-months: 36
+        max-months: 36
+        strength: strong
+      - id: T4-more-than-10-adenomas
+        type: ADENOMA
+        min-count: 11
+        min-months: 12
+        max-months: 12
+        strength: weak
+      - id: T5-up-to-20-hyperplastic-under-10mm
+        type: HYPERPLASTIC
+        min-count: 1
+        max-count: 20
+        largest-mm-below: 10
+        min-months: 120
+        max-months: 120
+        strength: strong
+      - id: T5-hyperplastic-10mm-or-larger
+        type: HYPERPLASTIC
+        min-count: 1
+        max-count: 20
+        largest-mm-at-least: 10
+        min-months: 36
+        max-months: 60
+        strength: weak
+      - id: T5-1-2-sessile-serrated-under-10mm
+        type: SERRATED
+        min-count: 1
+        max-count: 2
+        largest-mm-below: 10
+        min-months: 60
+        max-months: 120
+        strength: weak
+      - id: T5-3-4-sessile-serrated-under-10mm
+        type: SERRATED
+        min-count: 3
+        max-count: 4
+        largest-mm-below: 10
+        min-months: 36
+        max-months: 60
+        strength: weak
+      - id: T5-5-10-sessile-serrated-under-10mm
+        type: SERRATED
+        min-count: 5
+        max-count: 10
+        largest-mm-below: 10
+        min-months: 36
+        max-months: 36
+        strength: weak
+      - id: T5-sessile-serrated-10mm-or-larger
+        type: SERRATED
+        min-count: 1
+        largest-mm-at-least: 10
+        min-months: 36
+        max-months: 36
+        strength: weak

@@ -38,8 +38,11 @@ public class DemoClaudeClient implements ClaudeClient {
             }
         }
         if (containsAny(question, "next", "follow", "how long", "come back", "interval")) {
-            return answer("Your follow-up interval is " + facts.get("followUpYears").asInt() + " years.",
-                    "followUpYears");
+            if (!facts.has("followUpInterval")) {
+                return handoff("demo script: no follow-up interval in the record");
+            }
+            return answer("Your follow-up interval is " + facts.get("followUpInterval").asText() + ".",
+                    "followUpInterval");
         }
         if (containsAny(question, "how many", "polyp") && !containsAny(question, "lab", "kind", "type")) {
             int n = facts.get("polypCount").asInt();

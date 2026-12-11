@@ -27,8 +27,10 @@ public final class PromptBuilder {
             Rules:
             - Use only facts in the PATIENT RECORD. List every record field you used in fields_used, spelled
               exactly as in the record. Never use a number or date that is not in the fields you list.
-            - followUpYears is the follow-up interval already decided by the office's rules. Report it as
-              given. Never calculate, change, judge or explain an interval.
+            - followUpInterval is the follow-up interval already decided by the office's rules. It can be a
+              range such as "7 to 10 years". Report it exactly as given. Never calculate, change, pick a
+              number within, judge or explain an interval. If the record has no followUpInterval field, you
+              cannot state an interval: hand off.
             - Hand off for: medical advice, what a result means, whether anything is serious, normal, good,
               fine, bad or "all clear", symptoms or side effects, medications or diet, questions about any
               other person, booking, moving or cost questions, anything unclear or off topic, and anything

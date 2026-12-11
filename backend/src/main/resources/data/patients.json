@@ -14,7 +14,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P002",
@@ -31,7 +34,10 @@
     "hyperplasticPolypCount": 1,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P003",
@@ -48,7 +54,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P004",
@@ -65,7 +74,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P005",
@@ -82,7 +94,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P006",
@@ -99,7 +114,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P007",
@@ -116,7 +134,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P008",
@@ -133,7 +154,10 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": true,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   },
   {
     "patientId": "P009",
@@ -150,6 +174,9 @@
     "hyperplasticPolypCount": 0,
     "hasVillousFeatures": false,
     "hasHighGradeDysplasia": false,
-    "bowelPrepAdequate": true
+    "bowelPrepAdequate": true,
+    "hasFamilyHistoryOfColonCancer": false,
+    "hasInflammatoryBowelDisease": false,
+    "hasSerratedPolyposisOrHereditarySyndrome": false
   }
 ]

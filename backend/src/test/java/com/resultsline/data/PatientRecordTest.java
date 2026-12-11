@@ -11,7 +11,7 @@ class PatientRecordTest {
     private static PatientRecord record(int polyps, int adenomas, int serrated, int hyperplastic, String pathology) {
         return new PatientRecord("PX", "Test Person", LocalDate.of(1960, 1, 1), "555-0100", "colonoscopy",
                 LocalDate.of(2026, 10, 13), polyps, polyps == 0 ? 0 : 5, pathology,
-                adenomas, serrated, hyperplastic, false, false, true);
+                adenomas, serrated, hyperplastic, false, false, true, false, false, false);
     }
 
     @Test

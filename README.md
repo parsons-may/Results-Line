@@ -16,7 +16,7 @@ Patients often call a busy office for simple result questions. An automated line
 
 | Piece | Status |
 |---|---|
-| Rule engine for follow-up intervals (configurable, unit tested) | Built. Thresholds are **placeholders**, not medical guidance |
+| Rule engine for follow-up intervals (configurable, unit tested) | Built. Rows come from the 2020 US Multi-Society Task Force guideline (Gupta et al.), used at the reviewing clinician's direction. **Not yet confirmed row by row by a clinician**, and not medical guidance |
 | Synthetic records (9) and labeled caller questions (45) | Built |
 | Identity check (name and date of birth, locks after 3 failed tries) | Built |
 | Claude answer/refuse logic with a reply validator | Built, tested with a scripted demo client |
@@ -24,7 +24,7 @@ Patients often call a busy office for simple result questions. An automated line
 | Evaluation harness | Built and tested |
 | CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built, passing on GitHub |
 | **Evaluation against real Claude** | **Not yet run** |
-| Real interval thresholds from a doctor | Planned. Questions sent for review |
+| Clinician confirmation of each interval row | Planned. A short list of open questions is going to the reviewing doctor |
 | Doctor and nurse review of the 45 labeled questions | Planned. Waiting for replies |
 | Voice | Planned only if time allows |
 
@@ -88,4 +88,4 @@ cd frontend && npm test    # 10 tests
 
 ## Limits
 
-Placeholder interval thresholds, synthetic data only, no real phone line, no EHR integration, and a basic UI. What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
+Interval rules follow a published guideline but are not yet confirmed row by row by a clinician (and the guideline excludes family history, IBD, serrated polyposis and cancer, which this project hands off to staff), synthetic data only, no real phone line, no EHR integration, and a basic UI. What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).

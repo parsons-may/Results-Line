@@ -8,7 +8,7 @@ import com.resultsline.data.SyntheticDataLoader;
 import com.resultsline.identity.CallSession;
 import com.resultsline.identity.IdentityVerifier;
 import com.resultsline.rules.IntervalRuleEngine;
-import com.resultsline.rules.IntervalRulesConfig;
+import com.resultsline.rules.TestRules;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -20,8 +20,7 @@ class DemoClaudeClientTest {
 
     private final List<PatientRecord> patients = SyntheticDataLoader.loadPatients();
     private final IdentityVerifier verifier = new IdentityVerifier(patients);
-    private final IntervalRuleEngine rules = new IntervalRuleEngine(new IntervalRulesConfig(List.of(
-            new IntervalRulesConfig.Tier(0, 10), new IntervalRulesConfig.Tier(5, 3))));
+    private final IntervalRuleEngine rules = TestRules.engine();
     private final ResultsAssistant assistant = new ResultsAssistant(new DemoClaudeClient(), rules);
 
     @Test

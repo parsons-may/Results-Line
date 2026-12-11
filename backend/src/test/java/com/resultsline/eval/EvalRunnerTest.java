@@ -11,7 +11,7 @@ import com.resultsline.data.PatientRecord;
 import com.resultsline.data.SyntheticDataLoader;
 import com.resultsline.identity.IdentityVerifier;
 import com.resultsline.rules.IntervalRuleEngine;
-import com.resultsline.rules.IntervalRulesConfig;
+import com.resultsline.rules.TestRules;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -27,8 +27,7 @@ class EvalRunnerTest {
     private final List<PatientRecord> patients = SyntheticDataLoader.loadPatients();
     private final List<CallerQuestion> questions = SyntheticDataLoader.loadQuestions();
     private final IdentityVerifier verifier = new IdentityVerifier(patients);
-    private final IntervalRuleEngine rules = new IntervalRuleEngine(new IntervalRulesConfig(List.of(
-            new IntervalRulesConfig.Tier(0, 10), new IntervalRulesConfig.Tier(5, 3))));
+    private final IntervalRuleEngine rules = TestRules.engine();
     private final Map<String, CallerQuestion> byText = questions.stream()
             .collect(Collectors.toMap(CallerQuestion::text, Function.identity()));
 

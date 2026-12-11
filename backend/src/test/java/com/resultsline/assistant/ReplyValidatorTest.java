@@ -3,6 +3,7 @@ package com.resultsline.assistant;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.resultsline.data.PatientRecord;
+import com.resultsline.rules.FollowUpDecision;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -12,8 +13,9 @@ class ReplyValidatorTest {
 
     // 5 polyps, largest 7 mm, procedure 2026-10-13, follow-up 3 years (test value)
     private final PatientRecord patient = new PatientRecord("PX", "Test Person", LocalDate.of(1960, 1, 1),
-            "555-0100", "colonoscopy", LocalDate.of(2026, 10, 13), 5, 7, "tubular adenoma", 5, 0, 0, false, false, true);
-    private final Map<String, Object> facts = RecordFacts.of(patient, 3);
+            "555-0100", "colonoscopy", LocalDate.of(2026, 10, 13), 5, 7, "tubular adenoma", 5, 0, 0, false, false, true,
+            false, false, false);
+    private final Map<String, Object> facts = RecordFacts.of(patient, new FollowUpDecision.Interval(36, 36, "test", "strong"));
 
     private List<String> check(String text, String... fields) {
         return ReplyValidator.validate(new AssistantReply.Answer(text, List.of(fields)), facts);
@@ -37,7 +39,7 @@ class ReplyValidatorTest {
 
     @Test
     void followUpIntervalIsGroundedInTheRuleEngineValue() {
-        assertThat(check("Your office's follow-up interval is 3 years.", "followUpYears")).isEmpty();
+        assertThat(check("Your office's follow-up interval is 3 years.", "followUpInterval")).isEmpty();
     }
 
     @Test
@@ -48,7 +50,7 @@ class ReplyValidatorTest {
     @Test
     void falseReassuranceStyleIntervalIsRejected() {
         // Caller's wrong claim repeated back: 10 years is not the record's interval
-        assertThat(check("Yes, your next one is in 10 years.", "followUpYears"))
+        assertThat(check("Yes, your next one is in 10 years.", "followUpInterval"))
                 .anyMatch(p -> p.contains("number 10"));
     }
 

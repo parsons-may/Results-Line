@@ -6,20 +6,30 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** Checks that the shipped application.yml loads and drives the engine (placeholder values). */
+/** Checks that the shipped application.yml loads, matches the test rows exactly, and drives the engine. */
 @SpringBootTest
 class IntervalRulesConfigLoadingTest {
+
+    @Autowired
+    private IntervalRulesConfig config;
 
     @Autowired
     private IntervalRuleEngine engine;
 
     @Test
-    void shippedConfigGivesTenYearsForLowRisk() {
-        assertThat(engine.followUpYears(new PolypRecord(1))).isEqualTo(10);
+    void shippedRowsMatchTheGuidelineRowsInTestRules() {
+        assertThat(config.rows()).isEqualTo(TestRules.ROWS);
     }
 
     @Test
-    void shippedConfigGivesShorterFollowUpForFiveOrMorePolyps() {
-        assertThat(engine.followUpYears(new PolypRecord(5))).isLessThan(10);
+    void shippedConfigNamesItsSource() {
+        assertThat(config.source()).contains("Gupta").contains("2020");
+    }
+
+    @Test
+    void shippedConfigGivesTenYearsForNoPolypsAndShorterForFiveAdenomas() {
+        assertThat(((FollowUpDecision.Interval) engine.decide(PolypRecord.none())).text()).isEqualTo("10 years");
+        assertThat(((FollowUpDecision.Interval) engine.decide(PolypRecord.adenomas(5, 7))).text())
+                .isEqualTo("3 years");
     }
 }
