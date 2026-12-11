@@ -12,7 +12,7 @@ class ReplyValidatorTest {
 
     // 5 polyps, largest 7 mm, procedure 2026-10-13, follow-up 3 years (test value)
     private final PatientRecord patient = new PatientRecord("PX", "Test Person", LocalDate.of(1960, 1, 1),
-            "555-0100", "colonoscopy", LocalDate.of(2026, 10, 13), 5, 7, "tubular adenoma");
+            "555-0100", "colonoscopy", LocalDate.of(2026, 10, 13), 5, 7, "tubular adenoma", 5, 0, 0, false, false, true);
     private final Map<String, Object> facts = RecordFacts.of(patient, 3);
 
     private List<String> check(String text, String... fields) {

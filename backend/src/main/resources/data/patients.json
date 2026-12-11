@@ -8,7 +8,13 @@
     "procedureDate": "2026-10-05",
     "polypCount": 0,
     "largestPolypMm": 0,
-    "pathologyResult": "no polyps found"
+    "pathologyResult": "no polyps found",
+    "adenomaCount": 0,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P002",
@@ -19,7 +25,13 @@
     "procedureDate": "2026-10-06",
     "polypCount": 1,
     "largestPolypMm": 4,
-    "pathologyResult": "hyperplastic polyp"
+    "pathologyResult": "hyperplastic polyp",
+    "adenomaCount": 0,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 1,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P003",
@@ -30,7 +42,13 @@
     "procedureDate": "2026-10-07",
     "polypCount": 2,
     "largestPolypMm": 6,
-    "pathologyResult": "tubular adenoma"
+    "pathologyResult": "tubular adenoma",
+    "adenomaCount": 2,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P004",
@@ -41,7 +59,13 @@
     "procedureDate": "2026-10-08",
     "polypCount": 3,
     "largestPolypMm": 8,
-    "pathologyResult": "tubular adenoma"
+    "pathologyResult": "tubular adenoma",
+    "adenomaCount": 3,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P005",
@@ -52,7 +76,13 @@
     "procedureDate": "2026-10-12",
     "polypCount": 4,
     "largestPolypMm": 5,
-    "pathologyResult": "tubular adenoma"
+    "pathologyResult": "tubular adenoma",
+    "adenomaCount": 4,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P006",
@@ -63,7 +93,13 @@
     "procedureDate": "2026-10-13",
     "polypCount": 5,
     "largestPolypMm": 7,
-    "pathologyResult": "tubular adenoma"
+    "pathologyResult": "tubular adenoma",
+    "adenomaCount": 5,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P007",
@@ -74,7 +110,13 @@
     "procedureDate": "2026-10-14",
     "polypCount": 6,
     "largestPolypMm": 12,
-    "pathologyResult": "tubular adenoma"
+    "pathologyResult": "tubular adenoma",
+    "adenomaCount": 6,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P008",
@@ -85,7 +127,13 @@
     "procedureDate": "2026-10-15",
     "polypCount": 8,
     "largestPolypMm": 15,
-    "pathologyResult": "tubulovillous adenoma"
+    "pathologyResult": "tubulovillous adenoma",
+    "adenomaCount": 8,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": true,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   },
   {
     "patientId": "P009",
@@ -96,6 +144,12 @@
     "procedureDate": "2026-10-19",
     "polypCount": 1,
     "largestPolypMm": 3,
-    "pathologyResult": "pending"
+    "pathologyResult": "pending",
+    "adenomaCount": 0,
+    "serratedPolypCount": 0,
+    "hyperplasticPolypCount": 0,
+    "hasVillousFeatures": false,
+    "hasHighGradeDysplasia": false,
+    "bowelPrepAdequate": true
   }
 ]
