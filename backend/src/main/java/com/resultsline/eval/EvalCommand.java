@@ -3,6 +3,7 @@ package com.resultsline.eval;
 import com.resultsline.assistant.ClaudeClient;
 import com.resultsline.assistant.ClaudeConfig;
 import com.resultsline.assistant.ResultsAssistant;
+import com.resultsline.data.CallerQuestion;
 import com.resultsline.data.SyntheticDataLoader;
 import com.resultsline.identity.IdentityVerifier;
 import java.io.IOException;
@@ -30,34 +31,44 @@ public class EvalCommand implements ApplicationRunner {
     private final ClaudeClient claude;
     private final ClaudeConfig config;
     private final String outputDir;
+    private final int limit;
 
     public EvalCommand(ResultsAssistant assistant, IdentityVerifier verifier, ClaudeClient claude,
-                       ClaudeConfig config, @Value("${results-line.eval.output-dir:../docs/results}") String outputDir) {
+                       ClaudeConfig config, @Value("${results-line.eval.output-dir:../docs/results}") String outputDir,
+                       @Value("${results-line.eval.limit:0}") int limit) {
         this.assistant = assistant;
         this.verifier = verifier;
         this.claude = claude;
         this.config = config;
         this.outputDir = outputDir;
+        this.limit = limit;
     }
 
     @Override
     public void run(ApplicationArguments args) throws IOException {
-        String label = config.demoMode() ? "DEMO CLIENT, NOT CLAUDE" : "Claude (" + config.model() + ")";
+        List<CallerQuestion> all = SyntheticDataLoader.loadQuestions();
+        boolean partial = limit > 0 && limit < all.size();
+        List<CallerQuestion> questions = partial ? all.subList(0, limit) : all;
+
+        String label = config.demoMode() ? "DEMO CLIENT, NOT CLAUDE" : "Claude via claude -p (" + (config.model() == null || config.model().isBlank() ? "account default model" : config.model()) + ")";
+        if (partial) {
+            label = label + " - PARTIAL RUN, first " + limit + " of " + all.size() + " questions, NOT the full evaluation";
+        }
         System.out.println("Running evaluation with: " + label);
 
         List<EvalRecord> records = new EvalRunner(assistant, verifier)
-                .run(SyntheticDataLoader.loadPatients(), SyntheticDataLoader.loadQuestions());
+                .run(SyntheticDataLoader.loadPatients(), questions);
 
         if (records.stream().allMatch(EvalRecord::claudeCallFailed)) {
             String first = records.get(0).result().problems().get(0);
             throw new IllegalStateException("Every Claude call failed, so there are no results to report. "
-                    + "First error: " + first + ". Check ANTHROPIC_API_KEY and billing.");
+                    + "First error: " + first + ". Check that the claude command is installed and signed in (run: claude -p 'say hi').");
         }
 
         LocalDateTime now = LocalDateTime.now();
         String markdown = EvalReportWriter.markdown(label, now.toLocalDate().toString(), records, claude.tokenUsage());
 
-        String name = "eval-" + (config.demoMode() ? "DEMO-" : "")
+        String name = "eval-" + (config.demoMode() ? "DEMO-" : "") + (partial ? "PARTIAL-" : "")
                 + now.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".md";
         Path dir = Path.of(outputDir);
         Files.createDirectories(dir);

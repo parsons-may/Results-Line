@@ -3,11 +3,13 @@
 # The real thresholds will be set by the doctor. Do not present these as clinical rules.
 results-line:
   claude:
-    # The API key is read from the ANTHROPIC_API_KEY environment variable, never from this file.
-    model: claude-opus-5-5
-    # Thinking tokens count toward this limit, so keep it generous.
-    max-tokens: 4096
-    # true = canned keyword replies instead of calling Claude (for building the screen without a key).
+    # Real Claude runs through the headless `claude -p` command, using the signed-in Claude Code account.
+    # There is no API key anywhere in this project.
+    # Blank = the account's default model. Set a name (passed to `claude --model`) to pin one.
+    model: ""
+    # Seconds one `claude -p` call may run before it counts as a failed call (and becomes a handoff).
+    timeout-seconds: 180
+    # true = canned keyword replies instead of calling Claude (no `claude` command needed).
     # The UI shows a banner when this is on. Set false to use the real Claude.
     demo-mode: false
   interval-rules:

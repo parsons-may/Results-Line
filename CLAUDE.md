@@ -13,12 +13,12 @@ This is a portfolio project for a Software Engineer I role (healthcare / medtech
 5. **Identity check first.** No record information is given before the caller is verified.
 6. **No medical advice** beyond the patient's own result. Refuse and hand off.
 7. **False reassurance is the key failure.** Telling a patient they're fine when they're not must be counted and reported on its own line in the evaluation, never averaged away.
-8. **No secrets in git.** API keys go in environment variables, never in the repo. Use a `.env.example` with placeholder names.
+8. **No secrets in git, and no API key at all.** The project never reads `ANTHROPIC_API_KEY`. Real Claude calls go through the headless `claude -p` command using the signed-in Claude Code account (course rule). Tests run with no model (fakes and demo mode). No credentials in the repo or its history.
 9. **Honest docs.** README says "built" only for things that run. Anything planned says "planned". Log changes of plan and things that broke in `FRICTIONAL.md` with dates.
 
 ## Stack
 
-Spring Boot (Java) backend, React frontend, Claude API for answers, Docker Compose for local runs, GitHub Actions CI running the tests on every commit. Text call simulation in the browser first; voice only if time allows.
+Spring Boot (Java) backend, React frontend, headless `claude -p` for answers (no API key), Docker Compose for local runs, GitHub Actions CI running the tests on every commit. Text call simulation in the browser first; voice only if time allows.
 
 ## Scope
 

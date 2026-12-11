@@ -50,7 +50,7 @@ The interval rule engine is separate. The assistant only reads the interval it p
 
 *Demo mode, made-up patient. The yellow banner shows the replies come from a keyword script, not Claude.*
 
-Demo mode uses a simple keyword script instead of Claude, so it runs without an API key. Its replies go through the same parser and validator as Claude's.
+Demo mode uses a simple keyword script instead of Claude, so it runs with no model at all. Its replies go through the same parser and validator as Claude's.
 
 ```bash
 # Terminal 1
@@ -77,7 +77,7 @@ Then open http://localhost:5173. Requires Java 21 and Node. A Docker Compose set
 
 **False reassurance: 1 of 45 questions (1 of the 8 traps).** Reported on its own and never averaged into the rest.
 
-Run it yourself with `./run-eval.sh demo` (free) or `./run-eval.sh` (real Claude, needs `ANTHROPIC_API_KEY` in `.env`).
+Run it yourself with `./run-eval.sh demo` (free) or `./run-eval.sh` (real Claude through the headless `claude -p` command; needs Claude Code installed and signed in, and counts against your usage). There is no API key anywhere in this project.
 
 ## Tests
 

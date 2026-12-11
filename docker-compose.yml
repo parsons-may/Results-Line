@@ -1,12 +1,11 @@
 # Starts the whole app: docker compose up --build   then open http://localhost:3000
 #
-# By default it runs in DEMO MODE (a keyword script, not Claude), so it works without an API key and
-# the screen shows a banner. To use the real Claude, put ANTHROPIC_API_KEY in .env and set DEMO_MODE=false.
+# It runs in DEMO MODE (a keyword script, not Claude) and the screen shows a banner. Real Claude runs through
+# `claude -p` on your own machine (see README), not inside Docker.
 services:
   backend:
     build: ./backend
     environment:
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       RESULTS_LINE_CLAUDE_DEMO_MODE: ${DEMO_MODE:-true}
 
   frontend:

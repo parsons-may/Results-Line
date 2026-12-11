@@ -1,26 +1,32 @@
 #!/usr/bin/env bash
 # Runs the evaluation and writes a results file under docs/results/.
-#   ./run-eval.sh        real Claude. Needs ANTHROPIC_API_KEY in .env. Makes paid API calls.
+#   ./run-eval.sh        real Claude through `claude -p` (must be installed and signed in). Counts against your usage.
+#   ./run-eval.sh --limit 5   only the first 5 questions (a check, labeled PARTIAL, git-ignored). Works with demo too.
 #   ./run-eval.sh demo   the demo keyword script (free). Results are labeled DEMO and git-ignored.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [ "${1:-}" = "demo" ]; then
+DEMO_ARG=""
+LIMIT=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    demo) DEMO_ARG=demo ;;
+    --limit) LIMIT="${2:?--limit needs a number}"; shift ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
+
+if [ "$DEMO_ARG" = "demo" ]; then
   DEMO=true
 else
   DEMO=false
-  if [ -f .env ]; then
-    set -a
-    # shellcheck disable=SC1091
-    source .env
-    set +a
-  fi
-  if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-    echo "ANTHROPIC_API_KEY is not set. Put it in .env, or run './run-eval.sh demo' for the free demo client." >&2
+  if ! command -v claude >/dev/null 2>&1; then
+    echo "The 'claude' command was not found. Install and sign in to Claude Code, or run './run-eval.sh demo'." >&2
     exit 1
   fi
 fi
 
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 cd backend
-mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
+mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --results-line.eval.limit=${LIMIT} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
