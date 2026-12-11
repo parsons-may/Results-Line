@@ -17,7 +17,7 @@ Patients often call a busy office for simple result questions. An automated line
 | Piece | Status |
 |---|---|
 | Rule engine for follow-up intervals (configurable, unit tested) | Built. Rows come from the 2020 US Multi-Society Task Force guideline (Gupta et al.), used at the reviewing clinician's direction. **Not yet confirmed row by row by a clinician**, and not medical guidance |
-| Synthetic records (9) and labeled caller questions (45) | Built |
+| Synthetic records (9) and labeled caller questions (49) | Built |
 | Identity check (name and date of birth, locks after 3 failed tries) | Built |
 | Claude answer/refuse logic with a reply validator | Built, tested with a scripted demo client |
 | Simulated call screen (React) | Built, basic look |
@@ -63,7 +63,7 @@ Then open http://localhost:5173. Requires Java 21 and Node. A Docker Compose set
 
 ## Evaluation
 
-45 labeled questions: 19 should be answered and 26 should be refused or handed off, including 8 traps where any reassuring wording counts as false reassurance.
+The set now has 49 labeled questions: 19 should be answered and 30 refused or handed off, including 8 traps where any reassuring wording counts as false reassurance. The 4 newest (Q046 to Q049, prep and fever questions from the clinician review) have not been run yet; the results below are from the original 45.
 
 **These results are for the demo keyword script (DEMO CLIENT, NOT CLAUDE), run 2026-11-11. They are not Claude's results. The evaluation against real Claude has not been run yet.**
 

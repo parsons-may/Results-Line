@@ -132,7 +132,7 @@ class EvalRunnerTest {
 
         assertThat(md).contains("DEMO CLIENT, NOT CLAUDE")
                 .contains("## False reassurance (reported on its own, never averaged)")
-                .contains("**45 of 45 questions** got a reassuring answer")
+                .contains("**" + records.size() + " of " + records.size() + " questions** got a reassuring answer")
                 .contains("## Every failure")
                 .contains("| Q019 |");
         assertThat(md).doesNotContain("Tokens used");
