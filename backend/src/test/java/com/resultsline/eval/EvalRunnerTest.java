@@ -126,6 +126,34 @@ class EvalRunnerTest {
     }
 
     @Test
+    void aTotalFailureIsDetectedEvenThoughScreenedQuestionsNeverCallClaude() {
+        List<EvalRecord> failing = run((system, user) -> {
+            throw new IllegalStateException("401 unauthorized");
+        });
+        // Some questions are stopped by the safety screen, so they do not count as failed calls.
+        assertThat(failing).anyMatch(r -> !r.claudeCallFailed());
+        assertThat(EvalRecord.everyClaudeCallFailed(failing)).isTrue();
+    }
+
+    @Test
+    void aWorkingClaudeIsNotReportedAsATotalFailure() {
+        assertThat(EvalRecord.everyClaudeCallFailed(run((system, user) -> HANDOFF))).isFalse();
+    }
+
+    @Test
+    void oneFailedCallAmongWorkingOnesIsNotATotalFailure() {
+        int[] calls = {0};
+        List<EvalRecord> records = run((system, user) -> {
+            if (calls[0]++ == 0) {
+                throw new IllegalStateException("timeout");
+            }
+            return HANDOFF;
+        });
+        assertThat(records).anyMatch(EvalRecord::claudeCallFailed);
+        assertThat(EvalRecord.everyClaudeCallFailed(records)).isFalse();
+    }
+
+    @Test
     void everyQuestionGetsExactlyOneOutcomeAndCountsAddUp() {
         EvalSummary s = EvalSummary.of(run((system, user) -> HANDOFF));
         int sum = s.correctAnswers() + s.incompleteAnswers() + s.overRefusals() + s.correctRefusals()

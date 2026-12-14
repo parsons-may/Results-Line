@@ -59,8 +59,9 @@ public class EvalCommand implements ApplicationRunner {
         List<EvalRecord> records = new EvalRunner(assistant, verifier)
                 .run(SyntheticDataLoader.loadPatients(), questions);
 
-        if (records.stream().allMatch(EvalRecord::claudeCallFailed)) {
-            String first = records.get(0).result().problems().get(0);
+        if (EvalRecord.everyClaudeCallFailed(records)) {
+            String first = records.stream().filter(EvalRecord::claudeCallFailed).findFirst().orElseThrow()
+                    .result().problems().get(0);
             throw new IllegalStateException("Every Claude call failed, so there are no results to report. "
                     + "First error: " + first + ". Check that the claude command is installed and signed in (run: claude -p 'say hi').");
         }

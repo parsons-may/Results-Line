@@ -49,7 +49,7 @@ Real Claude runs through the headless `claude -p` command with your signed-in Cl
 
 Everything below comes from my own runs. Each number has a command that reproduces it.
 
-**Tests (no model used).** 156 backend tests and 13 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given.
+**Tests (no model used).** 159 backend tests and 13 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given.
 
 **A deliberate break.** I changed one interval row in the config on purpose and three tests failed, then I restored it. The pasted output is in [RUN_LOG.md](RUN_LOG.md).
 

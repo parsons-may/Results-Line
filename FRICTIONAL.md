@@ -124,3 +124,7 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **Fix:** the report's Limits section still said "placeholder interval rules". I changed the report writer, and edited that one line by hand in this run's report. The 2026-12-10 report is unchanged.
 
 **Limits:** one run, 51 questions, and replies vary from run to run. Reassurance detection is a word list. The new rules and the question labels have not been confirmed by a clinician. This does not show the assistant is clinically safe.
+
+## 2026-12-14 (third entry)
+
+**Bug I caused and then fixed:** the evaluation is meant to stop with "Every Claude call failed" when no call works (for example an expired sign-in). My safety screen broke that check: the questions it handles never call Claude, so they never count as failed, and a total failure would have produced a report full of forced handoffs and no error. Found while writing the human card. Fixed by ignoring screened questions in the check, with 3 new tests (159 backend tests pass). Tested with fake replies only; I did not run it with a real broken sign-in.
