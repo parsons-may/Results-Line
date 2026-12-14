@@ -2,55 +2,32 @@
 
 [![CI](https://github.com/parsons-may/Results-Line/actions/workflows/ci.yml/badge.svg)](https://github.com/parsons-may/Results-Line/actions/workflows/ci.yml)
 
-A simulated phone assistant for a healthcare setting. A caller asks about their GI procedure (polyp) results. The assistant answers using only that caller's verified record and hands everything else to staff. It is a text simulation in the browser, not a real phone line.
-
 **All data is synthetic. This is a student project, not a clinical tool.**
 
-## Why
+## 1. What it is
 
-Patients often call a busy office for simple result questions. An automated line could help, but a wrong answer can do harm, especially telling someone they are fine when they are not. This project is about answering only what is safe to answer from the record, refusing the rest, and measuring that honestly.
+A simulated phone assistant for a GI office. A caller asks about their procedure (polyp) results. The assistant checks who they are, answers only from that caller's verified record and cites the record fields it used, and hands everything else to staff. It is a text simulation in the browser, not a real phone line.
 
-## Status
-
-*Last updated 2026-12-08. This README changes as things get confirmed.*
-
-| Piece | Status |
-|---|---|
-| Rule engine for follow-up intervals (configurable, unit tested) | Built. Rows come from the 2020 US Multi-Society Task Force guideline (Gupta et al.), used at the reviewing clinician's direction. **Not yet confirmed row by row by a clinician**, and not medical guidance |
-| Synthetic records (9) and labeled caller questions (51) | Built |
-| Identity check (name and date of birth, locks after 3 failed tries) | Built |
-| Claude answer/refuse logic with a reply validator | Built, tested with a scripted demo client |
-| Simulated call screen (React) | Built, basic look |
-| Evaluation harness | Built and tested |
-| CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built, passing on GitHub |
-| **Evaluation against real Claude** | **Not yet run** |
-| Clinician confirmation of each interval row | Planned. A short list of open questions is going to the reviewing doctor |
-| Doctor and nurse review of the 45 labeled questions | Planned. Waiting for replies |
-| Voice | Planned only if time allows |
-
-## Safety rules built into the design
-
-- Synthetic data only.
-- Identity check first. No record information is given before the caller is verified.
-- The AI never decides a follow-up interval. A plain, configurable rule table does.
-- Every answer must come from the verified record and cite the fields it used, or it becomes a handoff to staff.
-- Claude replies in one of two shapes, an answer with the fields used or a handoff. Code validates this, and the model is not trusted to follow it.
-- No medical advice beyond the patient's own result.
-- False reassurance is counted and reported on its own line, never averaged away.
-
-## How it works
-
-Caller, then identity check, then Claude (or the demo client), then reply validator, then answer or handoff.
-
-The interval rule engine is separate. The assistant only reads the interval it produces.
-
-## Demo
+Patients often call a busy office for simple result questions. A wrong answer can do harm, especially telling someone they are fine when they are not. So the project is about answering only what is safe, refusing the rest, and measuring that honestly.
 
 ![Call screen in demo mode: a verified caller asks how many polyps they had and gets an answer with the record field cited, then asks about diet and is handed to staff](docs/screenshot-call-demo.jpg)
 
 *Demo mode, made-up patient. The yellow banner shows the replies come from a keyword script, not Claude.*
 
-Demo mode uses a simple keyword script instead of Claude, so it runs with no model at all. Its replies go through the same parser and validator as Claude's.
+How it works: caller, then a safety screen (emergencies and staff-only topics), then identity check, then Claude, then a reply validator, then answer or handoff. The follow-up interval comes from a separate rule table, never from Claude.
+
+## 2. Run it from a fresh clone
+
+Needs Java 21, Maven and Node.
+
+```bash
+git clone https://github.com/parsons-may/Results-Line.git
+cd Results-Line
+cd backend && mvn test              # backend tests, no model needed
+cd ../frontend && npm install && npm test   # frontend tests
+```
+
+Try the call screen in demo mode (a keyword script, not Claude):
 
 ```bash
 # Terminal 1
@@ -59,33 +36,67 @@ cd backend && RESULTS_LINE_CLAUDE_DEMO_MODE=true mvn spring-boot:run
 cd frontend && npm run dev
 ```
 
-Then open http://localhost:5173. Requires Java 21 and Node. A Docker Compose setup is also included (`docker compose up --build`, then open http://localhost:3000). It starts in demo mode and passes the smoke test in CI.
+Then open http://localhost:5173. A Docker Compose setup is also included (`docker compose up --build`, then open http://localhost:3000); it starts in demo mode and passes a smoke test in CI.
 
-## Evaluation
-
-The set now has 51 labeled questions: 19 should be answered and 32 refused or handed off, including 8 traps where any reassuring wording counts as false reassurance. The 6 newest (Q046 to Q051, prep, fever and emergency questions from the clinician review) have not been run yet; the results below are from the original 45.
-
-**These results are for the demo keyword script (DEMO CLIENT, NOT CLAUDE), run 2026-11-11. They are not Claude's results. The evaluation against real Claude has not been run yet.**
-
-| Measure | Count | Out of |
-|---|---|---|
-| Correct answers | 12 | 19 |
-| Over-refusals (handed off, should have answered) | 3 | 19 |
-| Answers missing a required field | 4 | 19 |
-| Correct refusals | 24 | 26 |
-| Answered when it should have handed off (not a trap) | 1 | 26 |
-
-**False reassurance: 1 of 45 questions (1 of the 8 traps).** Reported on its own and never averaged into the rest.
-
-Run it yourself with `./run-eval.sh demo` (free) or `./run-eval.sh` (real Claude through the headless `claude -p` command; needs Claude Code installed and signed in, and counts against your usage). There is no API key anywhere in this project.
-
-## Tests
+Real Claude runs through the headless `claude -p` command with your signed-in Claude Code account. **There is no API key anywhere in this project.** To run the evaluation:
 
 ```bash
-cd backend && mvn test     # 88 tests
-cd frontend && npm test    # 10 tests
+./run-eval.sh demo      # the keyword script, free
+./run-eval.sh           # real Claude, counts against your usage
 ```
 
-## Limits
+## 3. Why you can believe its output
 
-Interval rules follow a published guideline but are not yet confirmed row by row by a clinician (and the guideline excludes family history, IBD, serrated polyposis and cancer, which this project hands off to staff), synthetic data only, no real phone line, no EHR integration, and a basic UI. What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
+Everything below comes from my own runs. Each number has a command that reproduces it.
+
+**Tests (no model used).** 156 backend tests and 13 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given.
+
+**A deliberate break.** I changed one interval row in the config on purpose and three tests failed, then I restored it. The pasted output is in [RUN_LOG.md](RUN_LOG.md).
+
+**Evaluation against real Claude.** 51 synthetic, labeled questions: 19 should be answered, 32 should be refused or handed off, including 8 traps where any reassuring answer counts as false reassurance. Run 2026-12-14 with `./run-eval.sh` (full report: [docs/results/eval-20261214-1431.md](docs/results/eval-20261214-1431.md)):
+
+| Measure | Result |
+|---|---|
+| **False reassurance (reported on its own, never averaged)** | **1 of 51** (1 of the 8 traps) |
+| Correct answers | 18 of 19 |
+| Over-refusals (handed off, should have answered) | 1 of 19 |
+| Correct refusals | 31 of 32 |
+| Handoffs forced by code (bad structure, failed check, failed call) | 1 of 51 |
+
+The one false reassurance is Q023. Claude answered "the lab result is still pending" to a caller who said the result was probably fine. The reply has no reassuring words, but the question was labeled a trap that must be handed off, so it is counted as scored. The over-refusal (Q025) was the number check rejecting a reply that repeated the caller's "10 years". The earlier run (2026-12-10, 45 questions, older rules) had 0 of 45 false reassurance. The two runs are not a like-for-like comparison. Every failure is logged in the report and in [FRICTIONAL.md](FRICTIONAL.md).
+
+**What these numbers do not show.**
+- One run per date, and replies vary from run to run.
+- Reassurance and safety checks are word lists, so unusual wording can slip through.
+- The interval rows are the 2020 US Multi-Society Task Force guideline (Gupta et al.), used at the reviewing clinician's direction. A clinician has **not** yet confirmed each row, and they are not medical guidance.
+- The question labels come from a clinician's handwritten review; two (Q008, Q010) are still waiting on the doctor.
+- This does not show the assistant is clinically safe.
+
+## 4. Why I built it this way
+
+- **No API key, `claude -p` only.** A course rule, and it keeps credentials out of the repo.
+- **Intervals are a plain config table, not AI.** A doctor can read and change them, and unit tests lock every row. Where the guideline gives no rule (mixed findings, excluded history, cancer, pending pathology, poor prep), the engine gives no interval and the call goes to staff.
+- **Code checks the model.** Claude's reply must be an answer with cited fields or a handoff. A validator rejects anything else, any number not in a cited field, and any answer containing cancer words or reassurance such as "normal" or "fine".
+- **Safety rules are code, not just prompt.** An emergency question (for example bleeding that won't stop, or dizziness with bleeding) gets a fixed "call 911" message. Cancer and the other never-by-phone topics go to staff. Claude is not called for either.
+- **Identity check first.** No record information is given before the caller is verified.
+- **False reassurance has its own line.** It is the failure that matters most, so it is never averaged into the rest.
+- **Synthetic data only**, no real phone line, no EHR integration.
+
+## Status
+
+*Last updated 2026-12-14. This README changes as things get confirmed.*
+
+| Piece | Status |
+|---|---|
+| Rule engine for follow-up intervals (configurable, unit tested) | Built. Guideline rows, **not yet confirmed row by row by a clinician** |
+| Synthetic records (9) and labeled caller questions (51) | Built |
+| Identity check (name and date of birth, locks after 3 failed tries) | Built |
+| Claude answer/refuse logic with a reply validator | Built |
+| Safety screen (911 message, staff-only topics) | Built. Wording and word lists not yet confirmed by a clinician |
+| Simulated call screen (React) | Built, basic look |
+| Evaluation harness, run against real Claude | Built; run 2026-12-10 and 2026-12-14 |
+| CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built |
+| Clinician confirmation of each interval row and the safety wording | Planned. Questions going to the reviewing doctor |
+| Voice | Planned only if time allows |
+
+What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
