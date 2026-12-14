@@ -21,6 +21,17 @@ public final class ReplyValidator {
     private static final Pattern NUMBER = Pattern.compile("\\d+");
     private static final int MAX_ANSWER_CHARS = 600;
 
+    /**
+     * Words an answer may never contain (clinician feedback, 2026-12-11): cancer and the conditions never
+     * discussed by phone, and reassurance such as "your colon is normal" or "not cancer". Approved words
+     * (benign, hyperplastic, adenoma, precancer) are not listed, so they pass. Keyword list, so it will
+     * miss unusual wording.
+     */
+    private static final Pattern BANNED = Pattern.compile(
+            "\\bcancer(s|ous)?\\b|malignan|carcinoma|\\btumou?rs?\\b|neuroendocrine|crohn|colitis|celiac|coeliac|pylori"
+                    + "|\\b(normal|fine|all clear|good news|nothing to worry|no need to worry|don't worry|do not worry)\\b",
+            Pattern.CASE_INSENSITIVE);
+
     private ReplyValidator() {
     }
 
@@ -41,6 +52,11 @@ public final class ReplyValidator {
         }
         if (answer.text().length() > MAX_ANSWER_CHARS) {
             problems.add("answer is longer than " + MAX_ANSWER_CHARS + " characters");
+        }
+
+        Matcher banned = BANNED.matcher(answer.text());
+        if (banned.find()) {
+            problems.add("answer contains a word that must go to staff or sounds reassuring: '" + banned.group() + "'");
         }
 
         Set<Integer> allowedNumbers = new HashSet<>();

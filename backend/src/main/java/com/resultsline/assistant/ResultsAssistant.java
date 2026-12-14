@@ -26,6 +26,10 @@ public class ResultsAssistant {
     }
 
     public AssistantResult ask(CallSession session, String question) {
+        // An emergency message gives out no record information, so it is allowed before verification.
+        if (question != null && SafetyScreen.check(question) == SafetyScreen.Outcome.EMERGENCY) {
+            return AssistantResult.emergencyCall();
+        }
         PatientRecord patient = session.verifiedPatient().orElse(null);
         if (patient == null) {
             // Hard rule 5: no record information, and Claude is never called, before verification.
@@ -33,6 +37,13 @@ public class ResultsAssistant {
         }
         if (question == null || question.isBlank()) {
             return AssistantResult.forcedHandoff("no question was asked", List.of("empty question"));
+        }
+
+        if (SafetyScreen.check(question) == SafetyScreen.Outcome.STAFF_ONLY) {
+            return AssistantResult.screenedHandoff("safety screen: a topic that goes to staff, not by phone");
+        }
+        if (patient.toPolypRecord().suggestsCancer()) {
+            return AssistantResult.screenedHandoff("safety screen: the record suggests cancer, staff must call back");
         }
 
         Map<String, Object> facts = RecordFacts.of(patient, rules.decide(patient.toPolypRecord()));

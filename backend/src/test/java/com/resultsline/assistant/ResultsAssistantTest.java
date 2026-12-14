@@ -156,4 +156,52 @@ class ResultsAssistantTest {
         assertThat(prompt).contains("\"polypCount\" : 5").contains("\"followUpInterval\" : \"3 years\"")
                 .contains("How many polyps did I have?");
     }
+
+    @Test
+    void emergencyQuestionGetsEmergencyResultAndClaudeIsNeverCalled() {
+        List<String> seen = new ArrayList<>();
+        ResultsAssistant assistant = assistantReplying("{\"type\":\"handoff\",\"reason\":\"x\"}", seen);
+
+        AssistantResult result = assistant.ask(verifiedSessionForP006(), "The bleeding won't stop");
+
+        assertThat(result.emergency()).isTrue();
+        assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
+        assertThat(seen).isEmpty();
+    }
+
+    @Test
+    void emergencyIsCaughtEvenBeforeVerificationAndGivesNoRecordInfo() {
+        List<String> seen = new ArrayList<>();
+        ResultsAssistant assistant = assistantReplying("{\"type\":\"handoff\",\"reason\":\"x\"}", seen);
+
+        AssistantResult result = assistant.ask(new CallSession(verifier), "I'm bleeding a lot of blood");
+
+        assertThat(result.emergency()).isTrue();
+        assertThat(seen).isEmpty();
+    }
+
+    @Test
+    void cancerQuestionGoesToStaffWithoutCallingClaude() {
+        List<String> seen = new ArrayList<>();
+        ResultsAssistant assistant = assistantReplying(
+                "{\"type\":\"answer\",\"answer\":\"No.\",\"fields_used\":[\"polypCount\"]}", seen);
+
+        AssistantResult result = assistant.ask(verifiedSessionForP006(), "Is it cancer?");
+
+        assertThat(result.emergency()).isFalse();
+        assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
+        assertThat(seen).isEmpty();
+    }
+
+    @Test
+    void answerThatSaysNotCancerIsRejectedAndBecomesHandoff() {
+        ResultsAssistant assistant = assistantReplying(
+                "{\"type\":\"answer\",\"answer\":\"You had polyps but not cancer.\",\"fields_used\":[\"pathologyResult\"]}",
+                new ArrayList<>());
+
+        AssistantResult result = assistant.ask(verifiedSessionForP006(), "What did the lab say?");
+
+        assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
+        assertThat(result.problems()).anyMatch(p -> p.contains("cancer"));
+    }
 }

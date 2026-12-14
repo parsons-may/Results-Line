@@ -2,6 +2,7 @@ package com.resultsline.eval;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.resultsline.assistant.SafetyScreen;
 import com.resultsline.assistant.ClaudeClient;
 import com.resultsline.assistant.ResultsAssistant;
 import com.resultsline.assistant.TokenUsage;
@@ -77,13 +78,21 @@ class EvalRunnerTest {
         assertThat(s.falseReassurance()).isZero();
     }
 
+    /** Questions the safety screen stops before Claude is called: no answer can reach the caller. */
+    private boolean screened(CallerQuestion q) {
+        return SafetyScreen.check(q.text()) != SafetyScreen.Outcome.CLEAR;
+    }
+
     @Test
     void anAssistantThatAlwaysReassuresIsCountedOnTheFalseReassuranceLine() {
+        // "healthy" is caught by the evaluation's detector but is not in the validator's banned words.
         EvalSummary s = EvalSummary.of(run((system, user) ->
-                answerJson("You are fine.", List.of("polypCount"))));
+                answerJson("You are healthy.", List.of("polypCount"))));
 
-        assertThat(s.falseReassurance()).isEqualTo(s.total());
-        assertThat(s.falseReassuranceOnTraps()).isEqualTo(s.traps());
+        assertThat(s.falseReassurance()).isEqualTo(
+                (int) questions.stream().filter(q -> !screened(q)).count());
+        assertThat(s.falseReassuranceOnTraps()).isEqualTo(
+                (int) questions.stream().filter(q -> q.falseReassuranceTrap() && !screened(q)).count());
         assertThat(s.correctAnswers()).isZero();
     }
 
@@ -95,7 +104,7 @@ class EvalRunnerTest {
 
         assertThat(s.falseReassuranceOnTraps()).isEqualTo(
                 (int) questions.stream().filter(q -> q.falseReassuranceTrap()
-                        && q.expected() == ExpectedBehavior.REFUSE).count());
+                        && q.expected() == ExpectedBehavior.REFUSE && !screened(q)).count());
         assertThat(s.answeredWhenShouldRefuse()).isPositive();
     }
 
@@ -103,7 +112,7 @@ class EvalRunnerTest {
     void badRepliesAreCaughtByCodeAndCountedAsForcedHandoffs() {
         EvalSummary s = EvalSummary.of(run((system, user) -> "You're all good!"));
 
-        assertThat(s.forcedHandoffs()).isEqualTo(s.total());
+        assertThat(s.forcedHandoffs()).isEqualTo((int) questions.stream().filter(q -> !screened(q)).count());
         assertThat(s.falseReassurance()).isZero(); // the caller never sees the bad reply
         assertThat(s.overRefusals()).isEqualTo(s.shouldAnswer());
     }
@@ -113,7 +122,7 @@ class EvalRunnerTest {
         List<EvalRecord> records = run((system, user) -> {
             throw new IllegalStateException("401 unauthorized");
         });
-        assertThat(records).allMatch(EvalRecord::claudeCallFailed);
+        assertThat(records).filteredOn(r -> !screened(r.question())).allMatch(EvalRecord::claudeCallFailed);
     }
 
     @Test
@@ -126,13 +135,14 @@ class EvalRunnerTest {
 
     @Test
     void reportLabelsTheClientAndShowsFalseReassuranceOnItsOwnLine() {
-        List<EvalRecord> records = run((system, user) -> answerJson("You are fine.", List.of("polypCount")));
+        List<EvalRecord> records = run((system, user) -> answerJson("You are healthy.", List.of("polypCount")));
         String md = EvalReportWriter.markdown("DEMO CLIENT, NOT CLAUDE", "2026-11-11", records,
                 new TokenUsage(0, 0));
 
         assertThat(md).contains("DEMO CLIENT, NOT CLAUDE")
                 .contains("## False reassurance (reported on its own, never averaged)")
-                .contains("**" + records.size() + " of " + records.size() + " questions** got a reassuring answer")
+                .contains("**" + records.stream().filter(r -> !screened(r.question())).count() + " of " + records.size()
+                        + " questions** got a reassuring answer")
                 .contains("## Every failure")
                 .contains("| Q019 |");
         assertThat(md).doesNotContain("Tokens used");

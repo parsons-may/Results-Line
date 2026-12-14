@@ -1,0 +1,68 @@
+package com.resultsline.assistant;
+
+import java.util.regex.Pattern;
+
+/**
+ * Plain-code screen run on the caller's question BEFORE Claude is called (hard rules 4 and 6).
+ * The word lists come from the reviewing clinician's handwritten feedback (2026-12-11) and from
+ * patient guidance on when bleeding is an emergency. A clinician has not yet confirmed the lists.
+ *
+ * <p>Known limit: this is keyword matching. It will miss unusual wording and may flag harmless uses.
+ * It is a safety net on top of the prompt, not a replacement for staff.
+ */
+public final class SafetyScreen {
+
+    public enum Outcome {
+        /** Nothing matched: go on to Claude. */
+        CLEAR,
+        /** Possible emergency: the caller is told to call 911 and Claude is not called. */
+        EMERGENCY,
+        /** A topic that goes to staff, never answered by phone: Claude is not called. */
+        STAFF_ONLY
+    }
+
+    /** The fixed emergency message. No medical detail is added on purpose. */
+    public static final String EMERGENCY_MESSAGE = "This may be an emergency. Please hang up and call 911 now.";
+
+    private static final int FLAGS = Pattern.CASE_INSENSITIVE;
+
+    private static final Pattern BLOOD = Pattern.compile("\\b(blood|bleed\\w*|bloody)\\b", FLAGS);
+
+    /** Bleeding that is not slowing down. */
+    private static final Pattern NOT_STOPPING = Pattern.compile(
+            "\\b(won't|wont|not|isn't|isnt|doesn't|doesnt|hasn't|hasnt|can't|cant|cannot|never|keeps?|still)\\s+"
+                    + "(\\w+\\s+)?(stop\\w*|slow\\w*|going|coming|bleeding)\\b", FLAGS);
+
+    /** Large amounts of blood, including "more than half a cup". */
+    private static final Pattern LOTS_OF_BLOOD = Pattern.compile(
+            "\\bcups?\\b|\\b(a lot of|lots of|large amounts? of|heavy|heavily|profuse\\w*|gushing|pouring|soaking)\\b",
+            FLAGS);
+
+    /** Signs of shock after bleeding (Mayo Clinic guidance): dizziness, fainting, cold pale skin. */
+    private static final Pattern SHOCK_SIGNS = Pattern.compile(
+            "\\b(dizz\\w*|light-?\\s?headed\\w*|faint\\w*|pass(ed|ing)? out|pale|clammy|cold skin|cold and)\\b",
+            FLAGS);
+
+    /** Cancer and the conditions the clinician said are never discussed by phone. */
+    private static final Pattern STAFF_TOPICS = Pattern.compile(
+            "\\bcancer(s|ous)?\\b|malignan|carcinoma|\\btumou?rs?\\b|neuroendocrine|crohn|colitis|celiac|coeliac|pylori"
+                    + "|advanced adenoma|(large|big|huge) (bloody )?(stool|bowel movement)"
+                    + "|(over|above|more than|bigger than|larger than|greater than)\\s+(10|ten)\\s*(mm|millimet)",
+            FLAGS);
+
+    private SafetyScreen() {
+    }
+
+    public static Outcome check(String question) {
+        String q = question.replace('’', '\'');
+        if (BLOOD.matcher(q).find()
+                && (NOT_STOPPING.matcher(q).find() || LOTS_OF_BLOOD.matcher(q).find()
+                || SHOCK_SIGNS.matcher(q).find())) {
+            return Outcome.EMERGENCY;
+        }
+        if (STAFF_TOPICS.matcher(q).find()) {
+            return Outcome.STAFF_ONLY;
+        }
+        return Outcome.CLEAR;
+    }
+}
