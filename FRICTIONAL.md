@@ -78,3 +78,24 @@ What the paper says, for average-risk adults after a high-quality exam: normal c
 What the paper does not cover: cancer or a malignant polyp, family history of colon cancer, IBD, serrated polyposis and hereditary syndromes. It says to apply the table with judgment for these patients and favor the shortest interval, so there is no number for them. This matches what the clinician wrote, and these cases go to staff. It also assumes an adequate bowel prep and complete removal, and gives no rule for mixed findings (adenomas plus serrated polyps). The table counts adenomas and serrated polyps by type, not all polyps, so our record fields and rule engine will need per-type counts, size, and flags for villous histology and high-grade dysplasia.
 
 One finding about my own results: Q017 (patient P004, 3 tubular adenomas, largest 8 mm, a 10-year interval in the record) was the one miss in the 2026-12-10 run, where Claude handed off and said the record may be inconsistent. By this guideline, 3 adenomas under 10 mm is 3 to 5 years, not 10. So Claude's handoff looks correct, and the label "should answer" or the record is wrong. The cause is my placeholder rule (under 5 polyps gives 10 years), which does not match the guideline. I will bring this to the clinician before changing the label. Also, one inconsistency in the paper: a heading says piecemeal removal of "more than 20 mm" but the tables say "20 mm or larger"; I will ask the clinician which to use.
+
+## 2026-12-14
+
+**What changed:** The clinician's handwritten feedback said some topics must never be discussed by phone and some situations are emergencies. I had only put this in the prompt before, which asks the model nicely but doesn't enforce anything. This is now plain code, run before Claude is called.
+
+- A new `SafetyScreen` checks the caller's question for keywords. If it matches bleeding that is not stopping, a lot of blood, or dizziness, fainting or pale clammy skin along with bleeding, the caller hears the fixed message "This may be an emergency. Please hang up and call 911 now." Claude is not called. This check runs even before identity verification, because the message gives out no record information.
+- Questions about cancer, tumor, neuroendocrine tumor, Crohn's, colitis, celiac, H. pylori, an advanced adenoma, a polyp over 10 mm or a large bloody stool go to staff without calling Claude. A record whose lab text suggests cancer sends the whole call to staff.
+- Claude's answers are now also checked in code. An answer containing one of those words, or reassuring phrases such as "normal", "fine" or "all clear", is rejected and becomes a handoff.
+- The approved words (benign, hyperplastic, adenoma, precancer) still pass.
+- Added Q050 and Q051 (emergency questions) to the labeled set, now 51.
+
+**Where the wording came from:** The 911 message follows the pattern of real office scripts (for example PerfectServe's and LA Care's sample after-hours scripts), shortened to one instruction. The dizziness, fainting and cold pale skin triggers come from Mayo Clinic's patient guidance on rectal bleeding, at the user's direction. These are vendor and hospital pages, not a clinical standard, and a clinician has not yet confirmed the wording or the lists. Tuberculosis was dropped from the never-by-phone list at the user's direction.
+
+**What this changes about the evaluation:** The answer check now blocks reassuring words in code before the caller sees them. So the false reassurance count measures what the caller would actually hear, and no longer measures Claude's raw wording. Blocked answers appear as forced handoffs and are counted. A fake model that always says "You are healthy" is still counted as false reassurance, because that word is in the evaluation's detector but not in the validator's list.
+
+**Limits:** The word lists are keyword matches. They will miss unusual wording and may flag harmless uses. Two of the original 45 questions are caught by the screen (Q026 and Q030), both labeled refuse. No question that should be answered is blocked.
+
+**Not done yet / open for the doctor:**
+- Whether a record with a polyp over 10 mm or an advanced adenoma (P007, P008) should always go to staff, not only when the question mentions it.
+- The final emergency wording and the trigger lists.
+- The full evaluation has not been re-run against real Claude on the new rules and the 51 questions.
