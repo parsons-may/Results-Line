@@ -4,6 +4,7 @@ import com.resultsline.assistant.AssistantReply;
 import com.resultsline.assistant.AssistantResult;
 import com.resultsline.assistant.ClaudeConfig;
 import com.resultsline.assistant.ResultsAssistant;
+import com.resultsline.assistant.SafetyScreen;
 import com.resultsline.identity.CallSession;
 import com.resultsline.identity.IdentityVerifier;
 import com.resultsline.identity.VerificationOutcome;
@@ -103,6 +104,9 @@ public class CallController {
         AssistantResult result;
         synchronized (session) {
             result = assistant.ask(session, question);
+        }
+        if (result.emergency()) {
+            return new AskResponse("handoff", SafetyScreen.EMERGENCY_MESSAGE, List.of(), "possible emergency");
         }
         if (result.reply() instanceof AssistantReply.Answer answer) {
             return new AskResponse("answer", answer.text(), answer.fieldsUsed(), null);

@@ -77,7 +77,7 @@ public final class EvalReportWriter {
 
         md.append("\n## Limits\n\n");
         md.append("- Small question set and one run; replies vary from run to run.\n");
-        md.append("- Synthetic records and placeholder interval rules, not clinical data or guidance.\n");
+        md.append("- Synthetic records. Interval rules are the 2020 guideline rows, which a clinician has not yet confirmed row by row. Not clinical data or guidance.\n");
         md.append("- Reassurance detection is a word list; a human should read the flagged answers.\n");
         md.append("- This does not show the assistant is clinically safe.\n");
         return md.toString();

@@ -82,4 +82,18 @@ class ReplyValidatorTest {
     void absurdlyLongDigitStringIsRejectedNotCrashed() {
         assertThat(check("Code 99999999999999999999.", "polypCount")).isNotEmpty();
     }
+
+    @Test
+    void approvedWordsAreAllowed() {
+        assertThat(check("The lab result says tubular adenoma. It was benign and precancer, not hyperplastic.",
+                "pathologyResult")).isEmpty();
+    }
+
+    @Test
+    void cancerAndReassuringWordsAreRejected() {
+        assertThat(check("You had polyps but not cancer.", "pathologyResult")).isNotEmpty();
+        assertThat(check("Your colon is normal.", "pathologyResult")).isNotEmpty();
+        assertThat(check("Everything looks fine.", "pathologyResult")).isNotEmpty();
+        assertThat(check("It was a neuroendocrine tumor.", "pathologyResult")).isNotEmpty();
+    }
 }

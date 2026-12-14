@@ -106,6 +106,16 @@ class CallControllerTest {
     }
 
     @Test
+    void emergencyQuestionGetsTheFixedEmergencyMessage() throws Exception {
+        String id = startCall();
+        verify(id, "Finley Placeholder", "1963-09-09", "VERIFIED");
+        ask(id, "The bleeding won't stop").andExpect(status().isOk())
+                .andExpect(jsonPath("$.type").value("handoff"))
+                .andExpect(jsonPath("$.text").value("This may be an emergency. Please hang up and call 911 now."))
+                .andExpect(jsonPath("$.fieldsUsed", hasSize(0)));
+    }
+
+    @Test
     void unknownSessionIs404() throws Exception {
         ask("does-not-exist", "hello").andExpect(status().isNotFound());
     }
