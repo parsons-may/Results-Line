@@ -7,7 +7,7 @@ This is a portfolio project for a Software Engineer I role (healthcare / medtech
 ## Hard rules
 
 1. **Synthetic data only.** No real patient data, ever. All records and caller questions are made up. Never commit real names, phone numbers, or anything that looks like a real record.
-2. **The assistant never decides a follow-up interval.** Interval rules are plain, configurable code (not AI), set by the doctor, and fully unit tested. Until the doctor confirms real thresholds, use clearly labeled placeholder values. Do not present placeholders as medical guidance.
+2. **The assistant never decides a follow-up interval.** Interval rules are plain, configurable code (not AI), set by the doctor, and fully unit tested. The rows now come from the 2020 US Multi-Society Task Force guideline (Gupta et al.), at the reviewing clinician's direction; say plainly that a clinician has not yet confirmed each row, and never present them as medical guidance. Where the guideline gives no rule (mixed findings, excluded history, cancer, pending pathology, poor prep), the rules give no interval and the call goes to staff.
 3. **Grounded answers only.** Every answer must come from the verified patient's record and cite the record fields it used. If it can't be grounded, or the question is unclear, it hands off to staff.
 4. **Fixed reply structure (the prompt contract).** Claude replies in one of two shapes: an answer plus the record fields used, or a handoff to staff. Validate the structure in code; don't trust the model to follow it.
 5. **Identity check first.** No record information is given before the caller is verified.

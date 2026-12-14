@@ -95,4 +95,23 @@ class SyntheticDataTest {
                 .count();
         assertThat(trapsOnHigherRisk).isGreaterThanOrEqualTo(4);
     }
+
+    @Test
+    void polypTypeFieldsMatchThePathologyText() {
+        assertThat(patients).allSatisfy(p -> {
+            String path = p.pathologyResult();
+            if (p.isPathologyPending() || p.polypCount() == 0) {
+                // nothing classified yet, or nothing found
+                assertThat(p.adenomaCount() + p.serratedPolypCount() + p.hyperplasticPolypCount()).isZero();
+                assertThat(p.hasVillousFeatures() || p.hasHighGradeDysplasia()).isFalse();
+                return;
+            }
+            // every polyp in this synthetic set is of one classified type
+            assertThat(p.adenomaCount() + p.serratedPolypCount() + p.hyperplasticPolypCount())
+                    .isEqualTo(p.polypCount());
+            assertThat(p.adenomaCount() > 0).isEqualTo(path.contains("adenoma"));
+            assertThat(p.hyperplasticPolypCount() > 0).isEqualTo(path.contains("hyperplastic"));
+            assertThat(p.hasVillousFeatures()).isEqualTo(path.contains("villous"));
+        });
+    }
 }

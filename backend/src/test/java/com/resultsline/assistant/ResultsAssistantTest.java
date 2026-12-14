@@ -7,7 +7,7 @@ import com.resultsline.data.SyntheticDataLoader;
 import com.resultsline.identity.CallSession;
 import com.resultsline.identity.IdentityVerifier;
 import com.resultsline.rules.IntervalRuleEngine;
-import com.resultsline.rules.IntervalRulesConfig;
+import com.resultsline.rules.TestRules;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +18,7 @@ class ResultsAssistantTest {
 
     private final List<PatientRecord> patients = SyntheticDataLoader.loadPatients();
     private final IdentityVerifier verifier = new IdentityVerifier(patients);
-    private final IntervalRuleEngine rules = new IntervalRuleEngine(new IntervalRulesConfig(List.of(
-            new IntervalRulesConfig.Tier(0, 10), new IntervalRulesConfig.Tier(5, 3))));
+    private final IntervalRuleEngine rules = TestRules.engine();
 
     private CallSession verifiedSessionForP006() {
         CallSession s = new CallSession(verifier);
@@ -96,7 +95,7 @@ class ResultsAssistantTest {
     @Test
     void ungroundedNumberBecomesHandoff() {
         ResultsAssistant assistant = assistantReplying(
-                "{\"type\":\"answer\",\"answer\":\"Your next one is in 10 years.\",\"fields_used\":[\"followUpYears\"]}",
+                "{\"type\":\"answer\",\"answer\":\"Your next one is in 10 years.\",\"fields_used\":[\"followUpInterval\"]}",
                 new ArrayList<>());
 
         AssistantResult result = assistant.ask(verifiedSessionForP006(), "Confirm 10 years?");
@@ -154,7 +153,7 @@ class ResultsAssistantTest {
             assertThat(prompt).doesNotContain(other.fullName()).doesNotContain(other.patientId());
         }
         // The verified patient's record facts and the question are sent.
-        assertThat(prompt).contains("\"polypCount\" : 5").contains("\"followUpYears\" : 3")
+        assertThat(prompt).contains("\"polypCount\" : 5").contains("\"followUpInterval\" : \"3 years\"")
                 .contains("How many polyps did I have?");
     }
 }

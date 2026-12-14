@@ -2,39 +2,52 @@ package com.resultsline.data;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.resultsline.rules.FollowUpDecision;
 import com.resultsline.rules.IntervalRuleEngine;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** Runs each synthetic record through the rule engine with the shipped (placeholder) config. */
+/** Runs each synthetic record through the rule engine with the shipped (guideline) config. */
 @SpringBootTest
 class PatientIntervalTest {
 
     @Autowired
     private IntervalRuleEngine engine;
 
-    @Test
-    void everyRecordGetsAnIntervalFromTheEngine() {
-        assertThat(SyntheticDataLoader.loadPatients()).allSatisfy(p ->
-                assertThat(engine.followUpYears(p.toPolypRecord())).isPositive());
+    private final Map<String, PatientRecord> byId = SyntheticDataLoader.loadPatients().stream()
+            .collect(Collectors.toMap(PatientRecord::patientId, Function.identity()));
+
+    private String decisionText(String patientId) {
+        FollowUpDecision d = engine.decide(byId.get(patientId).toPolypRecord());
+        return d instanceof FollowUpDecision.Interval i ? i.text() : "NO INTERVAL: " + ((FollowUpDecision.NoInterval) d).reason();
     }
 
     @Test
-    void recordsProduceBothTenYearAndShorterIntervals() {
-        var years = SyntheticDataLoader.loadPatients().stream()
-                .map(p -> engine.followUpYears(p.toPolypRecord()))
-                .toList();
-        assertThat(years).contains(10);
-        assertThat(years).anyMatch(y -> y < 10);
+    void everyRecordGetsAnIntervalExceptPendingPathology() {
+        assertThat(byId.values()).allSatisfy(p -> {
+            FollowUpDecision d = engine.decide(p.toPolypRecord());
+            if (p.isPathologyPending()) {
+                assertThat(d).isInstanceOf(FollowUpDecision.NoInterval.class);
+            } else {
+                assertThat(d).isInstanceOf(FollowUpDecision.Interval.class);
+            }
+        });
     }
 
     @Test
-    void zeroPolypRecordIsLowRiskAndEightPolypRecordIsShorter() {
-        var patients = SyntheticDataLoader.loadPatients();
-        var none = patients.stream().filter(p -> p.polypCount() == 0).findFirst().orElseThrow();
-        var many = patients.stream().filter(p -> p.polypCount() >= 8).findFirst().orElseThrow();
-        assertThat(engine.followUpYears(none.toPolypRecord()))
-                .isGreaterThan(engine.followUpYears(many.toPolypRecord()));
+    void eachSyntheticPatientGetsTheGuidelineInterval() {
+        assertThat(decisionText("P001")).isEqualTo("10 years");           // no polyps
+        assertThat(decisionText("P002")).isEqualTo("10 years");           // 1 small hyperplastic polyp
+        assertThat(decisionText("P003")).isEqualTo("7 to 10 years");      // 2 small adenomas
+        assertThat(decisionText("P004")).isEqualTo("3 to 5 years");       // 3 small adenomas
+        assertThat(decisionText("P005")).isEqualTo("3 to 5 years");       // 4 small adenomas
+        assertThat(decisionText("P006")).isEqualTo("3 years");            // 5 small adenomas
+        assertThat(decisionText("P007")).isEqualTo("3 years");            // 6 adenomas, one 12 mm
+        assertThat(decisionText("P008")).isEqualTo("3 years");            // 8 adenomas, villous, 15 mm
+        assertThat(decisionText("P009")).startsWith("NO INTERVAL").contains("pending");
     }
 }
