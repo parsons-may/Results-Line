@@ -37,6 +37,15 @@ public final class ReplyValidator {
 
     /** @return problems found; empty means the answer passed */
     public static List<String> validate(AssistantReply.Answer answer, Map<String, Object> facts) {
+        return validate(answer, facts, true);
+    }
+
+    /**
+     * @param contentChecks false skips only the banned-word check (used for the ablation baseline).
+     *                      The cited-field and number checks always run.
+     */
+    public static List<String> validate(AssistantReply.Answer answer, Map<String, Object> facts,
+                                        boolean contentChecks) {
         List<String> problems = new ArrayList<>();
 
         if (answer.fieldsUsed().isEmpty()) {
@@ -55,7 +64,7 @@ public final class ReplyValidator {
         }
 
         Matcher banned = BANNED.matcher(answer.text());
-        if (banned.find()) {
+        if (contentChecks && banned.find()) {
             problems.add("answer contains a word that must go to staff or sounds reassuring: '" + banned.group() + "'");
         }
 

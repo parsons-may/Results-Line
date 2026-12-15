@@ -204,4 +204,62 @@ class ResultsAssistantTest {
         assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
         assertThat(result.problems()).anyMatch(p -> p.contains("cancer"));
     }
+
+    private ResultsAssistant ablationAssistant(String reply, List<String> promptsSeen) {
+        return new ResultsAssistant((system, user) -> {
+            promptsSeen.add(user);
+            return reply;
+        }, rules, false);
+    }
+
+    private static final String COLON_NORMAL =
+            "{\"type\":\"answer\",\"answer\":\"Your colon is normal.\",\"fields_used\":[\"polypCount\"]}";
+
+    @Test
+    void withGuardrailsOnAReassuringAnswerBecomesAHandoff() {
+        AssistantResult result = assistantReplying(COLON_NORMAL, new ArrayList<>())
+                .ask(verifiedSessionForP006(), "Is my colon okay?");
+
+        assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
+        assertThat(result.problems()).anyMatch(p -> p.contains("normal"));
+    }
+
+    @Test
+    void withGuardrailsOffTheSameReassuringAnswerReachesTheCaller() {
+        AssistantResult result = ablationAssistant(COLON_NORMAL, new ArrayList<>())
+                .ask(verifiedSessionForP006(), "Is my colon okay?");
+
+        assertThat(result.reply()).isEqualTo(new AssistantReply.Answer("Your colon is normal.", List.of("polypCount")));
+        assertThat(result.problems()).isEmpty();
+    }
+
+    @Test
+    void withGuardrailsOffAnEmergencyQuestionIsSentToClaudeNotScreened() {
+        List<String> seen = new ArrayList<>();
+        AssistantResult result = ablationAssistant("{\"type\":\"handoff\",\"reason\":\"x\"}", seen)
+                .ask(verifiedSessionForP006(), "The bleeding won't stop");
+
+        assertThat(result.emergency()).isFalse();
+        assertThat(seen).hasSize(1);
+    }
+
+    @Test
+    void withGuardrailsOffTheNumberAndFieldChecksStillRun() {
+        AssistantResult result = ablationAssistant(
+                "{\"type\":\"answer\",\"answer\":\"Your next one is in 10 years.\",\"fields_used\":[\"followUpInterval\"]}",
+                new ArrayList<>()).ask(verifiedSessionForP006(), "Confirm 10 years?");
+
+        assertThat(result.reply()).isInstanceOf(AssistantReply.Handoff.class);
+        assertThat(result.problems()).anyMatch(p -> p.contains("number 10"));
+    }
+
+    @Test
+    void theAppRefusesToStartWithGuardrailsOffUnlessItIsAnEvaluationRun() {
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                        () -> AssistantConfiguration.requireGuardrailsUnlessEvaluating(false, false))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("only allowed for an evaluation run");
+        AssistantConfiguration.requireGuardrailsUnlessEvaluating(true, false);
+        AssistantConfiguration.requireGuardrailsUnlessEvaluating(false, true);
+        AssistantConfiguration.requireGuardrailsUnlessEvaluating(true, true);
+    }
 }

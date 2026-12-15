@@ -2,6 +2,7 @@
 # Runs the evaluation and writes a results file under docs/results/.
 #   ./run-eval.sh        real Claude through `claude -p` (must be installed and signed in). Counts against your usage.
 #   ./run-eval.sh --limit 5   only the first 5 questions (a check, labeled PARTIAL, git-ignored). Works with demo too.
+#   ./run-eval.sh --no-guardrails   ABLATION baseline: safety screen and banned-word check off. Report is labeled ABLATION, not a result.
 #   ./run-eval.sh demo   the demo keyword script (free). Results are labeled DEMO and git-ignored.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,9 +12,11 @@ cd "$(dirname "$0")"
 
 DEMO_ARG=""
 LIMIT=0
+GUARDRAILS=true
 while [ $# -gt 0 ]; do
   case "$1" in
     demo) DEMO_ARG=demo ;;
+    --no-guardrails) GUARDRAILS=false ;;
     --limit) LIMIT="${2:?--limit needs a number}"; shift ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
@@ -32,4 +35,4 @@ fi
 
 if [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home -v 21)"; fi
 cd backend
-mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --results-line.eval.limit=${LIMIT} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
+mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --results-line.eval.limit=${LIMIT} --results-line.guardrails.enabled=${GUARDRAILS} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
