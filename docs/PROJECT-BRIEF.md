@@ -1,7 +1,7 @@
 # PROJECT-BRIEF — Results Line: a grounded healthcare phone assistant (working title)
 
 Target role: Software Engineer I (healthcare / medtech)
-Status: Pitch only. Nothing is built yet. Everything below is "will" unless listed under "Exists today."
+Status: Original pitch, written October 2026. For what is built now, see README.md.
 
 ## 1. What is it?
 
@@ -58,13 +58,13 @@ A mix of showing and learning.
 
 I picked it because the problem came from a real doctor, and it's a full-stack app in healthcare, the field I want to work in.
 
-## Exists today
+## Existed at the time of the pitch (October 2026)
 
 - This brief
 - Research notes on alternatives (Oct 2026), found with Claude and checked by me
 - The doctor's description of the problem (verbal, anonymous)
 
-## Will exist
+## Planned in the pitch
 
 - Synthetic patient records and labeled caller questions
 - Rule engine with unit tests
@@ -73,3 +73,8 @@ I picked it because the problem came from a real doctor, and it's a full-stack a
 - Evaluation harness and results log
 - Docker Compose setup and CI pipeline
 - README with demo
+
+## Built since the pitch (December 2026)
+
+Everything in the list above has been built: synthetic records, labeled questions, the guideline-based rule engine, the identity check, Claude answering through `claude -p` with a validator, the safety screen, the simulated call screen, the evaluation harness with real results, Docker Compose and CI. The README's Status table is the source of truth for what is built, what is only planned and what a clinician has not yet confirmed.
+
