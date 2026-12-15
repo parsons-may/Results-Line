@@ -20,12 +20,25 @@ How it works: caller, then a safety screen (emergencies and staff-only topics), 
 
 Needs Java 21, Maven and Node.
 
+**What needs a model and internet, and what does not.** Real Claude runs (`./run-eval.sh` without `demo`) need the `claude` command signed in and an internet connection. Everything else works without a model: the tests, demo mode, `./run-eval.sh demo` and the privacy check. Installing dependencies needs internet the first time.
+
+### Install
+
 ```bash
 git clone https://github.com/parsons-may/Results-Line.git
 cd Results-Line
-cd backend && mvn test              # backend tests, no model needed
-cd ../frontend && npm install && npm test   # frontend tests
+cd frontend && npm install     # backend dependencies are fetched by Maven on first use
 ```
+
+### Tests
+
+```bash
+cd backend && mvn test         # backend tests, no model needed
+cd frontend && npm test        # frontend tests
+./scripts/privacy-check.sh     # secrets, key files, ignored files, fictional phone numbers
+```
+
+### Usage
 
 Try the call screen in demo mode (a keyword script, not Claude):
 
@@ -38,7 +51,7 @@ cd frontend && npm run dev
 
 Then open http://localhost:5173. A Docker Compose setup is also included (`docker compose up --build`, then open http://localhost:3000); it starts in demo mode and passes a smoke test in CI.
 
-Real Claude runs through the headless `claude -p` command with your signed-in Claude Code account. **There is no API key anywhere in this project.** To run the evaluation:
+Real Claude runs through the headless `claude -p` command with your signed-in Claude Code account. **There is no API key anywhere in this project.** To run the evaluation (the privacy check runs first and stops the run if it fails):
 
 ```bash
 ./run-eval.sh demo      # the keyword script, free
@@ -100,3 +113,13 @@ The one false reassurance is Q023. Claude answered "the lab result is still pend
 | Voice | Planned only if time allows |
 
 What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## AI use
+
+I came up with the idea and the plan for Results Line myself, with help from healthcare staff. I decide what gets pushed to GitHub. I use AI (Claude Code) to write the code I tell it to develop and to draft the documents, and I check what it produces before it is pushed.
+
+The running app also calls Claude, through the headless `claude -p` command and the signed-in account, to word answers from the patient's record. There is no API key anywhere in this project. A plain-code validator checks every Claude reply before a caller sees it.
