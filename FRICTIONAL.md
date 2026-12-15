@@ -128,3 +128,17 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 ## 2026-12-14 (third entry)
 
 **Bug I caused and then fixed:** the evaluation is meant to stop with "Every Claude call failed" when no call works (for example an expired sign-in). My safety screen broke that check: the questions it handles never call Claude, so they never count as failed, and a total failure would have produced a report full of forced handoffs and no error. Found while writing the human card. Fixed by ignoring screened questions in the check, with 3 new tests (159 backend tests pass). Tested with fake replies only; I did not run it with a real broken sign-in.
+
+## 2026-12-15
+
+**What I tried and expected:** Phase 1 of the final work plan. I expected the quick fixes to be small: make `run-eval.sh` work on Linux, make the privacy check a real gate, add a LICENSE, add the README headings the audit looks for, and fix the project brief's status line.
+
+**What happened / what I found difficult or checked:** All of it worked, with one surprise. The new gate stopped my first test run of `./run-eval.sh demo --limit 1`. `docs/AI-INSTRUCTIONS.md` mentions the API key variable only to forbid it, and the privacy check's allowlist did not include that file. The gate was right to stop on what it saw, but the finding was a false positive from my own document. After the fix, the run passed the gate and ran. The second Frictional audit (`~/frictional-report-2`) no longer lists any P1 item and recognizes the install, usage, test, license and AI-use headings.
+
+**What I did next:** I added the AI file and the human card to the allowlist in `scripts/privacy-check.sh` (they forbid the key, they do not use one), and committed each piece separately. I did not run the Docker `--run` audit, because Docker is not installed on this machine.
+
+**What Claude or another person contributed:** Claude wrote the `run-eval.sh` changes, the license text, the README sections and the project brief update, and ran the tests and the audit. I chose MIT. I wrote the AI-use statement's content; Claude polished the wording and I approved it, and I told Claude to add that it drafts the documents. The copyright name (Maya Parsons) was taken from my git settings. I chose every commit message.
+
+**What I understand now / still do not understand:** I had not thought about whether the project would run on anything other than my Mac until the work plan pointed it out. The `JAVA_HOME` line only worked on macOS, so someone on Linux, or a CI machine, would have hit an error I would never have seen. I learned that a script working on my machine does not mean it works for anyone else, and that I need to check for that before someone else tries it.
+
+**Evidence, commit, and next step:** commits `2c00a66` (Linux fix and gate), `3852d92` (license), `74aa09f` (README), `0d7c750` (project brief). Audit: `~/frictional-report-2/report.md`. Next: Phase 2, the validation work (ablation flag, compare script, detector test).
