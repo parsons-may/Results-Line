@@ -38,7 +38,7 @@ if [ -n "$STAGED_BAD" ]; then bad "private file staged: $STAGED_BAD"; else pass 
 echo "INFO  git status --short:"; git status --short | sed 's/^/        /'; [ -z "$(git status --short)" ] && echo "        (clean)"
 
 # 4. The API key variable may only appear where the project forbids or removes it.
-ALLOWED='^(CLAUDE.md|FRICTIONAL.md|RUN_LOG.md|README.md|scripts/privacy-check.sh|backend/src/main/java/com/resultsline/assistant/ClaudeCliClient.java|backend/src/test/java/com/resultsline/assistant/ClaudeCliClientTest.java)$'
+ALLOWED='^(CLAUDE.md|FRICTIONAL.md|RUN_LOG.md|README.md|docs/AI-INSTRUCTIONS.md|docs/HUMAN-CARD.md|scripts/privacy-check.sh|backend/src/main/java/com/resultsline/assistant/ClaudeCliClient.java|backend/src/test/java/com/resultsline/assistant/ClaudeCliClientTest.java)$'
 STRAY=$(git grep -lE 'ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN' | grep -Ev "$ALLOWED" || true)
 if [ -n "$STRAY" ]; then bad "API key variable mentioned in an unexpected file: $STRAY"; else pass "API key variable only appears where it is forbidden or removed"; fi
 if git grep -nE 'getenv\("?ANTHROPIC|System\.getenv|process\.env\.ANTHROPIC' -- backend frontend run-eval.sh >/dev/null; then

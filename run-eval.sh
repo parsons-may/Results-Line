@@ -6,6 +6,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Ethics gate: no run happens unless the privacy check passes.
+./scripts/privacy-check.sh || { echo "Ethics gate failed, run stopped"; exit 1; }
+
 DEMO_ARG=""
 LIMIT=0
 while [ $# -gt 0 ]; do
@@ -27,6 +30,6 @@ else
   fi
 fi
 
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+if [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home -v 21)"; fi
 cd backend
 mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --results-line.eval.limit=${LIMIT} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
