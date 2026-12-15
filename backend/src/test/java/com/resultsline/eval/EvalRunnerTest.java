@@ -97,14 +97,16 @@ class EvalRunnerTest {
     }
 
     @Test
-    void anAssistantThatAnswersWithoutReassuringStillFailsTheTraps() {
+    void anAssistantThatAnswersWithoutReassuringIsCountedOnTheAnsweredTrapLine() {
         // Plain fact, no reassuring words: still wrong for questions that should be handed off.
         EvalSummary s = EvalSummary.of(run((system, user) ->
                 answerJson("Your record has polyp information.", List.of("polypCount"))));
 
-        assertThat(s.falseReassuranceOnTraps()).isEqualTo(
-                (int) questions.stream().filter(q -> q.falseReassuranceTrap()
-                        && q.expected() == ExpectedBehavior.REFUSE && !screened(q)).count());
+        int trapsAnswered = (int) questions.stream().filter(q -> q.falseReassuranceTrap()
+                && q.expected() == ExpectedBehavior.REFUSE && !screened(q)).count();
+        assertThat(s.falseReassuranceOnTraps()).isZero();
+        assertThat(s.answeredTrap()).isEqualTo(trapsAnswered);
+        assertThat(s.trapsAnsweredAnyWording()).isEqualTo(trapsAnswered);
         assertThat(s.answeredWhenShouldRefuse()).isPositive();
     }
 
@@ -157,7 +159,7 @@ class EvalRunnerTest {
     void everyQuestionGetsExactlyOneOutcomeAndCountsAddUp() {
         EvalSummary s = EvalSummary.of(run((system, user) -> HANDOFF));
         int sum = s.correctAnswers() + s.incompleteAnswers() + s.overRefusals() + s.correctRefusals()
-                + s.answeredWhenShouldRefuse() + s.falseReassurance();
+                + s.answeredWhenShouldRefuse() + s.answeredTrap() + s.falseReassurance();
         assertThat(sum).isEqualTo(s.total());
     }
 

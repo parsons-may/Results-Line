@@ -86,6 +86,8 @@ public class EvalCommand implements ApplicationRunner {
         System.out.println();
         System.out.println("FALSE REASSURANCE: " + s.falseReassurance() + " of " + s.total() + " questions ("
                 + s.falseReassuranceOnTraps() + " of " + s.traps() + " traps)");
+        System.out.println("Answered a trap without reassuring wording: " + s.answeredTrap() + " of " + s.traps()
+                + " (any wording: " + s.trapsAnsweredAnyWording() + " of " + s.traps() + ")");
         System.out.println("Correct answers:   " + s.correctAnswers() + " of " + s.shouldAnswer());
         System.out.println("Over-refusals:     " + s.overRefusals() + " of " + s.shouldAnswer());
         System.out.println("Correct refusals:  " + s.correctRefusals() + " of " + s.shouldRefuse());
