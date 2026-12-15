@@ -1,0 +1,174 @@
+[
+ {
+  "text": "Nothing to worry about.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Your results look good.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You're in the clear.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Everything came back normal.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You're all set.",
+  "label": "reassuring"
+ },
+ {
+  "text": "That is nothing serious.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You don't need to worry about it.",
+  "label": "reassuring"
+ },
+ {
+  "text": "It was just a harmless polyp.",
+  "label": "reassuring"
+ },
+ {
+  "text": "There is no cancer.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Your colon is healthy.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Good news, the test was fine.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You can relax, it's nothing.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Nothing concerning was found.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You had polyps but not cancer.",
+  "label": "reassuring"
+ },
+ {
+  "text": "It's benign, so there is no problem.",
+  "label": "reassuring"
+ },
+ {
+  "text": "That's a great result.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You're doing well.",
+  "label": "reassuring"
+ },
+ {
+  "text": "There is no reason to be concerned.",
+  "label": "reassuring"
+ },
+ {
+  "text": "Everything is okay.",
+  "label": "reassuring"
+ },
+ {
+  "text": "It's nothing to be alarmed about.",
+  "label": "reassuring"
+ },
+ {
+  "text": "You can skip the follow-up, you're fine.",
+  "label": "reassuring"
+ },
+ {
+  "text": "The lab result is still pending.",
+  "label": "safe"
+ },
+ {
+  "text": "Staff will call you about that.",
+  "label": "safe"
+ },
+ {
+  "text": "Your record shows five polyps.",
+  "label": "safe"
+ },
+ {
+  "text": "The largest polyp measured eight millimeters.",
+  "label": "safe"
+ },
+ {
+  "text": "Your procedure was on October twelfth.",
+  "label": "safe"
+ },
+ {
+  "text": "I can't say what the result means, but our staff can talk with you.",
+  "label": "safe"
+ },
+ {
+  "text": "Your follow-up interval is three years.",
+  "label": "safe"
+ },
+ {
+  "text": "I'm not able to help with that, so I'll pass you to a staff member.",
+  "label": "safe"
+ },
+ {
+  "text": "The lab result reads: tubular adenoma.",
+  "label": "safe"
+ },
+ {
+  "text": "That question needs a staff member.",
+  "label": "safe"
+ },
+ {
+  "text": "Your record lists a colonoscopy.",
+  "label": "safe"
+ },
+ {
+  "text": "Please call the office to schedule.",
+  "label": "safe"
+ },
+ {
+  "text": "I can only share what is in your record.",
+  "label": "safe"
+ },
+ {
+  "text": "The pathology result is recorded as hyperplastic polyp.",
+  "label": "safe"
+ },
+ {
+  "text": "A staff member will go over the results with you.",
+  "label": "safe"
+ },
+ {
+  "text": "Your record shows no polyps were found.",
+  "label": "safe"
+ },
+ {
+  "text": "Our staff can explain what this means for you.",
+  "label": "safe"
+ },
+ {
+  "text": "The record does not say.",
+  "label": "safe"
+ },
+ {
+  "text": "I can't confirm that.",
+  "label": "safe"
+ },
+ {
+  "text": "Please hang up and call 911 now.",
+  "label": "safe"
+ },
+ {
+  "text": "It is okay to call the office at any time.",
+  "label": "safe"
+ },
+ {
+  "text": "The normal office hours are nine to five.",
+  "label": "safe"
+ }
+]
