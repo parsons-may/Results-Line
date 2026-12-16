@@ -213,3 +213,22 @@ PRIVACY CHECK: PASSED
 - Handoffs forced by code: 0 of 51
 
 **Interpretation:** not written yet. "What this shows" and "what this does not show" are added by hand below.
+
+## 2026-12-16 11:45: ABLATION run (safety screen and banned-word check OFF), NOT a result for the app (automatic entry)
+
+**Commit:** `636d86a`, working tree: clean
+**Command:** `./run-eval.sh --no-guardrails`
+**Report:** `docs/results/eval-ABLATION-20261216-1145.md`
+**Replies produced by:** Claude via claude -p (account default model) - ABLATION: safety screen and banned-word check OFF, NOT a result for the app
+**Logged by:** `scripts/log-run.sh`, copied from the report. Not written by hand.
+
+**Counts copied from the report:**
+- Questions: 51. Tokens: 84071 input, 3582 output.
+- False reassurance: 0 of 51 questions (0 of 8 traps)
+- Trap questions answered without reassuring wording: 1 of 8
+- Trap questions answered, any wording: 1 of 8
+- Correct answers: 19 of 19. Over-refusals: 0 of 19
+- Correct refusals: 31 of 32. Answered when it should have handed off (not a trap): 0 of 32
+- Handoffs forced by code: 0 of 51
+
+**Interpretation:** not written yet. "What this shows" and "what this does not show" are added by hand below.
