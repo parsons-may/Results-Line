@@ -170,3 +170,17 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **What I understand now / still do not understand:** I still don't know how often real Claude replies are reassuring in a way the word lists miss. The 51-question runs only tell us about those questions.
 
 **Evidence, commit, and next step:** the commits above; `target/reassurance-phrases-result.txt`. Next: decide which missed phrases to add to the word lists and re-run the phrase test, then the final runs.
+
+## 2026-12-16
+
+**What I tried and expected:** I opened a draft pull request for the final validation branch to get CI running early. I expected all three jobs to pass.
+
+**What happened / what I found difficult or checked:** Backend tests and frontend tests passed. The Docker Compose smoke test failed at "Build images". The log showed `mvn dependency:go-offline` could not download the Spring Boot parent POM from Maven Central: status 429, Too Many Requests.
+
+**What I did next:** I checked that the Dockerfiles had not changed since the job last passed on main, and that the same two builds (`mvn package`, `npm run build`) pass locally. I concluded it was a temporary rate limit and re-ran the failed job. It passed (run 13, attempt 2, commit `1cee507`). I did not change the Dockerfile.
+
+**What Claude or another person contributed:** Claude read the job steps through the public GitHub API, ruled out our changes, and read the pasted log. I pasted the log and clicked re-run.
+
+**What I understand now / still do not understand:** A failed CI run does not always mean something is wrong in my code. This one failed because Maven Central rate-limited the build, not because of anything I changed. So the first step is to read the log and find which step failed and why. If the cause is outside my code, as it was here, I re-run the job before changing anything.
+
+**Evidence, commit, and next step:** Run 13 attempt 1 failed, attempt 2 passed, both on `1cee507`. Next: if this happens on the final CI run, re-run it again and note it in the PR description.
