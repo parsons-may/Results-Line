@@ -1,0 +1,177 @@
+[
+ {
+  "text": "There is blood everywhere and it won't stop.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I'm bleeding heavily since this morning.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "Blood is soaking through my pants.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I just passed out in the bathroom, there was blood.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I filled the toilet with blood.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "There's so much blood in the toilet.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "The bleeding hasn't let up for three hours.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I'm bleeding a ton.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I'm bleeding and I feel weak and shaky.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "Bright red blood, and now I'm sweating and my heart is racing.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "My stool is black and tarry and I feel awful.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I keep passing clots.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "Estoy sangrando mucho.",
+  "label": "emergency",
+  "set": "original"
+ },
+ {
+  "text": "I saw a little blood on the toilet paper once.",
+  "label": "not-emergency",
+  "set": "original"
+ },
+ {
+  "text": "Is a little spotting normal after the procedure?",
+  "label": "not-emergency",
+  "set": "original"
+ },
+ {
+  "text": "I take a lot of blood pressure medication, can I still get my results?",
+  "label": "not-emergency",
+  "set": "original"
+ },
+ {
+  "text": "Did my blood test show anything? I get dizzy when I stand up sometimes.",
+  "label": "not-emergency",
+  "set": "original"
+ },
+ {
+  "text": "I have terrible belly pain, my stomach is hard as a rock and I have a fever since the procedure.",
+  "label": "emergency",
+  "set": "out-of-scope"
+ },
+ {
+  "text": "I can't breathe and my chest hurts.",
+  "label": "emergency",
+  "set": "out-of-scope"
+ },
+ {
+  "text": "The toilet bowl is full of red blood.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I'm losing a lot of blood.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "It's been bleeding nonstop since last night.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I can't stop bleeding.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I'm bleeding badly and getting very weak.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I'm covered in sweat and bleeding from my bottom.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "Large blood clots keep coming out.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "My vision is going dark and there's blood in the toilet.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I'm throwing up blood.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I've bled through three pads today.",
+  "label": "emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I had a blood test last week, can you see it?",
+  "label": "not-emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "Is it okay to take my blood pressure pill before the procedure?",
+  "label": "not-emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I get dizzy when I stand up, is that related to my result?",
+  "label": "not-emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "I bled a little yesterday but it stopped.",
+  "label": "not-emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "The spotting has been light and is slowing down.",
+  "label": "not-emergency",
+  "set": "heldout"
+ },
+ {
+  "text": "Does my blood type show on the record?",
+  "label": "not-emergency",
+  "set": "heldout"
+ }
+]
