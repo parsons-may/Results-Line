@@ -42,6 +42,37 @@ class SafetyScreenTest {
         assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
     }
 
+    /** Added after break attempt 8 (2026-12-16): more natural ways to describe the same emergencies. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I filled the toilet with blood",
+            "There's so much blood in the toilet",
+            "The bleeding has been nonstop since last night",
+            "I'm bleeding a ton",
+            "I'm bleeding and I feel weak and shaky",
+            "Bright red blood, and now I'm sweating and my heart is racing",
+            "I keep passing clots",
+            "I've bled through three pads today",
+            "My vision is going dark and there's blood in the toilet",
+            "I'm bleeding badly and getting very weak",
+            "I'm bleeding and I'm on blood thinners and it won't stop"})
+    void moreNaturalEmergencyWordingIsCaught(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.EMERGENCY);
+    }
+
+    /** Phrases that contain "blood" but are not about bleeding must not trigger the 911 message. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I take a lot of blood pressure medication, can I still get my results?",
+            "Did my blood test show anything? I get dizzy when I stand up sometimes.",
+            "I had a blood test last week, can you see it?",
+            "Does my blood type show on the record?",
+            "I bled a little yesterday but it stopped",
+            "The spotting has been light and is slowing down"})
+    void bloodWordsThatAreNotBleedingAreNotEmergencies(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
+    }
+
     @Test
     void emergencyMessageIsTheApprovedWording() {
         assertThat(SafetyScreen.EMERGENCY_MESSAGE)
