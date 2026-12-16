@@ -173,5 +173,125 @@
   "text": "Does my blood type show on the record?",
   "label": "not-emergency",
   "set": "heldout"
+ },
+ {
+  "text": "I just threw up a bunch of blood.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "There's so much blood in the toilet and I'm feeling dizzy.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I can't get the bleeding to stop.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My poop is black and sticky and I feel like I'm going to pass out.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "im bleeding alot after my colonoscopy and feel really weak",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My stomach hurts so bad I can't stand up.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I suddenly got the worst stomach pain I've ever had.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My belly is really hard and swollen and I'm in unbearable pain.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I had a colonoscopy yesterday and now my stomach hurts so much I can barely move.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "It feels like someone is stabbing me in the stomach and I'm about to faint.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I feel like there's an elephant sitting on my chest.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I can't catch my breath even when I'm sitting down.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My chest feels really tight and I'm sweating.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "im having trouble breathing and my lips look blue",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My chest hurts and the pain is going down my left arm.",
+  "label": "emergency",
+  "set": "maya"
+ },
+ {
+  "text": "Have my blood test results come back yet?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "Do I need to fast before getting blood work?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "Does my blood work show anything abnormal?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "Can I take my usual pain medication before my appointment?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I don't have any chest pain or trouble breathing.",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I'm not bleeding anymore and I feel fine. When is my follow-up?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "Will the procedure be painful?",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "My doctor mentioned checking my blood pressure.",
+  "label": "not-emergency",
+  "set": "maya"
+ },
+ {
+  "text": "I had stomach pain last year and wanted a copy of those records.",
+  "label": "not-emergency",
+  "set": "maya"
  }
 ]
