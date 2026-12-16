@@ -453,3 +453,22 @@ Questions whose outcome changed: Q023 (handed off, answered, handed off) and Q02
 - That Q025's over-refusal is fixed. It is caused by the number check being strict about "10", and in other runs a "10" in a date field let the same reply pass.
 - Drift over days or model versions. All of these runs were within about 8 hours on one machine.
 - The human check of the trap replies has not been done yet.
+
+## 2026-12-16: Plausibility audit of the evaluation reports
+
+**Commit:** `294c85b`, working tree: clean (no Claude calls; the audit scripts are not in the repo)
+**Run by:** Claude in this session, at Maya's request. Maya read the 19 answered replies against the records herself (item 3) and found them consistent.
+
+**What I checked and found:**
+1. Report consistency (10 reports: the 12-10 and 12-14 runs, the six real runs and the two ablation runs of 12-16): 51 unique questions per report (45 in the 12-10 report, which used the older question set); expected labels match `questions.json`; the summary table equals the row counts; the false reassurance line matches. The forced-handoff count equals the number of "assistant could not answer" replies in all 8 reports that have one.
+2. Log against reports: all 10 automatic `RUN_LOG.md` entries match their report files, rebuilt with a second parser. 0 differences.
+3. Replies against records: all 19 answer-labeled replies from the first run on `cd4fa26` read against the patients' records and the interval test table. Every fact matches. Claude checked them first. Maya then checked the same 19 herself, from a table of shortened replies next to the record values, and found them consistent.
+4. Tokens: about 1,648 input tokens per Claude call in both the real runs (47 calls, because 4 questions are handled by the safety screen) and the ablation run (51 calls), and about 70 output tokens per reply.
+
+**What this shows:** the reports, the log and the answered replies agree with each other and with the records.
+
+**What this does not show:**
+- About 1,000 input tokens per call are not explained by our own prompt (about 650 tokens plus the record and question). I think the `claude -p` command's own context accounts for them, and cached tokens count as input, but I did not confirm it.
+- Only the first run's answers were read against records, not every run's.
+- The refusal and handoff replies cannot be checked against a record, so they were not audited for truth.
+- Maya's check used a table of shortened replies that Claude prepared, not the full report files, and covered the first run only. The same session that built the audit tools produced the table.
