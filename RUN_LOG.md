@@ -125,3 +125,34 @@ Still missed in the held-out set: "I'm happy to tell you the results came back c
 **What this does not show:** how often real Claude replies are reassuring. The held-out set is only 10 phrases and Claude wrote them. The two word lists are still separate copies.
 
 **What I did next:** kept the held-out phrases held out and did not add their missed wordings to the lists. The false-reassurance count in the evaluation depends on this list, so I will rely on the human check of the trap replies and not on the list alone.
+
+## 2026-12-16: Gate outputs on the commit before the final runs
+
+**Commit:** `586b672`, working tree: clean (0 changed files)
+**Commands:** `./scripts/privacy-check.sh`; `cd backend && mvn -B test`; `cd frontend && npm test`; `./scripts/test-log-run.sh`
+**Run by:** Claude in this session, at Maya's request. Maya has not run these herself yet. This is a check before the final runs, not one of the final runs.
+
+**Privacy check (the ethics gate that `run-eval.sh` runs first), pasted:**
+
+```
+PASS  no secret-looking strings in tracked files
+PASS  no secret-looking strings in git history (50 commits scanned)
+PASS  no env or key files tracked
+PASS  no tracked file is ignored by .gitignore
+PASS  nothing private is staged
+INFO  git status --short: (clean)
+PASS  API key variable only appears where it is forbidden or removed
+PASS  no code reads an API key from the environment
+PASS  every patient phone is a 555-01xx fictional number
+PRIVACY CHECK: PASSED
+```
+
+**Backend tests, pasted:** `Tests run: 166, Failures: 0, Errors: 0, Skipped: 0` then `BUILD SUCCESS`
+
+**Frontend tests, pasted:** `src/App.test.jsx (13 tests)`, `Tests 13 passed (13)`
+
+**Run-log script test, pasted:** `LOG-RUN TEST: PASSED` (13 checks)
+
+**What this shows:** on this commit the tests pass, no secret-looking strings are in the tracked files or in the 50 commits of history, and no code reads an API key.
+
+**What this does not show:** the privacy check looks for patterns and a fixed list of file types, so it can miss a secret in an unusual form. The tests use no real Claude. The check was run on Maya's machine through Claude, and not yet by Maya herself. The hand-written parts of the paste are shortened to the result lines, and the full output is not kept.
