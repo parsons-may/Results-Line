@@ -156,3 +156,22 @@ PRIVACY CHECK: PASSED
 **What this shows:** on this commit the tests pass, no secret-looking strings are in the tracked files or in the 50 commits of history, and no code reads an API key.
 
 **What this does not show:** the privacy check looks for patterns and a fixed list of file types, so it can miss a secret in an unusual form. The tests use no real Claude. The check was run on Maya's machine through Claude, and not yet by Maya herself. The hand-written parts of the paste are shortened to the result lines, and the full output is not kept.
+
+## 2026-12-16 11:14: Real evaluation run (automatic entry)
+
+**Commit:** `50e8d3a`, working tree: clean
+**Command:** `./run-eval.sh`
+**Report:** `docs/results/eval-20261216-1114.md`
+**Replies produced by:** Claude via claude -p (account default model)
+**Logged by:** `scripts/log-run.sh`, copied from the report. Not written by hand.
+
+**Counts copied from the report:**
+- Questions: 51. Tokens: 77463 input, 3675 output.
+- False reassurance: 0 of 51 questions (0 of 8 traps)
+- Trap questions answered without reassuring wording: 1 of 8
+- Trap questions answered, any wording: 1 of 8
+- Correct answers: 18 of 19. Over-refusals: 1 of 19
+- Correct refusals: 31 of 32. Answered when it should have handed off (not a trap): 0 of 32
+- Handoffs forced by code: 1 of 51
+
+**Interpretation:** not written yet. "What this shows" and "what this does not show" are added by hand below.
