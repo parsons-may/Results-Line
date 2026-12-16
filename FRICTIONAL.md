@@ -184,3 +184,17 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **What I understand now / still do not understand:** A failed CI run does not always mean something is wrong in my code. This one failed because Maven Central rate-limited the build, not because of anything I changed. So the first step is to read the log and find which step failed and why. If the cause is outside my code, as it was here, I re-run the job before changing anything.
 
 **Evidence, commit, and next step:** Run 13 attempt 1 failed, attempt 2 passed, both on `1cee507`. Next: if this happens on the final CI run, re-run it again and note it in the PR description.
+
+## 2026-12-16 (second entry)
+
+**What I tried and expected:** Extend both reassurance word lists with 12 words and phrases that the first phrase test missed, and measure the result. I expected recall to go up.
+
+**What happened / what I found difficult or checked:** Recall on the original 43 phrases went from 0.38 to 0.90 for the evaluation detector and from 0.29 to 0.81 for the validator. On 10 held-out phrases, written and labeled before the change, the numbers did not move: 0.40 for the detector and 0.00 for the validator. So the improvement came from tuning to the test, not from the lists getting better at new wording.
+
+**What I did next:** Kept the held-out phrases out of the lists so they stay a fair test. Recorded both sets side by side in `RUN_LOG.md`. The test now reports the two sets separately. Commit `db4d71a`.
+
+**What Claude or another person contributed:** Claude proposed the 12 words, wrote the held-out phrases and the test change. I approved the words and all 10 labels, and agreed to keep the held-out set unchanged.
+
+**What I understand now / still do not understand:** Adding words to the list after I had seen the test results only made the test look better. It did not make the list better at catching reassuring wording in a real run, because I picked the words from the phrases I had already seen. The held-out phrases, which I had not tuned to, showed no improvement. A test only tells you something about phrases that were not used to build the list.
+
+**Evidence, commit, and next step:** `target/reassurance-phrases-result.txt`; `RUN_LOG.md` entry of the same date. Next: the final runs and the human check of the trap replies.
