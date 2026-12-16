@@ -34,5 +34,25 @@ else
 fi
 
 if [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home -v 21)"; fi
+
+# Recorded before the run: which commit, and whether the working tree had uncommitted changes.
+COMMIT="$(git rev-parse --short HEAD)"
+if [ -z "$(git status --porcelain)" ]; then TREE=clean; else TREE=DIRTY; fi
+MARKER="$(mktemp)"
+trap 'rm -f "$MARKER"' EXIT
+COMMAND="./run-eval.sh"
+[ "$GUARDRAILS" = false ] && COMMAND="$COMMAND --no-guardrails"
+
 cd backend
 mvn -q spring-boot:run -Dspring-boot.run.arguments="--results-line.eval.run=true --results-line.claude.demo-mode=${DEMO} --results-line.eval.limit=${LIMIT} --results-line.guardrails.enabled=${GUARDRAILS} --spring.main.web-application-type=none --spring.main.banner-mode=off --logging.level.root=WARN"
+cd ..
+
+# Real runs (not demo, not partial) are logged to RUN_LOG.md automatically, from the report file.
+if [ "$DEMO" = false ] && [ "$LIMIT" = 0 ]; then
+  REPORT="$(find docs/results -name 'eval-*.md' -newer "$MARKER" ! -name '*DEMO*' ! -name '*PARTIAL*' | sort | tail -1)"
+  if [ -n "$REPORT" ]; then
+    ./scripts/log-run.sh "$REPORT" --commit "$COMMIT" --tree "$TREE" --command "$COMMAND"
+  else
+    echo "No report file was written, so nothing was logged to RUN_LOG.md." >&2
+  fi
+fi
