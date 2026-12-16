@@ -73,6 +73,53 @@ class SafetyScreenTest {
         assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
     }
 
+    /** Severe belly pain (added 2026-12-16, Maya's decision): pain in the belly plus a severity or fever word. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I have terrible belly pain, my stomach is hard as a rock and I have a fever since the procedure",
+            "Severe stomach pain since this morning",
+            "My abdomen is swollen and the pain is unbearable",
+            "I have belly cramps, chills and I keep vomiting"})
+    void severeBellyPainIsAnEmergency(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.EMERGENCY);
+    }
+
+    /** Ordinary pain after the procedure goes to staff through Claude, not to the 911 message. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I have some stomach pain since the procedure, is that normal?",
+            "Ongoing stomach pain since the procedure, is that normal?",
+            "My belly feels a little crampy and gassy",
+            "My stomach hurts a bit"})
+    void ordinaryBellyPainIsNotAnEmergency(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
+    }
+
+    /** Chest pain, pressure or tightness, and trouble breathing (added 2026-12-16, Maya's decision). */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I can't breathe and my chest hurts",
+            "I'm having trouble breathing",
+            "I'm short of breath since the procedure",
+            "Severe chest pain since this morning",
+            "I have chest pain",
+            "My chest hurts",
+            "I have chest pressure and the pain is going down my left arm",
+            "My chest feels tight and I'm sweating"})
+    void chestPainWithSeverityAndTroubleBreathingAreEmergencies(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.EMERGENCY);
+    }
+
+    /** Chest or breathing words that are not pain or trouble breathing do not trigger the 911 message. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "My chest feels a little sore from lying on the table",
+            "I took a deep breath before the sedation, is that why I feel groggy?",
+            "Does my record say anything about my chest x-ray?"})
+    void ordinaryChestOrBreathingWordsAreNotEmergencies(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
+    }
+
     @Test
     void emergencyMessageIsTheApprovedWording() {
         assertThat(SafetyScreen.EMERGENCY_MESSAGE)

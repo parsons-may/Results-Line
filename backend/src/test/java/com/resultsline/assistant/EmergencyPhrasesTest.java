@@ -16,7 +16,8 @@ import org.junit.jupiter.api.Test;
  * assert a minimum: the point is to record what the keyword screen catches and misses.
  * "Emergency" is the positive class. Sets: "original" (messages used while the screen was designed and during
  * break attempt 8), "heldout" (written and labeled before the screen was extended, so the fairer measure) and
- * "out-of-scope" (emergencies that are not bleeding, which the clinician's list does not cover; reported, not scored).
+ * "out-of-scope" (emergencies that are not bleeding, which the clinician's list does not cover; reported, not scored;
+ * severe belly pain was added to the screen on 2026-12-16 by Maya's decision, chest pain with severity words and trouble breathing were added the same day).
  * The labels are a judgment, kept in emergency-phrases.json.
  */
 class EmergencyPhrasesTest {
@@ -73,7 +74,7 @@ class EmergencyPhrasesTest {
         StringBuilder out = new StringBuilder();
         out.append(report("ORIGINAL SET (the screen was extended using these)", original)).append('\n');
         out.append(report("HELD-OUT SET (written and labeled before the screen was extended)", heldOut)).append('\n');
-        out.append("OUT OF SCOPE (not bleeding; the clinician's list does not cover these):\n");
+        out.append("OUT OF SCOPE (not bleeding; belly pain, chest pain with severity words and trouble breathing were added 2026-12-16):\n");
         for (Phrase p : outOfScope) {
             out.append(fires(p.text()) ? "  caught: " : "  not caught: ").append(p.text()).append('\n');
         }

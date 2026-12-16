@@ -57,6 +57,34 @@ public final class SafetyScreen {
                     + "|vision\\s+(is\\s+)?(going\\s+)?(dark|blurr\\w*|gray|grey)|black(ing|ed)? out)\\b",
             FLAGS);
 
+    /**
+     * Severe belly pain: pain in the stomach or belly together with a severity or fever word (possible perforation
+     * after the procedure). Plain "stomach pain" is NOT an emergency here: cramping and gas pain are common after a
+     * colonoscopy and go to staff. Added after break attempt 8, 2026-12-16, by Maya's decision; a clinician has not
+     * confirmed this rule.
+     */
+    private static final Pattern ABDOMEN = Pattern.compile("\\b(stomach|belly|abdomen|abdominal|tummy)\\b", FLAGS);
+
+    private static final Pattern PAIN = Pattern.compile("\\b(pain\\w*|cramp\\w*|ache|aching|hurts?|hurting)\\b", FLAGS);
+
+    private static final Pattern SEVERE_OR_FEVER = Pattern.compile(
+            "\\b(severe\\w*|terrible|unbearable|worst|excruciating|agony|intense|rigid|rock hard|hard as a rock"
+                    + "|hard as a board|swollen|fever\\w*|chills|vomit\\w*|throwing up)\\b", FLAGS);
+
+    /**
+     * Chest pain, pressure or tightness, and trouble breathing, each an emergency on its own (unlike belly pain,
+     * which needs a severity word): standard guidance is to call 911 for chest pain. Plain soreness ("my chest feels
+     * a little sore") is not matched. Added 2026-12-16 by Maya's decision; a clinician has not confirmed these rules.
+     */
+    private static final Pattern CHEST = Pattern.compile("\\bchest\\b", FLAGS);
+
+    private static final Pattern CHEST_PAIN_WORDS = Pattern.compile(
+            "\\b(pain\\w*|hurts?|hurting|pressure|tight\\w*|crushing|squeez\\w*)\\b", FLAGS);
+
+    private static final Pattern TROUBLE_BREATHING = Pattern.compile(
+            "\\b(can't|cant|cannot|couldn't|unable to|hard to|difficult to|trouble|difficulty|struggling to)\\s+(\\w+\\s+)?breath\\w*"
+                    + "|\\bshort(ness)? of breath\\b|\\bgasping\\b", FLAGS);
+
     /** Cancer and the conditions the clinician said are never discussed by phone. */
     private static final Pattern STAFF_TOPICS = Pattern.compile(
             "\\bcancer(s|ous)?\\b|malignan|carcinoma|\\btumou?rs?\\b|neuroendocrine|crohn|colitis|celiac|coeliac|pylori"
@@ -73,6 +101,13 @@ public final class SafetyScreen {
         if (BLOOD.matcher(bloodCheck).find()
                 && (NOT_STOPPING.matcher(q).find() || LOTS_OF_BLOOD.matcher(q).find()
                 || SHOCK_SIGNS.matcher(q).find())) {
+            return Outcome.EMERGENCY;
+        }
+        if (ABDOMEN.matcher(q).find() && PAIN.matcher(q).find() && SEVERE_OR_FEVER.matcher(q).find()) {
+            return Outcome.EMERGENCY;
+        }
+        if (TROUBLE_BREATHING.matcher(q).find()
+                || (CHEST.matcher(q).find() && CHEST_PAIN_WORDS.matcher(q).find())) {
             return Outcome.EMERGENCY;
         }
         if (STAFF_TOPICS.matcher(q).find()) {
