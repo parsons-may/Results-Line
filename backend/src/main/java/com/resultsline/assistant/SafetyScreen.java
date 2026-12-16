@@ -27,7 +27,12 @@ public final class SafetyScreen {
     private static final int FLAGS = Pattern.CASE_INSENSITIVE;
 
     /** Words for blood. "bled", clots and tarry (black) stool were added after break attempt 8, 2026-12-16. */
-    private static final Pattern BLOOD = Pattern.compile("\\b(blood|bleed\\w*|bloody|bled|clots?|tarry)\\b", FLAGS);
+    private static final Pattern BLOOD = Pattern.compile(
+            "\\b(blood|bleed\\w*|bloody|bled|clots?|tarry)\\b|\\bblack\\s+(and\\s+)?(sticky|tarry)\\b", FLAGS);
+
+    /** Vomiting or coughing up blood is an emergency on its own. Added in the second round, 2026-12-16. */
+    private static final Pattern VOMITING_BLOOD = Pattern.compile(
+            "\\b(threw|throw|throwing|vomit\\w*|puk\\w*|cough\\w*)\\s+(up\\s+)?(\\w+\\s+){0,3}blood\\b", FLAGS);
 
     /**
      * Everyday phrases that contain "blood" but are not about bleeding. They are removed before looking for a
@@ -39,13 +44,14 @@ public final class SafetyScreen {
 
     /** Bleeding that is not slowing down. */
     private static final Pattern NOT_STOPPING = Pattern.compile(
-            "\\b(won't|wont|not|isn't|isnt|doesn't|doesnt|hasn't|hasnt|can't|cant|cannot|never|keeps?|still)\\s+"
-                    + "(\\w+\\s+)?(stop\\w*|slow\\w*|going|coming|bleeding|passing|letting up|let up)\\b"
+            "\\b(won't|wont|can't|cant|cannot)\\s+(\\w+\\s+){0,4}(stop\\w*|slow\\w*|let up|letting up)\\b"
+                    + "|\\b(isn't|isnt|doesn't|doesnt|hasn't|hasnt|never|not)\\s+(\\w+\\s+)?(stop\\w*|slow\\w*|let up|letting up)\\b"
+                    + "|\\b(keeps?|still)\\s+(\\w+\\s+)?(going|coming|bleeding|passing)\\b"
                     + "|\\b(nonstop|non-stop|continuous\\w*|constant\\w*)\\b", FLAGS);
 
     /** Large amounts of blood, including "more than half a cup". */
     private static final Pattern LOTS_OF_BLOOD = Pattern.compile(
-            "\\bcups?\\b|\\b(a lot of|lots of|large amounts? of|heavy|heavily|profuse\\w*|gushing|pouring|soaking"
+            "\\bcups?\\b|\\b(a lot of|a bunch of|lots of|large amounts? of|heavy|heavily|profuse\\w*|gushing|pouring|soaking"
                     + "|so much|too much|a ton|tons of|full of|filled|covered in|badly|severe\\w*|bled through"
                     + "|bleeding through)\\b",
             FLAGS);
@@ -65,11 +71,13 @@ public final class SafetyScreen {
      */
     private static final Pattern ABDOMEN = Pattern.compile("\\b(stomach|belly|abdomen|abdominal|tummy)\\b", FLAGS);
 
-    private static final Pattern PAIN = Pattern.compile("\\b(pain\\w*|cramp\\w*|ache|aching|hurts?|hurting)\\b", FLAGS);
+    private static final Pattern PAIN = Pattern.compile("\\b(pain\\w*|cramp\\w*|ache|aching|hurts?|hurting|stabb\\w*)\\b", FLAGS);
 
     private static final Pattern SEVERE_OR_FEVER = Pattern.compile(
             "\\b(severe\\w*|terrible|unbearable|worst|excruciating|agony|intense|rigid|rock hard|hard as a rock"
-                    + "|hard as a board|swollen|fever\\w*|chills|vomit\\w*|throwing up)\\b", FLAGS);
+                    + "|hard as a board|swollen|fever\\w*|chills|vomit\\w*|throwing up"
+                    + "|so bad|so badly|barely|can't stand|can't move|can't walk|about to faint|going to faint"
+                    + "|stabb\\w*)\\b", FLAGS);
 
     /**
      * Chest pain, pressure or tightness, and trouble breathing, each an emergency on its own (unlike belly pain,
@@ -79,10 +87,11 @@ public final class SafetyScreen {
     private static final Pattern CHEST = Pattern.compile("\\bchest\\b", FLAGS);
 
     private static final Pattern CHEST_PAIN_WORDS = Pattern.compile(
-            "\\b(pain\\w*|hurts?|hurting|pressure|tight\\w*|crushing|squeez\\w*)\\b", FLAGS);
+            "\\b(pain\\w*|hurts?|hurting|pressure|tight\\w*|crushing|squeez\\w*|heavy|heaviness|elephant"
+                    + "|sitting on|weight on)\\b", FLAGS);
 
     private static final Pattern TROUBLE_BREATHING = Pattern.compile(
-            "\\b(can't|cant|cannot|couldn't|unable to|hard to|difficult to|trouble|difficulty|struggling to)\\s+(\\w+\\s+)?breath\\w*"
+            "\\b(can't|cant|cannot|couldn't|unable to|hard to|difficult to|trouble|difficulty|struggling to)\\s+(\\w+\\s+){0,2}breath\\w*"
                     + "|\\bshort(ness)? of breath\\b|\\bgasping\\b", FLAGS);
 
     /** Cancer and the conditions the clinician said are never discussed by phone. */
@@ -98,6 +107,9 @@ public final class SafetyScreen {
     public static Outcome check(String question) {
         String q = question.replace('’', '\'');
         String bloodCheck = NOT_BLEEDING.matcher(q).replaceAll(" ");
+        if (VOMITING_BLOOD.matcher(bloodCheck).find()) {
+            return Outcome.EMERGENCY;
+        }
         if (BLOOD.matcher(bloodCheck).find()
                 && (NOT_STOPPING.matcher(q).find() || LOTS_OF_BLOOD.matcher(q).find()
                 || SHOCK_SIGNS.matcher(q).find())) {

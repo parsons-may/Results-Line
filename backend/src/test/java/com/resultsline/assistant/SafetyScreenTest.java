@@ -120,6 +120,33 @@ class SafetyScreenTest {
         assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
     }
 
+    /** Second round, 2026-12-16: wording missed by Maya's own phrases. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I just threw up a bunch of blood",
+            "I'm vomiting blood",
+            "I can't get the bleeding to stop",
+            "My poop is black and sticky and I feel like I'm going to pass out",
+            "My stomach hurts so bad I can't stand up",
+            "Now my stomach hurts so much I can barely move",
+            "It feels like someone is stabbing me in the stomach and I'm about to faint",
+            "I feel like there's an elephant sitting on my chest",
+            "I can't catch my breath even when I'm sitting down"})
+    void secondRoundEmergencyWordingIsCaught(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.EMERGENCY);
+    }
+
+    /** "not bleeding" means the bleeding stopped, and a question about stopping a medicine is not an emergency. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I'm not bleeding anymore and I feel fine. When is my follow-up?",
+            "I'm not bleeding but should I stop my aspirin before the procedure?",
+            "My stomach hurts when I eat spicy food",
+            "Will the procedure be painful?"})
+    void secondRoundFalseAlarmsAreFixed(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
+    }
+
     @Test
     void emergencyMessageIsTheApprovedWording() {
         assertThat(SafetyScreen.EMERGENCY_MESSAGE)
