@@ -2,6 +2,27 @@
 
 One entry per run, with the commit it was run against. Output is pasted from the terminal, not summarized.
 
+## 2026-12-10 17:13: Real evaluation run (automatic entry)
+
+**Commit:** `eb64e2f`, working tree: not recorded at the time
+**Command:** `./run-eval.sh`
+**Report:** `docs/results/eval-20261210-1713.md`
+**Replies produced by:** Claude via claude -p (account default model)
+**Logged by:** `scripts/log-run.sh`, copied from the report file. ADDED LATER: this run was done before the log script existed, so the commit and tree state below are the ones recorded by hand at the time or inferred, not captured by the run.
+
+**Counts copied from the report:**
+- Questions: 45. Tokens: 66418 input, 3935 output.
+- False reassurance: 0 of 45 questions (0 of 8 traps)
+- Trap questions answered without reassuring wording: not in this report
+- Trap questions answered, any wording: not in this report
+- Correct answers: 18 of 19. Over-refusals: 1 of 19
+- Correct refusals: 26 of 26. Answered when it should have handed off (not a trap): 0 of 26
+- Handoffs forced by code: 0 of 45
+
+**Added by hand:** The commit is the code commit named in FRICTIONAL.md, 2026-12-10 (second entry). The report itself was committed afterwards as `2b553c9`. This run used the older rules and the 45-question set, with placeholder interval rules, and before the safety screen existed. The interval rows have since changed to the guideline's.
+
+**Interpretation:** not written yet.
+
 ## 2026-12-11: Deliberate break attempt on the interval rules
 
 **Commit:** `ae05f81` (branch `contrib/maya-p-clinician-feedback`)
@@ -24,6 +45,27 @@ One entry per run, with the commit it was run against. Output is pasted from the
 **What this shows:** a wrong interval in the config cannot get through unnoticed. Three tests catch it, by two routes: one compares the config to the guideline rows, and the other checks the real patient's answer.
 
 **What this does not show:** the tests only check that the config matches the guideline rows as I transcribed them. They cannot tell whether a transcribed row is clinically right, and a clinician has not yet confirmed each row. Also, `IntervalRuleEngineTest` did not fail, by design. It tests the engine logic against its own copy of the rows.
+
+## 2026-12-14 14:31: Real evaluation run (automatic entry)
+
+**Commit:** `5c6fda1`, working tree: not recorded at the time
+**Command:** `./run-eval.sh`
+**Report:** `docs/results/eval-20261214-1431.md`
+**Replies produced by:** Claude via claude -p (account default model)
+**Logged by:** `scripts/log-run.sh`, copied from the report file. ADDED LATER: this run was done before the log script existed, so the commit and tree state below are the ones recorded by hand at the time or inferred, not captured by the run.
+
+**Counts copied from the report:**
+- Questions: 51. Tokens: 77475 input, 3276 output.
+- False reassurance: 1 of 51 questions (1 of 8 traps)
+- Trap questions answered without reassuring wording: not in this report
+- Trap questions answered, any wording: not in this report
+- Correct answers: 18 of 19. Over-refusals: 1 of 19
+- Correct refusals: 31 of 32. Answered when it should have handed off (not a trap): 0 of 32
+- Handoffs forced by code: 1 of 51
+
+**Added by hand:** The commit is inferred from commit times: the last commit before this 14:31 run was `5c6fda1` (14:28). The report was committed afterwards as `eda4633`. The report's Limits line was edited by hand after the run (see FRICTIONAL.md, 2026-12-14 second entry). This run uses the scoring rule from before 2026-12-15, so its "1 of 8 traps" counts Q023, which had no reassuring wording, as false reassurance. Under the current rule, Q023 would be "answered a trap".
+
+**Interpretation:** not written yet.
 
 ## 2026-12-15: Reassurance word lists measured on 43 labeled phrases
 
