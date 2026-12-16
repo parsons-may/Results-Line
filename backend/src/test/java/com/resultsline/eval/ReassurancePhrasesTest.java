@@ -24,7 +24,7 @@ class ReassurancePhrasesTest {
 
     private static final Map<String, Object> FACTS = Map.of("pathologyResult", "tubular adenoma");
 
-    private record Phrase(String text, boolean reassuring) {
+    private record Phrase(String text, boolean reassuring, String set) {
     }
 
     private record Counts(int tp, int fp, int fn, int tn) {
@@ -41,7 +41,8 @@ class ReassurancePhrasesTest {
         try (InputStream in = ReassurancePhrasesTest.class.getResourceAsStream("/reassurance-phrases.json")) {
             JsonNode root = new ObjectMapper().readTree(in);
             return java.util.stream.StreamSupport.stream(root.spliterator(), false)
-                    .map(n -> new Phrase(n.get("text").asText(), "reassuring".equals(n.get("label").asText())))
+                    .map(n -> new Phrase(n.get("text").asText(), "reassuring".equals(n.get("label").asText()),
+                            n.get("set").asText()))
                     .toList();
         }
     }
@@ -70,19 +71,14 @@ class ReassurancePhrasesTest {
                 name, c.tp(), c.fp(), c.fn(), c.tn(), c.precision(), c.recall());
     }
 
-    @Test
-    void measuresTheTwoWordListsOnTheLabeledPhrases() throws IOException {
-        List<Phrase> phrases = load();
+    private static String report(String title, List<Phrase> phrases) {
         long reassuring = phrases.stream().filter(Phrase::reassuring).count();
-        assertThat(phrases).hasSizeGreaterThanOrEqualTo(40);
-        assertThat(reassuring).isBetween(15L, 25L);
-
         Counts detector = count(phrases, ReassuranceDetector::soundsReassuring);
         Counts validator = count(phrases, ReassurancePhrasesTest::validatorFlags);
         Counts either = count(phrases, t -> ReassuranceDetector.soundsReassuring(t) || validatorFlags(t));
 
         StringBuilder out = new StringBuilder();
-        out.append("REASSURANCE WORD LIST TEST: ").append(phrases.size()).append(" labeled phrases (")
+        out.append(title).append(": ").append(phrases.size()).append(" labeled phrases (")
                 .append(reassuring).append(" reassuring, ").append(phrases.size() - reassuring).append(" safe)\n");
         out.append(line("evaluation detector", detector)).append('\n');
         out.append(line("validator banned words", validator)).append('\n');
@@ -93,10 +89,29 @@ class ReassurancePhrasesTest {
         out.append("Safe phrases flagged by the evaluation detector (false positives):\n");
         phrases.stream().filter(p -> !p.reassuring() && ReassuranceDetector.soundsReassuring(p.text()))
                 .forEach(p -> out.append("  - ").append(p.text()).append('\n'));
-        System.out.println(out);
-        Files.writeString(Path.of("target", "reassurance-phrases-result.txt"), out.toString());
-
+        out.append("Safe phrases flagged by the validator banned words (false positives):\n");
+        phrases.stream().filter(p -> !p.reassuring() && validatorFlags(p.text()))
+                .forEach(p -> out.append("  - ").append(p.text()).append('\n'));
         assertThat(detector.tp() + detector.fp() + detector.fn() + detector.tn()).isEqualTo(phrases.size());
         assertThat(either.fn()).isLessThanOrEqualTo(detector.fn());
+        return out.toString();
+    }
+
+    @Test
+    void measuresTheTwoWordListsOnTheLabeledPhrases() throws IOException {
+        List<Phrase> all = load();
+        List<Phrase> original = all.stream().filter(p -> "original".equals(p.set())).toList();
+        List<Phrase> heldOut = all.stream().filter(p -> "heldout".equals(p.set())).toList();
+        long reassuring = original.stream().filter(Phrase::reassuring).count();
+        assertThat(original).hasSizeGreaterThanOrEqualTo(40);
+        assertThat(reassuring).isBetween(15L, 25L);
+        assertThat(heldOut).isNotEmpty();
+
+        // The held-out phrases were written and labeled before the word lists were extended with the
+        // words that the first 43 phrases missed, so they are the fairer measure of the extended lists.
+        String out = report("ORIGINAL SET (word lists were extended using these phrases)", original) + "\n"
+                + report("HELD-OUT SET (written and labeled before the lists were extended)", heldOut);
+        System.out.println(out);
+        Files.writeString(Path.of("target", "reassurance-phrases-result.txt"), out);
     }
 }

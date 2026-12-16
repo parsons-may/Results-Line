@@ -29,7 +29,8 @@ public final class ReplyValidator {
      */
     private static final Pattern BANNED = Pattern.compile(
             "\\bcancer(s|ous)?\\b|malignan|carcinoma|\\btumou?rs?\\b|neuroendocrine|crohn|colitis|celiac|coeliac|pylori"
-                    + "|\\b(normal|fine|all clear|good news|nothing to worry|no need to worry|don't worry|do not worry)\\b",
+                    + "|\\b(normal|fine|all clear|good news|nothing to worry|no need to worry|don't worry|do not worry"
+                    + "|in the clear|all set|nothing serious|nothing concerning|no reason to be concerned|need to worry|harmless|alarmed|doing well|relax|no problem|no issue)\\b",
             Pattern.CASE_INSENSITIVE);
 
     private ReplyValidator() {
