@@ -129,8 +129,57 @@ describe('call screen', () => {
     await user.click(screen.getByRole('button', { name: 'Ask' }))
 
     expect(await screen.findByText("I'll pass you to a staff member.")).toBeInTheDocument()
-    expect(screen.getByText('Staff note: medical advice')).toBeInTheDocument()
+    expect(screen.getByText('Staff note (not spoken to the caller): medical advice')).toBeInTheDocument()
     expect(screen.queryByText(/Record fields used/)).not.toBeInTheDocument()
+  })
+
+  it('shows the 911 message as an alert that stands out from a normal handoff', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    api.ask
+      .mockResolvedValueOnce({
+        type: 'handoff',
+        text: 'This may be an emergency. Please hang up and call 911 now.',
+        fieldsUsed: [],
+        reason: 'possible emergency',
+      })
+      .mockResolvedValueOnce({
+        type: 'handoff',
+        text: "I'll pass you to a staff member.",
+        fieldsUsed: [],
+        reason: 'medical advice',
+      })
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    await fillAndVerify(user)
+    await user.type(await screen.findByLabelText('Your question'), 'I am bleeding a lot')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveClass('emergency')
+    expect(alert).toHaveTextContent('call 911 now')
+
+    await user.type(screen.getByLabelText('Your question'), 'So I am fine?')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+    await screen.findByText("I'll pass you to a staff member.")
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('shows Thinking while a question is waiting for a reply and removes it afterwards', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    let reply
+    api.ask.mockReturnValue(new Promise((resolve) => (reply = resolve)))
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    await fillAndVerify(user)
+    await user.type(await screen.findByLabelText('Your question'), 'How many polyps?')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+
+    expect(await screen.findByText('Thinking…')).toBeInTheDocument()
+    reply({ type: 'answer', text: 'Your record shows 2 polyps.', fieldsUsed: ['polypCount'], reason: null })
+    expect(await screen.findByText('Your record shows 2 polyps.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('Thinking…')).not.toBeInTheDocument())
   })
 
   it('shows an error message when the server call fails', async () => {

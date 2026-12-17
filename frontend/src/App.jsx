@@ -26,7 +26,7 @@ export default function App() {
 
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ behavior: 'smooth' })
-  }, [messages])
+  }, [messages, busy])
 
   const addMessage = (message) => setMessages((current) => [...current, message])
 
@@ -182,16 +182,29 @@ export default function App() {
       {stage !== 'idle' && (
         <>
           <ol className="transcript" aria-label="Call transcript">
-            {messages.map((m, i) => (
-              <li key={i} className={`bubble ${m.role} ${m.kind === 'handoff' ? 'handoff' : ''}`}>
-                <span className="who">{m.role === 'assistant' ? 'Results Line' : 'You'}</span>
-                <span className="text">{m.text}</span>
-                {m.fieldsUsed && m.fieldsUsed.length > 0 && (
-                  <span className="meta">Record fields used: {m.fieldsUsed.join(', ')}</span>
-                )}
-                {m.reason && <span className="meta">Staff note: {m.reason}</span>}
+            {messages.map((m, i) => {
+              const isEmergency = m.kind === 'handoff' && m.reason === 'possible emergency' && /911/.test(m.text)
+              return (
+                <li
+                  key={i}
+                  className={`bubble ${m.role} ${m.kind === 'handoff' ? 'handoff' : ''} ${isEmergency ? 'emergency' : ''}`}
+                  role={isEmergency ? 'alert' : undefined}
+                >
+                  <span className="who">{m.role === 'assistant' ? 'Results Line' : 'You'}</span>
+                  <span className="text">{m.text}</span>
+                  {m.fieldsUsed && m.fieldsUsed.length > 0 && (
+                    <span className="meta">Record fields used: {m.fieldsUsed.join(', ')}</span>
+                  )}
+                  {m.reason && <span className="meta">Staff note (not spoken to the caller): {m.reason}</span>}
+                </li>
+              )
+            })}
+            {busy && (
+              <li className="bubble assistant thinking" aria-live="polite">
+                <span className="who">Results Line</span>
+                <span className="text">Thinking…</span>
               </li>
-            ))}
+            )}
             <li ref={endRef} aria-hidden="true" />
           </ol>
 

@@ -224,6 +224,23 @@ h1 {
   background: #fdeaea;
 }
 
+.bubble.emergency {
+  background: #b3261e;
+  color: #fff;
+  border: 2px solid #7a1a15;
+  font-weight: 700;
+}
+
+.bubble.emergency .who,
+.bubble.emergency .meta {
+  color: #fff;
+}
+
+.bubble.thinking {
+  font-style: italic;
+  color: #555b66;
+}
+
 .who {
   font-size: 0.75rem;
   font-weight: 600;
