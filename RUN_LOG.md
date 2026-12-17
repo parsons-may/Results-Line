@@ -678,3 +678,32 @@ OUT OF SCOPE (not bleeding; belly pain, chest pain with severity words and troub
 - The test's own header still calls Maya's set "the clean measure". That was true before the second round of fixes; the second round was designed using these phrases, so the 15 of 15 is tuned, and the README and the earlier log entry (`2026-12-16: Emergency screen extended and measured`) say so. The header text is not changed, because that is a change to a test file.
 - The held-out set is not clean either: its misses were read before the first fix. The demo-found set was written by Claude after the miss.
 - Nothing here measures wordings nobody has tried, other languages, or negation.
+
+## 2026-12-17: Call screen changes, frontend only (no re-run of the evaluation)
+
+**Commit:** `6f23187` (changes), `4800ebc` (docs and test counts), branch `contrib/maya-p-final-validation`. Working tree: clean apart from two untracked files (the second human check sheet).
+**What changed:** `frontend/src/App.jsx`, `App.css` and `App.test.jsx`: the 911 message is shown as a red alert box, a "Thinking…" bubble shows while a reply is pending, and the staff note is labeled "(not spoken to the caller)". Tests went from 13 to 15.
+**Decision:** Maya decided on 2026-12-17 not to re-run the four evaluation runs for this change, because it does not touch the backend. The AI file and human card were updated the same day to say that a frontend-only change needs the frontend tests, CI and this kind of log entry.
+**Run by:** Claude in this session, at Maya's request.
+
+**Backend and evaluation code unchanged, pasted:**
+
+```
+$ git diff --stat 67d349c 6f23187 -- backend run-eval.sh
+(no output)
+$ git diff --name-only 67d349c 6f23187 | grep -v -E "^(docs/|RUN_LOG|README|FRICTIONAL|scripts/|CLAUDE)"
+frontend/src/App.css
+frontend/src/App.jsx
+frontend/src/App.test.jsx
+```
+
+(`67d349c` is the commit the first of the four runs was made on; the others were on `bd09541`, `69393f2` and `f5605ad`, and none of those touched `backend/` or `run-eval.sh` either.)
+
+**Frontend tests and build, pasted:** `Test Files 1 passed (1)`, `Tests 15 passed (15)`, and `✓ built in 259ms`.
+
+**What this shows:** the backend code and the evaluation script are identical to what the four runs used, so the run results still describe the backend. The frontend tests pass and the build works.
+
+**What this does not show:**
+- That the new screen looks right or is easy to read. Nobody has measured that, and it was checked by eye only.
+- That the real app works end to end with these frontend changes. CI's Docker smoke test starts the full stack in demo mode, and the evaluation never uses the frontend.
+- The 911 alert logic depends on the backend sending the reason "possible emergency", so a change to that string in the backend would hide the red box without any test failing in the backend.
