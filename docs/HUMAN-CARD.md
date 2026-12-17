@@ -9,7 +9,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 ## What it can and cannot verify
 
 **It can verify, with a command and a number:**
-- The code does what the tests say. 229 backend tests and 13 frontend tests, no model needed.
+- The code does what the tests say. 229 backend tests and 15 frontend tests, no model needed.
 - Every interval row in the rule table matches the guideline rows as transcribed, one test per row.
 - Claude's reply has the right shape, cites real record fields, contains no number that is not in a cited field, and contains none of the banned words.
 - Over a set of 51 labeled questions, how many answers were right, how many refusals were right, and how many replies were falsely reassuring.
@@ -33,7 +33,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 | Command | What it does | What you should see |
 |---|---|---|
 | `cd backend && mvn test` | Runs the backend tests with fake model replies | `Tests run: 229, Failures: 0, Errors: 0` |
-| `cd frontend && npm install && npm test` | Runs the call screen tests | 13 passed |
+| `cd frontend && npm install && npm test` | Runs the call screen tests | 15 passed |
 | `./scripts/privacy-check.sh` | Scans for secrets, key files, ignored files and non-fictional phone numbers | each check `PASS`, last line `PRIVACY CHECK: PASSED` |
 | `claude -p "say hi"` | Checks your Claude sign-in works | a short reply, no sign-in error |
 | `./run-eval.sh demo` | Evaluation with the keyword script. Free. Labeled DEMO | a report in `docs/results/`, not a real result |
@@ -72,6 +72,6 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 
 ## When you change something
 
-If you change any code, re-run all four evaluation runs (three real and one ablation) and update the log and README.
+If you change backend or evaluation code, re-run all four evaluation runs (three real and one ablation) and update the log and README. If a change touches only `frontend/`, run the frontend tests, check CI, and add a log entry showing the backend is unchanged (`git diff --stat` lists only `frontend/`).
 
 If a doctor changes an interval row, the safety wording, or a label: change it, update the tests, re-run the evaluation, update the README numbers, add a dated note to `FRICTIONAL.md`, and update this card and the AI file in the same commit.

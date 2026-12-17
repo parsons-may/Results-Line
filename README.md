@@ -64,7 +64,7 @@ Everything below comes from my own runs. Each number has a command that reproduc
 
 Evidence: [docs/ATTESTATION.md](docs/ATTESTATION.md) (what is verified and what is inferred), [RUN_LOG.md](RUN_LOG.md) (every run, the break attempts and the audits), and a portfolio case study (planned).
 
-**Tests (no model used).** 229 backend tests and 13 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given. Separate tests measure the two word lists and the emergency screen on labeled phrases, with held-out sets kept apart.
+**Tests (no model used).** 229 backend tests and 15 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given. Separate tests measure the two word lists and the emergency screen on labeled phrases, with held-out sets kept apart.
 
 **A deliberate break.** I changed one interval row in the config on purpose and three tests failed, then I restored it. The pasted output is in [RUN_LOG.md](RUN_LOG.md).
 

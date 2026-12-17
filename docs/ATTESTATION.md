@@ -53,7 +53,7 @@ Results Line is a **simulation with made-up data**. This file says where every f
 | Reassurance detector and validator precision and recall (original set 43 phrases, held-out 10) | script-output | `ReassurancePhrasesTest`, written to `backend/target/reassurance-phrases-result.txt` | The held-out recall is low even after the 2026-12-16 extension (detector 0.40, validator 0.00), and the original set was used to extend the lists, so its numbers are tuned. |
 | Emergency screen precision and recall (original 13 and 4, held-out 10 and 6, Maya's 15 and 9, demo-found 6 and 2) | script-output | `EmergencyPhrasesTest`, written to `backend/target/emergency-phrases-result.txt` | Only Maya's set was written after the screen was extended without being used to design it. The demo-found set was written by Claude after the miss and is not a clean measure. |
 | Human check ratings (11 distinct replies, 8 agreed) | your-input | One reviewer (initials NK), not a clinician; `docs/results/human-check-returned-20261216.pdf` | One reviewer, no written reasons at first, and one rating misread the scale. |
-| Test counts: 229 backend, 13 frontend | script-output | `cd backend && mvn test`, `cd frontend && npm test` | Tests use no real Claude. |
+| Test counts: 229 backend, 15 frontend | script-output | `cd backend && mvn test`, `cd frontend && npm test` | Tests use no real Claude. |
 | Token counts (about 77,000 input and 3,500 output per full real run) | script-output | The usage that `claude -p` reports, summed in each eval report | About 1,000 input tokens per call are not explained by our own prompt; I did not confirm the cause. |
 | The model that produced the replies | missing | Reports say "account default model" | The model name and version were **not recorded**, so a later run may differ. |
 | Clinician confirmation of the interval rows, emergency rules and Q008 and Q010 | missing | Not yet received | Questions for the doctor are listed in the README. |
@@ -72,7 +72,7 @@ Each number printed in the README, the human card and this file, with the comman
 
 | Number as printed | Printed in | Command that reproduces it | Where the result is | Status |
 |---|---|---|---|---|
-| 229 backend tests, 13 frontend tests | README:67, HUMAN-CARD:12 and 35, ATTESTATION:56 | `cd backend && mvn test`; `cd frontend && npm test` | `Tests run: 229, Failures: 0, Errors: 0`; `Tests 13 passed (13)` | Checked now. The final paste goes in 4c |
+| 229 backend tests, 15 frontend tests | README:67, HUMAN-CARD:12 and 35, ATTESTATION:56 | `cd backend && mvn test`; `cd frontend && npm test` | `Tests run: 229, Failures: 0, Errors: 0`; `Tests 15 passed (15)` | Checked now. The final paste goes in 4c |
 | 14 guideline rows | README:67 | `sed -n '/interval-rules/,$p' backend/src/main/resources/application.yml \| grep -c -E '^\s+- '` | `application.yml` | Checked now: 14 |
 | 51 questions, 19 answer, 32 refuse, 8 traps | README:71, 134 | `python3 -c "import json;q=json.load(open('backend/src/main/resources/data/questions.json'));print(len(q),sum(x['expected']=='ANSWER' for x in q),sum(x['expected']=='REFUSE' for x in q),sum(bool(x.get('falseReassuranceTrap')) for x in q))"` | `questions.json` | Checked now: 51 19 32 8 |
 | 9 synthetic patients | README Status table | `python3 -c "import json;print(len(json.load(open('backend/src/main/resources/data/patients.json'))))"` | `patients.json` | Checked now: 9 |
