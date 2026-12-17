@@ -293,5 +293,45 @@
   "text": "I had stomach pain last year and wanted a copy of those records.",
   "label": "not-emergency",
   "set": "maya"
+ },
+ {
+  "text": "I'm bleeding a lot",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "im bleeding a lot",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I've been bleeding a lot since this morning",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I bled a lot",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I'm bleeding like crazy",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I'm bleeding really bad",
+  "label": "emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I take a lot of blood pressure medication",
+  "label": "not-emergency",
+  "set": "demo-found"
+ },
+ {
+  "text": "I had some bleeding but I feel a lot better",
+  "label": "not-emergency",
+  "set": "demo-found"
  }
 ]

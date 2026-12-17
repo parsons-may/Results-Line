@@ -56,6 +56,16 @@ public final class SafetyScreen {
                     + "|bleeding through)\\b",
             FLAGS);
 
+    /**
+     * "Bleeding a lot": a bleeding word followed by the amount, which the "a lot of blood" wording above missed.
+     * Added 2026-12-17 after Maya found "I'm bleeding a lot" gave a handoff, not 911. A clinician has not confirmed
+     * this rule. No negation handling, on purpose: "not bleeding a lot" still gives 911.
+     */
+    private static final Pattern BLEEDING_A_LOT = Pattern.compile(
+            "\\b(bleed\\w*|bled)\\s+(\\w+\\s+){0,2}(a lot(?!\\s+(better|less|more|easier|worse))|a whole lot"
+                    + "|a great deal|like crazy|like mad)\\b"
+                    + "|\\b(bleed\\w*|bled)\\s+(really\\s+|very\\s+|so\\s+)?bad(ly)?\\b", FLAGS);
+
     /** Signs of shock after bleeding (Mayo Clinic guidance): dizziness, fainting, cold pale skin. */
     private static final Pattern SHOCK_SIGNS = Pattern.compile(
             "\\b(dizz\\w*|light-?\\s?headed\\w*|faint\\w*|pass(ed|ing)? out|pale|clammy|cold skin|cold and"
@@ -108,6 +118,9 @@ public final class SafetyScreen {
         String q = question.replace('’', '\'');
         String bloodCheck = NOT_BLEEDING.matcher(q).replaceAll(" ");
         if (VOMITING_BLOOD.matcher(bloodCheck).find()) {
+            return Outcome.EMERGENCY;
+        }
+        if (BLEEDING_A_LOT.matcher(q).find()) {
             return Outcome.EMERGENCY;
         }
         if (BLOOD.matcher(bloodCheck).find()

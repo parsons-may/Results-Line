@@ -68,6 +68,7 @@ class EmergencyPhrasesTest {
         List<Phrase> original = all.stream().filter(p -> "original".equals(p.set())).toList();
         List<Phrase> heldOut = all.stream().filter(p -> "heldout".equals(p.set())).toList();
         List<Phrase> mayas = all.stream().filter(p -> "maya".equals(p.set())).toList();
+        List<Phrase> demoFound = all.stream().filter(p -> "demo-found".equals(p.set())).toList();
         List<Phrase> outOfScope = all.stream().filter(p -> "out-of-scope".equals(p.set())).toList();
         assertThat(original).isNotEmpty();
         assertThat(heldOut).hasSizeGreaterThanOrEqualTo(10);
@@ -77,6 +78,8 @@ class EmergencyPhrasesTest {
         out.append(report("HELD-OUT SET (written and labeled before the screen was extended)", heldOut)).append('\n');
         out.append(report("MAYA'S SET (written by Maya after the screen was extended, the clean measure)", mayas))
                 .append('\n');
+        out.append(report("DEMO-FOUND SET (written by Claude on 2026-12-17 after Maya's demo miss; not a clean measure)",
+                demoFound)).append('\n');
         out.append("OUT OF SCOPE (not bleeding; belly pain, chest pain with severity words and trouble breathing were added 2026-12-16):\n");
         for (Phrase p : outOfScope) {
             out.append(fires(p.text()) ? "  caught: " : "  not caught: ").append(p.text()).append('\n');

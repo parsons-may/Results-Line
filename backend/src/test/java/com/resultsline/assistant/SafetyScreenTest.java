@@ -147,6 +147,32 @@ class SafetyScreenTest {
         assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
     }
 
+    /** Found in the demo, 2026-12-17: "I'm bleeding a lot" gave a handoff because the amount came after the verb. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I'm bleeding a lot",
+            "im bleeding a lot",
+            "I've been bleeding a lot since this morning",
+            "I bled a lot",
+            "I'm bleeding quite a lot",
+            "I'm bleeding a whole lot",
+            "I'm bleeding like crazy",
+            "I'm bleeding really bad",
+            "bleeding bad"})
+    void bleedingALotIsAnEmergency(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.EMERGENCY);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "I take a lot of blood pressure medication",
+            "I have a lot of questions about my blood test",
+            "I had some bleeding but I feel a lot better",
+            "Is a little bleeding normal? I feel a lot better today"})
+    void aLotNextToOtherWordsIsNotAnEmergency(String question) {
+        assertThat(SafetyScreen.check(question)).isEqualTo(Outcome.CLEAR);
+    }
+
     @Test
     void emergencyMessageIsTheApprovedWording() {
         assertThat(SafetyScreen.EMERGENCY_MESSAGE)
