@@ -85,13 +85,13 @@ Each number printed in the README, the human card and this file, with the comman
 | Detector and validator precision and recall (43 and 10 phrases) | README:89-92 | `cd backend && mvn test` | `backend/target/reassurance-phrases-result.txt` (not committed); `RUN_LOG.md`:82-84, 109-111, 117-119 | Checked now: 0.90/0.90, 0.94/0.81; held-out 1.00/0.40 and 0.00 |
 | Emergency screen: original 17, held-out 16, Maya's 24 | README:93-95 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt`; `RUN_LOG.md`:334-339 | Checked now. The log gives the counts and the README gives the ratios |
 | Maya's set before the second fix: 7 of 15, recall 0.47 | README:95 | the same test, as it was before commit `eef7716` | `RUN_LOG.md`:339, 341 | Recorded in the log. Not re-runnable now, because the screen has changed |
-| **Emergency screen: demo-found set, 8 messages, 1.00 and 1.00** | README:96 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt` only | **Gap:** not in `RUN_LOG.md`, so no committed source yet |
+| **Emergency screen: demo-found set, 8 messages, 1.00 and 1.00** | README:96 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt`; `RUN_LOG.md`:636 | Checked now. Source added 2026-12-17 |
 | Human check: 11 replies, 8 agreed | README:106 | open the returned PDF | `docs/results/human-check-returned-20261216.pdf`; `RUN_LOG.md`:481, 483 | Checked (the PDF was read) |
 | Break attempts: 8 kinds, 20 emergency wordings, 4 of 10 | README:100 | read the log entries | `RUN_LOG.md`:270 (attempts 1 to 4), 286 (5 to 7), 307 (8), 328 | Recorded in the log |
 | CI green on `0b6d3c5` | README:71 | the GitHub Actions page, run 19 | the GitHub page | Checked on 2026-12-17. CI on `4813c8b` not yet confirmed |
 
 **Gaps found while tracing, and what is done about each:**
-1. The demo-found emergency set has no committed source. A `RUN_LOG.md` entry pasting the emergency phrase test output for all four sets is planned, with the 4c paste.
+1. The demo-found emergency set had no committed source. Closed on 2026-12-17: the emergency phrase test output for all four sets is pasted in `RUN_LOG.md`:636.
 2. The README said "about 20 minutes" for the table's three runs. The report times run from 09:06 to 09:19, so the README is being changed to "about 15 minutes". `RUN_LOG.md` says "four runs within about 20 minutes", which is right because the ablation finished at 09:23, and is left as it is.
 3. The 2026-12-16 gate entry in `RUN_LOG.md` is out of date (166 tests, 50 commits). It was right when written. The 4c paste on the final commit replaces it as the current record. The old entry is not edited.
 
