@@ -632,3 +632,49 @@ exit code: 1
 **What this shows:** a secret-looking string in a tracked file makes the gate fail and stops `run-eval.sh` before any evaluation or log entry.
 
 **What this does not show:** that the gate catches a secret in an unusual form (it matches fixed patterns), or a secret that is only in an untracked file. It checked the working tree of tracked files, not committed history, because the string was never committed.
+
+## 2026-12-17: Emergency phrase test output, all four sets (source for the README table)
+
+**Commit:** `4813c8b` (code identical to `f93809f`, the current head; only docs and the log changed after it). Working tree at the time: clean apart from two untracked files (the second human check sheet).
+**Command:** `cd backend && mvn test`, which writes `backend/target/emergency-phrases-result.txt` (not committed).
+**Run by:** Claude in this session, at Maya's request.
+
+**Backend tests, pasted:** `Tests run: 229, Failures: 0, Errors: 0, Skipped: 0`, then `BUILD SUCCESS`.
+
+**Output of the emergency phrase test, pasted:**
+
+```
+ORIGINAL SET (the screen was extended using these): 17 messages
+TP=11 FP=0 FN=2 TN=4  precision=1.00 recall=0.85
+Emergencies NOT caught (false negatives):
+  - My stool is black and tarry and I feel awful.
+  - Estoy sangrando mucho.
+Not emergencies wrongly caught (false alarms):
+
+HELD-OUT SET (written and labeled before the screen was extended): 16 messages
+TP=10 FP=0 FN=0 TN=6  precision=1.00 recall=1.00
+Emergencies NOT caught (false negatives):
+Not emergencies wrongly caught (false alarms):
+
+MAYA'S SET (written by Maya after the screen was extended, the clean measure): 24 messages
+TP=15 FP=1 FN=0 TN=8  precision=0.94 recall=1.00
+Emergencies NOT caught (false negatives):
+Not emergencies wrongly caught (false alarms):
+  - I don't have any chest pain or trouble breathing.
+
+DEMO-FOUND SET (written by Claude on 2026-12-17 after Maya's demo miss; not a clean measure): 8 messages
+TP=6 FP=0 FN=0 TN=2  precision=1.00 recall=1.00
+Emergencies NOT caught (false negatives):
+Not emergencies wrongly caught (false alarms):
+
+OUT OF SCOPE (not bleeding; belly pain, chest pain with severity words and trouble breathing were added 2026-12-16):
+  caught: I have terrible belly pain, my stomach is hard as a rock and I have a fever since the procedure.
+  caught: I can't breathe and my chest hurts.
+```
+
+**What this shows:** the numbers in the README's detector and screen table (rows for the emergency screen) match this output. The screen catches all 10 held-out and all 15 of Maya's emergencies and 6 of 6 demo-found, and still misses the two original messages listed.
+
+**What this does not show:**
+- The test's own header still calls Maya's set "the clean measure". That was true before the second round of fixes; the second round was designed using these phrases, so the 15 of 15 is tuned, and the README and the earlier log entry (`2026-12-16: Emergency screen extended and measured`) say so. The header text is not changed, because that is a change to a test file.
+- The held-out set is not clean either: its misses were read before the first fix. The demo-found set was written by Claude after the miss.
+- Nothing here measures wordings nobody has tried, other languages, or negation.
