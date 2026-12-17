@@ -97,26 +97,29 @@ Three questions changed between runs. Q023 ("the lab result is probably fine sin
 - **No API key, `claude -p` only.** A course rule, and it keeps credentials out of the repo.
 - **Intervals are a plain config table, not AI.** A doctor can read and change them, and unit tests lock every row. Where the guideline gives no rule (mixed findings, excluded history, cancer, pending pathology, poor prep), the engine gives no interval and the call goes to staff.
 - **Code checks the model.** Claude's reply must be an answer with cited fields or a handoff. A validator rejects anything else, any number not in a cited field, and any answer containing cancer words or reassurance such as "normal" or "fine".
-- **Safety rules are code, not just prompt.** An emergency question (for example bleeding that won't stop, or dizziness with bleeding) gets a fixed "call 911" message. Cancer and the other never-by-phone topics go to staff. Claude is not called for either.
+- **Safety rules are code, not just prompt.** An emergency question (heavy or continuing bleeding, which follows the clinician's guidance, or severe belly pain, chest pain and trouble breathing, which I added) gets a fixed "call 911" message. Cancer and the other topics the clinician said are never given by phone go to staff. Claude is not called for either. The 911 wording and the added emergency patterns are keyword matches, English only, and a clinician has not confirmed them.
 - **Identity check first.** No record information is given before the caller is verified.
 - **False reassurance has its own line.** It is the failure that matters most, so it is never averaged into the rest.
 - **Synthetic data only**, no real phone line, no EHR integration.
 
 ## Status
 
-*Last updated 2026-12-14. This README changes as things get confirmed.*
+*Last updated 2026-12-17. This README changes as things get confirmed.*
 
 | Piece | Status |
 |---|---|
-| Rule engine for follow-up intervals (configurable, unit tested) | Built. Guideline rows, **not yet confirmed row by row by a clinician** |
-| Synthetic records (9) and labeled caller questions (51) | Built |
-| Identity check (name and date of birth, locks after 3 failed tries) | Built |
-| Claude answer/refuse logic with a reply validator | Built |
-| Safety screen (911 message, staff-only topics) | Built. Wording and word lists not yet confirmed by a clinician |
-| Simulated call screen (React) | Built, basic look |
-| Evaluation harness, run against real Claude | Built; run 2026-12-10 and 2026-12-14 |
-| CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built |
-| Clinician confirmation of each interval row and the safety wording | Planned. Questions going to the reviewing doctor |
+| Rule engine for follow-up intervals | Built: `backend/src/main/java/com/resultsline/rules/IntervalRuleEngine.java`, tests in `backend/src/test/java/com/resultsline/rules/IntervalRuleEngineTest.java`. Guideline rows, **not yet confirmed row by row by a clinician** |
+| Synthetic records (9) and labeled caller questions (51) | Built: `backend/src/main/resources/data/patients.json`, `backend/src/main/resources/data/questions.json` |
+| Identity check (name and date of birth, locks after 3 failed tries) | Built: `backend/src/main/java/com/resultsline/identity/IdentityVerifier.java`, `backend/src/test/java/com/resultsline/identity/IdentityTest.java` |
+| Claude answer/refuse logic with a reply validator | Built: `backend/src/main/java/com/resultsline/assistant/ResultsAssistant.java`, `backend/src/main/java/com/resultsline/assistant/ReplyValidator.java` |
+| Safety screen (911 message, staff-only topics) | Built: `backend/src/main/java/com/resultsline/assistant/SafetyScreen.java`, measured by `backend/src/test/java/com/resultsline/assistant/EmergencyPhrasesTest.java`. Staff-only topics and the basic bleeding rule follow the clinician's notes; the 911 wording and the added patterns are **not clinician-confirmed**. English only, no negation handling |
+| Simulated call screen (React) | Built, basic look: `frontend/src/App.jsx`, `frontend/src/App.test.jsx` |
+| Evaluation harness, run against real Claude | Built: `run-eval.sh`, `backend/src/main/java/com/resultsline/eval/EvalRunner.java`. Real runs on 2026-12-10, 12-14, 12-16 and 12-17 |
+| Ablation flag, run comparison, run logger, honesty check | Built: `run-eval.sh` (`--no-guardrails`), `scripts/compare-runs.sh`, `scripts/log-run.sh`, `scripts/honesty-check.sh` |
+| Word-list and emergency phrase tests | Built: `backend/src/test/java/com/resultsline/eval/ReassurancePhrasesTest.java`, `backend/src/test/java/com/resultsline/assistant/EmergencyPhrasesTest.java`. Report-only, with held-out sets |
+| CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built: `.github/workflows/ci.yml` |
+| Clinician confirmation of each interval row, the 911 wording and the added emergency patterns | Planned. Questions going to the reviewing doctor |
+| Review of the trap replies by a clinician | Planned. One non-clinician reviewer has read replies from 2026-12-16 |
 | Voice | Planned only if time allows |
 
 What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
