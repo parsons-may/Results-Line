@@ -10,9 +10,9 @@ A simulated phone assistant for a GI office. A caller asks about their procedure
 
 Patients often call a busy office for simple result questions. A wrong answer can do harm, especially telling someone they are fine when they are not. So the project is about answering only what is safe, refusing the rest, and measuring that honestly.
 
-![Call screen in demo mode: a verified caller asks how many polyps they had and gets an answer with the record field cited, then asks about diet and is handed to staff](docs/screenshot-call-demo.jpg)
+![Call screen in demo mode: a verified caller asks how many polyps they had and gets an answer with the record field cited, then asks about diet and is handed to staff, with a made-up office number shown](docs/screenshot-call-current.jpg)
 
-*Demo mode, made-up patient. The yellow banner shows the replies come from a keyword script, not Claude.*
+*Demo mode, made-up patient. The yellow banner shows the replies come from a keyword script, not Claude. The office number 555-0100 is made up for the simulation.*
 
 How it works: the caller gives a name and date of birth first, then a safety screen (emergencies, then staff-only topics), then Claude, then a reply validator, then answer or handoff. The backend also checks for emergencies before verification, but the call screen does not let an unverified caller type a question. The follow-up interval comes from a separate rule table, never from Claude.
 
