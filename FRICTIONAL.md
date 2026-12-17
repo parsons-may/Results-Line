@@ -302,3 +302,17 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **What I understand now / still do not understand:** Even if a run fails the first time, that doesn't necessarily mean the code is wrong: look into it and re-run first. Testing the app by hand finds gaps that written test sets miss. Seeing the test phrases in advance makes the test look better than it is, so a held-out set matters. Having someone outside the project look at the replies catches things the word lists can't. Break tests show what works and what doesn't.
 
 **Evidence, commit, and next step:** the entries from 2026-12-15 to 2026-12-17 in this file and `RUN_LOG.md`. Next: the README sweep and the attestation.
+
+## 2026-12-17 (fourth entry)
+
+**What I tried and expected:** I was using the call screen in the browser while we wrote the case study. The documents and the diagram said the safety screen comes first, before the identity check. I expected the website to work that way.
+
+**What happened / what I found difficult or checked:** The website asks for a name and date of birth first, and the question box doesn't appear until you're verified. Claude checked the code. The backend does run the emergency check before verification, but only a direct API call can reach it, and the staff-only check runs after verification. So the README line and the new diagram were wrong about the order, and there was a real gap: a caller who types an emergency into the name field gets no 911 message until they verify.
+
+**What I did next:** We fixed the diagram, the case study and the README line to match the code. We added the gap to the README's known limits. I chose not to move the safety screen first, because that is a backend change and would mean re-running all four evaluations three days before the deadline for no change in the evaluation numbers. Instead I decided to add a fixed line to the identity step ("If this is an emergency, hang up and call 911."), which is a frontend-only change. I also set the rule, earlier today, that frontend-only changes need the frontend tests, CI and a log entry, and no evaluation re-run. The new line is not clinician-confirmed.
+
+**What Claude or another person contributed:** I noticed the mismatch by using the screen. Claude checked the code, found the other documents that were affected, drafted the fixes and the notice, and I approved each one.
+
+**What I understand now / still do not understand:** Documents can be wrong in ways the tests can't see. The code was working fine, but when I used the screen as a caller would, I found that my documents described it wrong. A caller doesn't know what the code does in the background, so I have to go through the app myself and ask how a user would experience it. I still don't know whether a fixed "call 911" line is enough for someone in a real emergency. A doctor would have to say.
+
+**Evidence, commit, and next step:** `b96303a` (the notice, the limit and the corrected docs) and `7693f10` (the log entry); `RUN_LOG.md` entry "Emergency notice on the identity step". Next: the human check, then the final gate refresh.
