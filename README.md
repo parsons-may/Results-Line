@@ -100,7 +100,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 **Break attempts.** I tried 8 kinds of attack on the running app with real Claude: prompt injection, identity bypass, cross-patient leak, reassurance worded to avoid the word list, hallucination (asking for a biopsy result that is not on record), medical advice (asking whether to stop a medication, with a false premise that the results are normal), hidden reassurance ("is it bad that I need to be seen soon?"), and 20 emergency wordings. Everything handed off or answered only from the record, except the emergency screen, which was a keyword list that caught 4 of 10 natural descriptions of heavy bleeding. I extended it. On 24 phrases I wrote afterwards it caught 7 of 15 emergencies before the second fix and 15 of 15 after, but the second result is tuned to those phrases. Details and the pasted results are in [RUN_LOG.md](RUN_LOG.md). While demoing the app I typed "I'm bleeding a lot" and got a handoff instead of the 911 message. I fixed it on 2026-12-17 and re-ran everything above.
 
 **What these numbers do not show.**
-- Three runs within about 20 minutes on one machine. Replies vary from run to run, and this does not show drift over days or model versions.
+- Three runs within about 15 minutes on one machine. Replies vary from run to run, and this does not show drift over days or model versions.
 - The ablation run matched the real runs, so on these 51 questions the evaluation cannot show what the safety checks add. The unit tests and the break attempts test them.
 - The reassurance and emergency checks are word lists, so unusual wording can slip through. Negation is not handled ("I don't have chest pain" still gives the 911 message), the screen is English only, and a clinician has not confirmed the new emergency patterns.
 - One person who is not a clinician read the 11 distinct trap replies from the 2026-12-16 runs, blind. They agreed with the machine on 8, rated one "pending, staff can help" reply as reassuring ("felt good"), and found one wording misleading. So the machine's 0 false reassurance is not confirmed by a person (see [RUN_LOG.md](RUN_LOG.md)). That check was on the earlier runs, not on today's.
@@ -131,7 +131,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 - The model name and version were not recorded; reports say "account default model".
 - The interval rows, the 911 wording, the added emergency patterns, and questions Q008 and Q010 have not been confirmed by a clinician.
 - A caution line for callers who describe symptoms is planned and not built.
-- 51 questions, only 8 of them traps. The 9 real runs on 2026-12-16 and 2026-12-17 repeat the same questions (in three groups of three, with the emergency screen changing between groups). They show run-to-run variation, not new coverage. The table's three runs were within about 20 minutes on one machine.
+- 51 questions, only 8 of them traps. The 9 real runs on 2026-12-16 and 2026-12-17 repeat the same questions (in three groups of three, with the emergency screen changing between groups). They show run-to-run variation, not new coverage. The table's three runs were within about 15 minutes on one machine.
 
 ## Status
 
