@@ -71,6 +71,18 @@ describe('call screen', () => {
     expect(screen.getByRole('button', { name: 'Verify' })).toBeDisabled()
   })
 
+  it('shows an emergency notice on the identity step and removes it after verification', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    const user = userEvent.setup()
+    render(<App />)
+    expect(screen.queryByText('If this is an emergency, hang up and call 911.')).not.toBeInTheDocument()
+    await startCall(user)
+    expect(screen.getByText('If this is an emergency, hang up and call 911.')).toBeInTheDocument()
+    await fillAndVerify(user)
+    await screen.findByLabelText('Your question')
+    expect(screen.queryByText('If this is an emergency, hang up and call 911.')).not.toBeInTheDocument()
+  })
+
   it('stays on verification after a failed attempt and shows the message', async () => {
     api.verify.mockResolvedValue({ outcome: 'FAILED', message: "I couldn't verify those details." })
     const user = userEvent.setup()

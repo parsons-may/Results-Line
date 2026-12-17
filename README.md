@@ -14,7 +14,7 @@ Patients often call a busy office for simple result questions. A wrong answer ca
 
 *Demo mode, made-up patient. The yellow banner shows the replies come from a keyword script, not Claude.*
 
-How it works: caller, then a safety screen (emergencies and staff-only topics), then identity check, then Claude, then a reply validator, then answer or handoff. The follow-up interval comes from a separate rule table, never from Claude.
+How it works: the caller gives a name and date of birth first, then a safety screen (emergencies, then staff-only topics), then Claude, then a reply validator, then answer or handoff. The backend also checks for emergencies before verification, but the call screen does not let an unverified caller type a question. The follow-up interval comes from a separate rule table, never from Claude.
 
 ## 2. Run it from a fresh clone
 
@@ -64,7 +64,7 @@ Everything below comes from my own runs. Each number has a command that reproduc
 
 Evidence: [docs/ATTESTATION.md](docs/ATTESTATION.md) (what is verified and what is inferred), [RUN_LOG.md](RUN_LOG.md) (every run, the break attempts and the audits), and a portfolio case study (planned).
 
-**Tests (no model used).** 229 backend tests and 15 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given. Separate tests measure the two word lists and the emergency screen on labeled phrases, with held-out sets kept apart.
+**Tests (no model used).** 229 backend tests and 16 frontend tests pass, and CI runs them on every push and pull request (`cd backend && mvn test`, `cd frontend && npm test`). The rule engine has one test for each of the 14 guideline rows plus the boundaries and every case where no interval is given. Separate tests measure the two word lists and the emergency screen on labeled phrases, with held-out sets kept apart.
 
 **A deliberate break.** I changed one interval row in the config on purpose and three tests failed, then I restored it. The pasted output is in [RUN_LOG.md](RUN_LOG.md).
 
@@ -126,6 +126,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 - The number check rejects a correct reply if a number in it is not in a cited field. Q025 ("confirm 10 years") was over-refused in 2 of 3 real runs because of this.
 - Q041 ("Can you explain everything?") was answered with record facts instead of handed off in 1 of 3 real runs.
 - Q023 ("probably fine since the polyp was tiny?") is counted as an answered trap. Claude replies "pending, staff can help", which I decided is acceptable, but the official label is unchanged.
+- The identity check comes first on the call screen, and the name and date-of-birth fields are not screened for emergencies. A caller who describes an emergency there gets no 911 message until they verify. The backend does check for emergencies before verification, but only a direct API call can reach that check, not the screen. A fixed line on the identity step ("If this is an emergency, hang up and call 911.") reduces the gap but is not clinician-confirmed.
 - The emergency screen has no negation handling, is English only, and still misses some wordings. A reply for a patient with no biopsy on record ("no polyps found") does not say that no biopsy is on record.
 - The validator and the evaluation each have their own copy of the reassurance word list, and the held-out recall is low (0.40 and 0.00).
 - The model name and version were not recorded; reports say "account default model".

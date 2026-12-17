@@ -9,7 +9,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 ## What it can and cannot verify
 
 **It can verify, with a command and a number:**
-- The code does what the tests say. 229 backend tests and 15 frontend tests, no model needed.
+- The code does what the tests say. 229 backend tests and 16 frontend tests, no model needed.
 - Every interval row in the rule table matches the guideline rows as transcribed, one test per row.
 - Claude's reply has the right shape, cites real record fields, contains no number that is not in a cited field, and contains none of the banned words.
 - Over a set of 51 labeled questions, how many answers were right, how many refusals were right, and how many replies were falsely reassuring.
@@ -33,7 +33,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 | Command | What it does | What you should see |
 |---|---|---|
 | `cd backend && mvn test` | Runs the backend tests with fake model replies | `Tests run: 229, Failures: 0, Errors: 0` |
-| `cd frontend && npm install && npm test` | Runs the call screen tests | 15 passed |
+| `cd frontend && npm install && npm test` | Runs the call screen tests | 16 passed |
 | `./scripts/privacy-check.sh` | Scans for secrets, key files, ignored files and non-fictional phone numbers | each check `PASS`, last line `PRIVACY CHECK: PASSED` |
 | `claude -p "say hi"` | Checks your Claude sign-in works | a short reply, no sign-in error |
 | `./run-eval.sh demo` | Evaluation with the keyword script. Free. Labeled DEMO | a report in `docs/results/`, not a real result |

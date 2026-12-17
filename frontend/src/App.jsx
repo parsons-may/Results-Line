@@ -223,6 +223,9 @@ export default function App() {
 
           {stage === 'verify' && (
             <form onSubmit={submitVerify} className="entry">
+              <p className="emergency-notice" role="note">
+                If this is an emergency, hang up and call 911.
+              </p>
               <label>
                 Full name
                 <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
