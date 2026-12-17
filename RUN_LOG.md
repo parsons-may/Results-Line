@@ -733,3 +733,21 @@ frontend/src/App.test.jsx
 **What this does not show:**
 - That a real caller would find the number helpful. It was looked at by eye by Maya only.
 - That `555-0100` cannot be mistaken for a real number. It is in the fictional 555-01xx range and labeled as made up, but the privacy check only scans the patient records for phone numbers, so nothing checks this one.
+
+## 2026-12-17: Emergency notice on the identity step, frontend only (no re-run of the evaluation)
+
+**Commit:** `b96303a`, branch `contrib/maya-p-final-validation`. Working tree: clean apart from two untracked files (the second human check sheet).
+**What changed:** `frontend/src/App.jsx`, `App.css` and `App.test.jsx`: the name and date-of-birth step now shows a fixed line, "If this is an emergency, hang up and call 911." It is gone after verification. One new test. Reason: the call screen asks for identity before any question, and the name and date-of-birth fields are not screened, so an emergency typed there gets no 911 message until the caller verifies.
+**Decision:** Maya's, 2026-12-17, using the frontend-only rule: no re-run of the evaluation, because the backend is unchanged.
+**Run by:** Claude in this session, at Maya's request.
+
+**Backend and evaluation code unchanged, pasted:**
+
+```
+$ git diff --stat 67d349c HEAD -- backend run-eval.sh
+(no output)
+```
+
+**Frontend tests and build, pasted:** `Tests 16 passed (16)` and `✓ built in 393ms`.
+
+**What this does not show:** the wording is not clinician-confirmed; the line is fixed text and does not read what the caller types; and it was checked by eye in demo mode.
