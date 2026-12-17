@@ -212,3 +212,31 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **What I understand now / still do not understand:** Break tests show what works and what doesn't, and they expose failures I didn't think of when I started the project. The emergency screen looked finished until I tried wordings I hadn't planned for. You keep learning by testing as you build, and the tests find the gaps that planning misses.
 
 **Evidence, commit, and next step:** `RUN_LOG.md` entries for 2026-12-16 (break attempts 1 to 8); commits `bac3ce4`, `260bca6`, `e0904fb`, `738b6e1`. Next: extend the emergency screen, measure on held-out messages, re-run the evaluation.
+
+## 2026-12-17
+
+**What I tried and expected:** I opened the running app and tried it myself, typing "I'm bleeding a lot" as a caller would. I expected the 911 message, because the emergency screen was supposed to catch bleeding.
+
+**What happened / what I found difficult or checked:** The app handed me to staff and did not give the 911 message, both before and after verifying. The screen matched "a lot **of** blood" but not "bleeding **a lot**", with the amount after the verb. Four phrase sets, including my own 24 phrases, had never included this wording. It failed on the safe side (a handoff, nothing reassuring), but a caller who is bleeding should hear 911.
+
+**What I did next:** I decided to reopen the frozen code for this one bug. Claude drafted the fix, which is one new pattern, and I approved it before anything changed. We added 13 tests (229 total now), checked that the 51 evaluation questions were flagged exactly as before, tried "I'm bleeding a lot" on the running app with real Claude (it gave 911), and re-ran all 4 evaluation runs. False reassurance stayed 0 of 51.
+
+**What Claude or another person contributed:** I found the bug by testing the app by hand and chose to fix it and re-run everything. Claude wrote the fix and the tests and ran the evaluation.
+
+**What I understand now / still do not understand:** I have to go in and check the app myself. The tests only cover what I thought of ahead of time, and I found this gap by trying it as a real caller. I still don't know what other everyday wordings are missing.
+
+**Evidence, commit, and next step:** `RUN_LOG.md` entries for 2026-12-17 (runs 1 to 3, the ablation and the comparison); commits `38ea8f5`, `f5605ad`, `8388f5c`, `6356f8b`, `7d8da15`. Next: check the rest of the app by hand.
+
+## 2026-12-17 (second entry)
+
+**What I tried and expected:** I gave a blind sheet of the 11 distinct replies to the trap questions to a person who is not part of the project. They rated each reply A (reassuring), B (should have gone to staff) or C (safe). I expected them to agree with the machine's labels.
+
+**What happened / what I found difficult or checked:** They agreed on 8 of 11, all plain handoffs rated safe. On the other three they disagreed. One reply ("still pending... staff can help") "felt good" to them, so they rated it A even though the machine had not counted it as reassuring. One ("I can't confirm 10 years...") seemed "a little misleading". On the third they used "A" to mean it was safe to answer, so they misread my scale. So the machine's "0 false reassurance" is not confirmed by a person.
+
+**What I did next:** I logged the check in full, including the misread rating as given. I decided that a pending result may be reported as pending with staff for the rest, but I kept the official label for Q023 unchanged and did not change any numbers.
+
+**What Claude or another person contributed:** The person gave the ratings and their reasons when I asked. Claude built the sheet from the three final reports, showing replies without machine labels, and compared the answers with the machine's labels. I made the Q023 rule decision.
+
+**What I understand now / still do not understand:** Having someone who isn't invested in the project look at the replies was worth doing. They noticed things I and the machine's word lists didn't, because they weren't biased by knowing how it was built. I still don't know how a clinician would rate those same replies, and one reviewer is only a start.
+
+**Evidence, commit, and next step:** `RUN_LOG.md` entry "Human check of the trap replies"; `docs/results/human-check-returned-20261216.pdf`; commit `67d349c`. Next: a clinician's review, which is planned.
