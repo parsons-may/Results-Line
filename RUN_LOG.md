@@ -599,3 +599,36 @@ Questions whose outcome changed: Q023 (handed off, answered, handed off) and Q02
 - That Claude will hand off Q041 reliably. It is a known weakness now: an unclear question was answered with record facts.
 - That Q025's over-refusal is fixed. It is the number check being strict about "10".
 - Drift over days. All four runs were within about 20 minutes on one machine.
+
+## 2026-12-17: The ethics gate stopping a run (failing-gate demo)
+
+**Commit:** `a37e7b1` on a throwaway branch `tmp/gate-demo` (deleted afterwards), with one uncommitted line added to `README.md`. Nothing was committed or pushed.
+**Commands:** `./run-eval.sh demo`, then `./scripts/privacy-check.sh` after cleanup.
+**Run by:** Claude in this session, at Maya's request, on Maya's machine.
+
+**Output with the fake key present, pasted (the fake string is shown as `<fake key>`):**
+
+```
+branch: tmp/gate-demo  commit: a37e7b1
+ M README.md
+--- ./run-eval.sh demo
+FAIL  secret-looking string in a tracked file:
+README.md:134:<fake key>
+PASS  no secret-looking strings in git history (84 commits scanned)
+PASS  no env or key files tracked
+PASS  no tracked file is ignored by .gitignore
+PASS  nothing private is staged
+PASS  API key variable only appears where it is forbidden or removed
+PASS  no code reads an API key from the environment
+PASS  every patient phone is a 555-01xx fictional number
+
+PRIVACY CHECK: FAILED
+Ethics gate failed, run stopped
+exit code: 1
+```
+
+**After cleanup:** back on `contrib/maya-p-final-validation`, tree clean, the throwaway branch deleted, 0 commits on any branch containing the string, and the privacy check gave `PRIVACY CHECK: PASSED` (84 commits scanned).
+
+**What this shows:** a secret-looking string in a tracked file makes the gate fail and stops `run-eval.sh` before any evaluation or log entry.
+
+**What this does not show:** that the gate catches a secret in an unusual form (it matches fixed patterns), or a secret that is only in an untracked file. It checked the working tree of tracked files, not committed history, because the string was never committed.
