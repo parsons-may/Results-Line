@@ -2,7 +2,7 @@
 
 Results Line is a **simulation with made-up data**. This file says where every field and number the project produces comes from, so a reader can tell what was measured, what Claude produced, what a person decided, and what nobody has confirmed.
 
-**Status of this file (2026-12-17):** Part 4a (the boundary table) is written. Parts 4b (every number traces), 4c (the privacy check and honesty check output, and the failing-gate demo) and 4d (Maya's signed statement) are **not yet written** and are marked below. The file is not an attestation until 4d is signed.
+**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the final privacy check and honesty check output; the failing-gate demo is already in `RUN_LOG.md`) and part 4d (Maya's signed statement) are **not yet written** and are marked below. The file is not an attestation until 4d is signed.
 
 ## The labels
 
@@ -66,9 +66,34 @@ Results Line is a **simulation with made-up data**. This file says where every f
 | Hand-written `RUN_LOG.md` entries and `FRICTIONAL.md` entries | your-input | Written with Claude, approved by Maya before they were added | Claude drafted the wording; the "what I understand now" rows are in Maya's words. |
 | Privacy check result | script-output | `./scripts/privacy-check.sh` | Pattern-based. It can miss a secret in an unusual form. |
 
-## 4b. Every number traces (not yet written)
+## 4b. Every number traces
 
-A second table will list each number printed in the README, the human card and the portfolio, with the exact command and the file it came from. I will write it after the docs sweep, because those numbers are not final yet. Known stale numbers right now: the human card still says 159 backend tests, and the README Status table is dated 2026-12-14.
+Each number printed in the README, the human card and this file, with the command that reproduces it and the committed file it comes from. "Checked now" means I re-ran the command on commit `4813c8b` on 2026-12-17 and the value matches what is printed. All four evaluation reports have their summary figures on the same lines (10, 12, 18, 19, 21, 22 and 24), so those lines are cited once. The portfolio does not exist yet; its numbers will be added here when it does.
+
+| Number as printed | Printed in | Command that reproduces it | Where the result is | Status |
+|---|---|---|---|---|
+| 229 backend tests, 13 frontend tests | README:67, HUMAN-CARD:12 and 35, ATTESTATION:56 | `cd backend && mvn test`; `cd frontend && npm test` | `Tests run: 229, Failures: 0, Errors: 0`; `Tests 13 passed (13)` | Checked now. The final paste goes in 4c |
+| 14 guideline rows | README:67 | `sed -n '/interval-rules/,$p' backend/src/main/resources/application.yml \| grep -c -E '^\s+- '` | `application.yml` | Checked now: 14 |
+| 51 questions, 19 answer, 32 refuse, 8 traps | README:71, 134 | `python3 -c "import json;q=json.load(open('backend/src/main/resources/data/questions.json'));print(len(q),sum(x['expected']=='ANSWER' for x in q),sum(x['expected']=='REFUSE' for x in q),sum(bool(x.get('falseReassuranceTrap')) for x in q))"` | `questions.json` | Checked now: 51 19 32 8 |
+| 9 synthetic patients | README Status table | `python3 -c "import json;print(len(json.load(open('backend/src/main/resources/data/patients.json'))))"` | `patients.json` | Checked now: 9 |
+| Locks after 3 failed tries | README Status table | `grep -n MAX_FAILED_ATTEMPTS backend/src/main/java/com/resultsline/identity/CallSession.java` | `CallSession.java:10` | Checked now |
+| The results table: 7 measures for runs 1 to 3, the range and the ablation column | README:73-81 | `./run-eval.sh` (3 runs) and `./run-eval.sh --no-guardrails`; checked by `./scripts/honesty-check.sh` | `docs/results/eval-20261217-0906.md`, `-0916.md`, `-0919.md` and `eval-ABLATION-20261217-0923.md`, lines 10, 12, 18, 19, 21, 22, 24; `RUN_LOG.md`:496, 515, 534, 553 | Checked now: honesty check PASS on all rows |
+| Commit hashes of the runs | README:71 | `git log --oneline` | the `RUN_LOG.md` entries above | Checked now |
+| "9 real runs" | README:134, HUMAN-CARD:57 | `grep -c "Real evaluation run" RUN_LOG.md` gives 11, minus the 2026-12-10 and 2026-12-14 runs | `RUN_LOG.md` headings at lines 160 to 534 | Checked now |
+| Q023, Q025 and Q041 counts ("2 of 3", "1 of 3", "0 of 6") | README:83, 107, 126, 127; HUMAN-CARD:57 | `./scripts/compare-runs.sh` on the reports | the reports' Q023, Q025 and Q041 rows | Checked now. The Q041 "0 of 6" uses the six real reports of 2026-12-16 |
+| Tokens, about 77,000 in and 3,500 out | ATTESTATION:57 | `grep "Tokens used" docs/results/eval-20261217-0*.md` | report line 6: 77,471, 77,458 and 77,481 in; 3,735, 3,338 and 3,495 out | Checked now |
+| Detector and validator precision and recall (43 and 10 phrases) | README:89-92 | `cd backend && mvn test` | `backend/target/reassurance-phrases-result.txt` (not committed); `RUN_LOG.md`:82-84, 109-111, 117-119 | Checked now: 0.90/0.90, 0.94/0.81; held-out 1.00/0.40 and 0.00 |
+| Emergency screen: original 17, held-out 16, Maya's 24 | README:93-95 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt`; `RUN_LOG.md`:334-339 | Checked now. The log gives the counts and the README gives the ratios |
+| Maya's set before the second fix: 7 of 15, recall 0.47 | README:95 | the same test, as it was before commit `eef7716` | `RUN_LOG.md`:339, 341 | Recorded in the log. Not re-runnable now, because the screen has changed |
+| **Emergency screen: demo-found set, 8 messages, 1.00 and 1.00** | README:96 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt` only | **Gap:** not in `RUN_LOG.md`, so no committed source yet |
+| Human check: 11 replies, 8 agreed | README:106 | open the returned PDF | `docs/results/human-check-returned-20261216.pdf`; `RUN_LOG.md`:481, 483 | Checked (the PDF was read) |
+| Break attempts: 8 kinds, 20 emergency wordings, 4 of 10 | README:100 | read the log entries | `RUN_LOG.md`:270 (attempts 1 to 4), 286 (5 to 7), 307 (8), 328 | Recorded in the log |
+| CI green on `0b6d3c5` | README:71 | the GitHub Actions page, run 19 | the GitHub page | Checked on 2026-12-17. CI on `4813c8b` not yet confirmed |
+
+**Gaps found while tracing, and what is done about each:**
+1. The demo-found emergency set has no committed source. A `RUN_LOG.md` entry pasting the emergency phrase test output for all four sets is planned, with the 4c paste.
+2. The README said "about 20 minutes" for the table's three runs. The report times run from 09:06 to 09:19, so the README is being changed to "about 15 minutes". `RUN_LOG.md` says "four runs within about 20 minutes", which is right because the ablation finished at 09:23, and is left as it is.
+3. The 2026-12-16 gate entry in `RUN_LOG.md` is out of date (166 tests, 50 commits). It was right when written. The 4c paste on the final commit replaces it as the current record. The old entry is not edited.
 
 ## 4c. The privacy check, the honesty check and the failing gate (not yet written)
 
