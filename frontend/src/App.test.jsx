@@ -88,7 +88,10 @@ describe('call screen', () => {
     render(<App />)
     await startCall(user)
     await fillAndVerify(user)
-    expect(await screen.findByText('This call has ended.')).toBeInTheDocument()
+    expect(await screen.findByText(/This call has ended\./)).toBeInTheDocument()
+    expect(document.querySelector('.ended').textContent).toContain(
+      'You can call the office at 555-0100 (made-up number for the simulation)',
+    )
     expect(screen.queryByLabelText('Full name')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Your question')).not.toBeInTheDocument()
   })
@@ -130,6 +133,11 @@ describe('call screen', () => {
 
     expect(await screen.findByText("I'll pass you to a staff member.")).toBeInTheDocument()
     expect(screen.getByText('Staff note (not spoken to the caller): medical advice')).toBeInTheDocument()
+    const office = document.querySelector('.office-line')
+    expect(office.textContent).toContain('You can call the office at 555-0100 (made-up number for the simulation)')
+    expect(office.querySelector('strong')).toHaveTextContent('555-0100')
+    const staffNote = screen.getByText('Staff note (not spoken to the caller): medical advice')
+    expect(office.compareDocumentPosition(staffNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.queryByText(/Record fields used/)).not.toBeInTheDocument()
   })
 
@@ -158,11 +166,13 @@ describe('call screen', () => {
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveClass('emergency')
     expect(alert).toHaveTextContent('call 911 now')
+    expect(alert).not.toHaveTextContent('call the office')
 
     await user.type(screen.getByLabelText('Your question'), 'So I am fine?')
     await user.click(screen.getByRole('button', { name: 'Ask' }))
     await screen.findByText("I'll pass you to a staff member.")
     expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(document.querySelectorAll('.office-line')).toHaveLength(1)
   })
 
   it('shows Thinking while a question is waiting for a reply and removes it afterwards', async () => {

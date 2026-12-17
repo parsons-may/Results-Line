@@ -236,6 +236,10 @@ h1 {
   color: #fff;
 }
 
+.office-line {
+  margin-top: 2px;
+}
+
 .bubble.thinking {
   font-style: italic;
   color: #555b66;

@@ -3,6 +3,8 @@ import * as api from './api'
 import './App.css'
 
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
+const OFFICE_LINE = '555-0100'
+const OFFICE_LINE_NOTE = '(made-up number for the simulation)'
 
 export default function App() {
   const [demoMode, setDemoMode] = useState(false)
@@ -192,6 +194,11 @@ export default function App() {
                 >
                   <span className="who">{m.role === 'assistant' ? 'Results Line' : 'You'}</span>
                   <span className="text">{m.text}</span>
+                  {m.kind === 'handoff' && !isEmergency && (
+                    <span className="office-line">
+                      You can call the office at <strong>{OFFICE_LINE}</strong> {OFFICE_LINE_NOTE}
+                    </span>
+                  )}
                   {m.fieldsUsed && m.fieldsUsed.length > 0 && (
                     <span className="meta">Record fields used: {m.fieldsUsed.join(', ')}</span>
                   )}
@@ -247,7 +254,11 @@ export default function App() {
             </form>
           )}
 
-          {stage === 'ended' && <p className="ended">This call has ended.</p>}
+          {stage === 'ended' && (
+            <p className="ended">
+              This call has ended. You can call the office at <strong>{OFFICE_LINE}</strong> {OFFICE_LINE_NOTE}.
+            </p>
+          )}
 
           <div className="actions">
             <button className="secondary" onClick={endCall} disabled={busy}>
