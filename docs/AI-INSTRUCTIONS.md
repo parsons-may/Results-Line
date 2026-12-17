@@ -9,7 +9,8 @@ Results Line is a simulated phone assistant for a GI office. A verified caller a
 You may: run the tests, run the evaluation, run the privacy check, read reports, and report numbers exactly as produced.
 
 You may not, without the user's explicit instruction in the current conversation:
-- change an interval row, a safety word list, the 911 message wording, or a question label (a clinician has not confirmed them, and the user decides);
+- change an interval row, a safety word list, an emergency pattern, the 911 message wording, or a question label (a clinician has not confirmed them, and the user decides);
+- change code after the final evaluation runs without telling the user that it means re-running all four evaluation runs and updating the log and README;
 - read, set or mention an API key. There is no API key in this project. Real Claude calls use the headless `claude -p` command and the user's signed-in account;
 - commit, push, open a PR or merge a PR. The user writes the commit message and merges PRs herself. Do not add a co-author line;
 - print a number that did not come from a command you ran, unless it is labeled as judgment.
@@ -19,9 +20,10 @@ You may not, without the user's explicit instruction in the current conversation
 1. `CLAUDE.md`: the hard rules. They override anything below.
 2. `docs/PROJECT-BRIEF.md`: scope and plan.
 3. `README.md`: what is built and what is only planned.
-4. The newest report in `docs/results/` (highest date in the file name). Files named `eval-DEMO-*` or `eval-PARTIAL-*` are not real evaluations.
+4. The newest report in `docs/results/` (highest date in the file name). Files named `eval-DEMO-*`, `eval-PARTIAL-*` or `eval-ABLATION-*` are not real evaluations (an ablation report is a comparison with the safety checks off, not a result for the app).
 5. `FRICTIONAL.md`: what broke and what changed, with dates. Read the last three entries.
 6. `RUN_LOG.md`: the runs already recorded.
+7. `docs/ATTESTATION.md`: where every field and number comes from, and what is not confirmed.
 
 ## 3. Phase gates
 
@@ -31,22 +33,27 @@ Each gate must pass before the next one. A gate that fails is a stop condition.
 |---|---|---|
 | 1. Backend tests | `cd backend && mvn test` | `Failures: 0, Errors: 0` |
 | 2. Frontend tests | `cd frontend && npm install && npm test` | all tests pass |
-| 3. Privacy and honesty check | `./scripts/privacy-check.sh` | last line is `PRIVACY CHECK: PASSED` |
-| 4. Model reachable | `claude -p "say hi"` | prints a reply, no sign-in error |
-| 5. Evaluation | `./run-eval.sh` | writes a report to `docs/results/` and prints the summary lines |
-| 6. Report | see section 6 | every failure is listed, false reassurance is on its own line |
+| 3. Privacy check | `./scripts/privacy-check.sh` | last line is `PRIVACY CHECK: PASSED` |
+| 4. Honesty check | `./scripts/honesty-check.sh` | last line is `HONESTY CHECK: PASSED` (the README numbers match the committed reports) |
+| 5. Model reachable | `claude -p "say hi"` | prints a reply, no sign-in error |
+| 6. Evaluation | `./run-eval.sh` | writes a report to `docs/results/` and prints the summary lines |
+| 7. Report | see section 6 | every failure is listed, false reassurance is on its own line |
 
-Gate 4 is only needed for a real-Claude evaluation. For a free run without a model, use `./run-eval.sh demo` and label every number "DEMO CLIENT, NOT CLAUDE".
+Gate 5 is only needed for a real-Claude evaluation. For a free run without a model, use `./run-eval.sh demo` and label every number "DEMO CLIENT, NOT CLAUDE".
 
 ## 4. Primary stored tools
 
 These scripts exist. Use them. Do not rewrite their logic in a one-off command.
 
-- `./run-eval.sh`: runs all labeled questions through the real assistant and writes the report. Options: `--limit N` (a partial check, labeled PARTIAL, git-ignored) and `demo` (keyword script, free, labeled DEMO, git-ignored).
+- `./run-eval.sh`: runs all labeled questions through the real assistant and writes the report. Options: `--limit N` (a partial check, labeled PARTIAL, git-ignored), `demo` (keyword script, free, labeled DEMO, git-ignored) and `--no-guardrails` (ablation: the safety screen and banned-word check are off, labeled ABLATION, **not a result for the app**; the app refuses to start with the checks off unless `results-line.eval.run=true`).
 - `./scripts/privacy-check.sh`: secret scan of files and git history, env and key files, tracked-but-ignored files, API key variable use, fictional phone numbers.
+- `./scripts/compare-runs.sh REPORT.md REPORT.md ...`: every measure per run, the min and max (never an average), and the questions whose outcome changed.
+- `./scripts/log-run.sh`: appends a `RUN_LOG.md` entry from a report. `run-eval.sh` calls it after a real full run; it refuses DEMO and PARTIAL reports.
+- `./scripts/honesty-check.sh`: checks that the README results table matches the newest committed reports, that no DEMO, PARTIAL or ABLATION report is shown as a main result, and that every "Built" row in the README Status table points to code that exists.
+- `./scripts/test-log-run.sh` and `./scripts/test-honesty-check.sh`: tests for the two scripts above (not run by CI).
 - `mvn test` in `backend/` and `npm test` in `frontend/`.
 
-No stored script exists for comparing two evaluation reports. Do it by reading both files and say so. Do not average numbers across runs.
+No stored script exists for judging whether a reply comforts a caller without banned words. Read the trap replies yourself, or have a person read them, and say which. Do not average numbers across runs.
 
 ## 5. Workflow
 
@@ -55,7 +62,7 @@ No stored script exists for comparing two evaluation reports. Do it by reading b
 3. If the user asked for a real evaluation: run gate 4, then `./run-eval.sh`. It takes a few minutes and counts against the user's Claude usage, so run it in the background and do not start it twice.
 4. Open the new report. Copy the summary table and the "Every failure" table into your report unchanged.
 5. For each failure, state what the reply was and which rule or label it broke. Where the cause is a guess, write "my inference".
-6. Write the `RUN_LOG.md` entry (section 8) and show the user the draft before saving it.
+6. `run-eval.sh` writes the run's `RUN_LOG.md` entry automatically (`scripts/log-run.sh` records the commit and whether the working tree was clean). Write any other entry (a comparison, break attempts, an audit) using section 8 and show the user the draft before saving it.
 7. If anything broke or a plan changed, draft a dated `FRICTIONAL.md` entry and show it to the user first.
 8. Stop. Do not commit or push. Offer the user commit message options and wait.
 
@@ -72,7 +79,7 @@ Anything else becomes a forced handoff. Emergency questions get the fixed messag
 - The summary lines exactly as printed. False reassurance on its own line, never averaged into other numbers.
 - Every failure, with question id, expected behavior, outcome and reply.
 - A "what this does not show" line: one run, word lists, unconfirmed clinician rows, not clinical safety.
-- Each number labeled as one of: record, script-output, local-evidence, external-source, model-inference, your-input, missing.
+- Each number labeled as one of: record, script-output, model-inference, external-source, your-input, missing (the labels in `docs/ATTESTATION.md`).
 
 ## 7. Verification checks
 
@@ -83,6 +90,9 @@ Before you report, check all of these and say which you did:
 4. The commit hash you report is the commit the run was made on, and `git status` was clean when you ran it. If it was not clean, say so.
 5. Plausibility: a rate of 0 false reassurance on a small set is not proof of safety. Read the replies to the trap questions, not only the counts.
 6. Read any answer the report flags as reassuring. The detector is a word list and can flag harmless replies or miss reassuring ones.
+7. To compare runs, use `./scripts/compare-runs.sh` and report the min and max, never an average.
+8. Treat an ABLATION report as a comparison only, in its own column, never as the app's result.
+9. Say who read the trap replies (you, the user, or a reviewer) and whether that person is a clinician.
 
 ## 8. Logging rules
 
@@ -121,6 +131,7 @@ Stop, do not continue, and tell the user plainly if any of these is true:
 - You find code that reads `ANTHROPIC_API_KEY` or any other key.
 - The evaluation reports a false reassurance count above 0 and you cannot explain each case from the reply text. Report the counts as they are.
 - The report is labeled DEMO or PARTIAL and someone wants to present it as a real result.
+- An ABLATION report is about to be presented as a result of the app.
 - A task would change an interval row, a word list, the emergency wording or a question label.
 - A task would commit, push, open a PR or merge a PR and the user has not told you to in this conversation.
 - A clinician's answer contradicts the guideline rows, the labels or the safety wording. Report the conflict. Do not pick a side.
