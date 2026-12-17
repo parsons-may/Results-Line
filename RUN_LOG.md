@@ -707,3 +707,29 @@ frontend/src/App.test.jsx
 - That the new screen looks right or is easy to read. Nobody has measured that, and it was checked by eye only.
 - That the real app works end to end with these frontend changes. CI's Docker smoke test starts the full stack in demo mode, and the evaluation never uses the frontend.
 - The 911 alert logic depends on the backend sending the reason "possible emergency", so a change to that string in the backend would hide the red box without any test failing in the backend.
+
+## 2026-12-17: Office line on the call screen, frontend only (no re-run of the evaluation)
+
+**Commit:** `e4fa198`, branch `contrib/maya-p-final-validation`. Working tree: clean apart from two untracked files (the second human check sheet).
+**What changed:** `frontend/src/App.jsx`, `App.css` and `App.test.jsx`: every ordinary handoff, and the lockout message, now shows "You can call the office at **555-0100** (made-up number for the simulation)". It sits above the staff note, which stays small and grey and is labeled "not spoken to the caller". The 911 box has no number. Tests stay at 15, with the existing handoff, 911 and lockout tests extended.
+**Decision:** Maya's, 2026-12-17, using the same frontend-only rule as the earlier call screen entry: no re-run of the evaluation, because the backend is unchanged.
+**Run by:** Claude in this session, at Maya's request.
+
+**Backend and evaluation code unchanged, pasted:**
+
+```
+$ git diff --stat 67d349c HEAD -- backend run-eval.sh
+(no output)
+$ git diff --name-only 67d349c HEAD | grep -v -E "^(docs/|RUN_LOG|README|FRICTIONAL|scripts/|CLAUDE)"
+frontend/src/App.css
+frontend/src/App.jsx
+frontend/src/App.test.jsx
+```
+
+**Frontend tests and build, pasted:** `Test Files 1 passed (1)`, `Tests 15 passed (15)`, and `✓ built in 262ms`.
+
+**What this shows:** the backend code and the evaluation script are still identical to what the four runs used. The frontend tests pass and the build works.
+
+**What this does not show:**
+- That a real caller would find the number helpful. It was looked at by eye by Maya only.
+- That `555-0100` cannot be mistaken for a real number. It is in the fictional 555-01xx range and labeled as made up, but the privacy check only scans the patient records for phone numbers, so nothing checks this one.
