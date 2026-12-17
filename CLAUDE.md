@@ -4,6 +4,8 @@ A simulated phone assistant in healthcare that answers patients' questions about
 
 This is a portfolio project for a Software Engineer I role (healthcare / medtech). It is also a course final project, so the repo must stay honest about what exists and what is only planned.
 
+Full instructions for an AI agent that runs or checks this project: [docs/AI-INSTRUCTIONS.md](docs/AI-INSTRUCTIONS.md). The matching file for a person is [docs/HUMAN-CARD.md](docs/HUMAN-CARD.md).
+
 ## Hard rules
 
 1. **Synthetic data only.** No real patient data, ever. All records and caller questions are made up. Never commit real names, phone numbers, or anything that looks like a real record.
