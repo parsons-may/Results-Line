@@ -173,11 +173,13 @@ This part is in Maya's own words. It is not signed until her name and the date a
 - I looked at the interval rule engine tests and the safety screen tests.
 - I re-ran five of the 4b checks myself and all of them matched: the question counts (51, 19, 32 and 8), the 14 guideline rows, the 9 patients, the lockout after 3 failed tries, and the token counts of the three real runs. I also opened the Q023 row in the first report and read the reply.
 - I opened the repository while logged out of GitHub to make sure it can be seen.
+- I sent a one-page sheet to a clinician (JP) and took their answers by phone. I read their typed page and the photographed human check sheet, and logged what they said, including where their own answers did not agree.
 
 ### What I did not check
 
-- Whether the interval rows, the 911 wording and the emergency patterns are clinically right. No clinician has confirmed them.
-- Whether replies would feel falsely reassuring to real people, beyond one reviewer. I could go further and have more people look.
+- Whether the interval rows and the 911 wording are clinically right beyond one clinician's review. One clinician (JP) agreed with them on 2026-12-18, and noted that doctors can differ. I did not check them myself, and I have no way to.
+- Whether the emergency patterns (the code that decides what gives the 911 message) are clinically right. No clinician has reviewed them.
+- Whether replies would feel falsely reassuring to real people, beyond two reviews of the same replies by one non-clinician and one review by one clinician. I could go further and have more people look.
 - The front-end code, such as the HTML and CSS. I only looked at what the application looks like.
 - All of the backend Java code, and every backend test. I have looked at the interval rule engine tests and the safety screen tests, but not at every backend test.
 - I did not re-run the results table, the detector precision and recall, or the test counts myself. I relied on the scripts and on Claude's runs for them.
