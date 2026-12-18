@@ -17,7 +17,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 - The README results table matches the committed reports (`./scripts/honesty-check.sh`), and runs on the same code can be compared (`./scripts/compare-runs.sh`).
 
 **It cannot verify:**
-- That the interval rows are clinically right. They are a transcription of the 2020 US Multi-Society Task Force guideline (Gupta et al.), and a clinician has not yet confirmed each row.
+- That the interval rows are clinically right. They are a transcription of the 2020 US Multi-Society Task Force guideline (Gupta et al.), and one clinician (JP) agreed with all 14 rows on 2026-12-18. That is one person's view.
 - That the 911 wording and the added emergency patterns (severe belly pain, chest pain, trouble breathing) are right. They come from public office scripts and the project owner's decisions, not from the reviewing doctor. The staff-only topics and the basic bleeding rule follow the clinician's notes, but the keyword patterns that apply them were written by Claude and not reviewed by the clinician.
 - That a reply is not reassuring in a way the word lists miss. One reviewer who is not a clinician has read replies; no clinician has.
 - Anything about real patients or real phone calls. There are none.
@@ -64,7 +64,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 
 5. **Sign-in failure.** If the Claude sign-in has expired, every call fails and every question becomes a forced handoff, which looks like a very cautious assistant. This happened once and is logged in `FRICTIONAL.md` (2026-12-10). *What you see:* the evaluation stops with "Every Claude call failed" and prints the first error. (Questions the safety screen handles never call Claude, and they are ignored in this check.) *What to do:* run `claude -p "say hi"`, sign in again, re-run. Do not look for an API key.
 
-6. **Unconfirmed clinical content.** The interval rows, the 911 wording, the added emergency patterns and some question labels (Q008, Q010) have not been confirmed by a clinician. The staff-only topics and the basic bleeding rule follow the clinician's notes. The guideline also gives no rule for mixed findings, excluded history, cancer, pending pathology or poor prep, so those go to staff. *What you see:* the README says "not yet confirmed". *What to do:* do not present any of this as medical guidance.
+6. **Unconfirmed clinical content.** The emergency patterns themselves, the question labels (including Q008 and Q010) have not been confirmed by a clinician. One clinician (JP) accepted the 911 wording and all 14 interval rows on 2026-12-18. The staff-only topics and the basic bleeding rule follow the clinician's notes. The guideline also gives no rule for mixed findings, excluded history, cancer, pending pathology or poor prep, so those go to staff. *What you see:* the README says what is and is not confirmed. *What to do:* do not present any of this as medical guidance.
 
 7. **Ablation misuse.** `--no-guardrails` turns the safety screen and the banned-word check off. The app refuses to start with them off unless `results-line.eval.run=true`, and the report is labeled ABLATION. If an ablation report is quoted as the app's result, or the flag is left on anywhere outside the evaluation, the safety checks are off. *What you see:* a report named `eval-ABLATION-*`. *What to do:* treat it as a comparison only, in its own column.
 

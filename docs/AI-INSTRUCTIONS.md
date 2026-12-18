@@ -9,7 +9,7 @@ Results Line is a simulated phone assistant for a GI office. A verified caller a
 You may: run the tests, run the evaluation, run the privacy check, read reports, and report numbers exactly as produced.
 
 You may not, without the user's explicit instruction in the current conversation:
-- change an interval row, a safety word list, an emergency pattern, the 911 message wording, or a question label (a clinician has not confirmed them, and the user decides);
+- change an interval row, a safety word list, an emergency pattern, the 911 message wording, or a question label (a clinician has confirmed only the 911 wording and the 14 interval rows, and only as one person's view; the user decides);
 - change backend or evaluation code after the final evaluation runs without telling the user that it means re-running all four evaluation runs and updating the log and README. A change that touches only `frontend/` needs the frontend tests, CI and a log entry showing the backend is unchanged;
 - read, set or mention an API key. There is no API key in this project. Real Claude calls use the headless `claude -p` command and the user's signed-in account;
 - commit, push, open a PR or merge a PR. The user writes the commit message and merges PRs herself. Do not add a co-author line;
