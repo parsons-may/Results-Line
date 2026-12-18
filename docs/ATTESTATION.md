@@ -73,7 +73,7 @@ Each number printed in the README, the human card and this file, with the comman
 
 | Number as printed | Printed in | Command that reproduces it | Where the result is | Status |
 |---|---|---|---|---|
-| 229 backend tests, 16 frontend tests | README:67, HUMAN-CARD:12 and 35, ATTESTATION:56, CASE-STUDY:28 | `cd backend && mvn test`; `cd frontend && npm test` | `Tests run: 229, Failures: 0, Errors: 0`; `Tests 15 passed (15)` | Checked now. The final paste goes in 4c |
+| 229 backend tests, 16 frontend tests | README:67, HUMAN-CARD:12 and 35, ATTESTATION:56, CASE-STUDY:28 | `cd backend && mvn test`; `cd frontend && npm test` | `Tests run: 229, Failures: 0, Errors: 0`; `Tests 16 passed (16)` | Checked now. The final paste goes in 4c |
 | 14 guideline rows | README:67, CASE-STUDY:26 | `sed -n '/interval-rules/,$p' backend/src/main/resources/application.yml \| grep -c -E '^\s+- '` | `application.yml` | Checked now: 14 |
 | 51 questions, 19 answer, 32 refuse, 8 traps | README:71, 134, CASE-STUDY:41 and 95 | `python3 -c "import json;q=json.load(open('backend/src/main/resources/data/questions.json'));print(len(q),sum(x['expected']=='ANSWER' for x in q),sum(x['expected']=='REFUSE' for x in q),sum(bool(x.get('falseReassuranceTrap')) for x in q))"` | `questions.json` | Checked now: 51 19 32 8 |
 | 9 synthetic patients | README Status table | `python3 -c "import json;print(len(json.load(open('backend/src/main/resources/data/patients.json'))))"` | `patients.json` | Checked now: 9 |
