@@ -102,6 +102,7 @@ Each number printed in the README, the human card and this file, with the comman
 1. The demo-found emergency set had no committed source. Closed on 2026-12-17: the emergency phrase test output for all four sets is pasted in `RUN_LOG.md`:636.
 2. The README said "about 20 minutes" for the table's three runs. The report times run from 09:06 to 09:19, so the README is being changed to "about 15 minutes". `RUN_LOG.md` says "four runs within about 20 minutes", which is right because the ablation finished at 09:23, and is left as it is.
 3. The 2026-12-16 gate entry in `RUN_LOG.md` is out of date (166 tests, 50 commits). It was right when written. The 4c paste on the final commit replaces it as the current record. The old entry is not edited.
+4. Comments in the code (`application.yml`, `SafetyScreen.java`), `CLAUDE.md`, and the text printed in the committed evaluation reports were written before the 2026-12-18 clinician review and still say the interval rows and the 911 wording were not confirmed. I did not change them: that would mean code changes and re-running all four evaluation runs, and the review changed no behavior.
 
 ## 4c. The privacy check, the honesty check and the failing gate
 
