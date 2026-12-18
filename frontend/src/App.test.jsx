@@ -71,6 +71,18 @@ describe('call screen', () => {
     expect(screen.getByRole('button', { name: 'Verify' })).toBeDisabled()
   })
 
+  it('shows an emergency notice on the identity step and removes it after verification', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    const user = userEvent.setup()
+    render(<App />)
+    expect(screen.queryByText('If this is an emergency, hang up and call 911.')).not.toBeInTheDocument()
+    await startCall(user)
+    expect(screen.getByText('If this is an emergency, hang up and call 911.')).toBeInTheDocument()
+    await fillAndVerify(user)
+    await screen.findByLabelText('Your question')
+    expect(screen.queryByText('If this is an emergency, hang up and call 911.')).not.toBeInTheDocument()
+  })
+
   it('stays on verification after a failed attempt and shows the message', async () => {
     api.verify.mockResolvedValue({ outcome: 'FAILED', message: "I couldn't verify those details." })
     const user = userEvent.setup()
@@ -88,7 +100,10 @@ describe('call screen', () => {
     render(<App />)
     await startCall(user)
     await fillAndVerify(user)
-    expect(await screen.findByText('This call has ended.')).toBeInTheDocument()
+    expect(await screen.findByText(/This call has ended\./)).toBeInTheDocument()
+    expect(document.querySelector('.ended').textContent).toContain(
+      'You can call the office at 555-0100 (made-up number for the simulation)',
+    )
     expect(screen.queryByLabelText('Full name')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Your question')).not.toBeInTheDocument()
   })
@@ -129,8 +144,64 @@ describe('call screen', () => {
     await user.click(screen.getByRole('button', { name: 'Ask' }))
 
     expect(await screen.findByText("I'll pass you to a staff member.")).toBeInTheDocument()
-    expect(screen.getByText('Staff note: medical advice')).toBeInTheDocument()
+    expect(screen.getByText('Staff note (not spoken to the caller): medical advice')).toBeInTheDocument()
+    const office = document.querySelector('.office-line')
+    expect(office.textContent).toContain('You can call the office at 555-0100 (made-up number for the simulation)')
+    expect(office.querySelector('strong')).toHaveTextContent('555-0100')
+    const staffNote = screen.getByText('Staff note (not spoken to the caller): medical advice')
+    expect(office.compareDocumentPosition(staffNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.queryByText(/Record fields used/)).not.toBeInTheDocument()
+  })
+
+  it('shows the 911 message as an alert that stands out from a normal handoff', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    api.ask
+      .mockResolvedValueOnce({
+        type: 'handoff',
+        text: 'This may be an emergency. Please hang up and call 911 now.',
+        fieldsUsed: [],
+        reason: 'possible emergency',
+      })
+      .mockResolvedValueOnce({
+        type: 'handoff',
+        text: "I'll pass you to a staff member.",
+        fieldsUsed: [],
+        reason: 'medical advice',
+      })
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    await fillAndVerify(user)
+    await user.type(await screen.findByLabelText('Your question'), 'I am bleeding a lot')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveClass('emergency')
+    expect(alert).toHaveTextContent('call 911 now')
+    expect(alert).not.toHaveTextContent('call the office')
+
+    await user.type(screen.getByLabelText('Your question'), 'So I am fine?')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+    await screen.findByText("I'll pass you to a staff member.")
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(document.querySelectorAll('.office-line')).toHaveLength(1)
+  })
+
+  it('shows Thinking while a question is waiting for a reply and removes it afterwards', async () => {
+    api.verify.mockResolvedValue({ outcome: 'VERIFIED', message: "You're verified." })
+    let reply
+    api.ask.mockReturnValue(new Promise((resolve) => (reply = resolve)))
+    const user = userEvent.setup()
+    render(<App />)
+    await startCall(user)
+    await fillAndVerify(user)
+    await user.type(await screen.findByLabelText('Your question'), 'How many polyps?')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+
+    expect(await screen.findByText('Thinking…')).toBeInTheDocument()
+    reply({ type: 'answer', text: 'Your record shows 2 polyps.', fieldsUsed: ['polypCount'], reason: null })
+    expect(await screen.findByText('Your record shows 2 polyps.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('Thinking…')).not.toBeInTheDocument())
   })
 
   it('shows an error message when the server call fails', async () => {

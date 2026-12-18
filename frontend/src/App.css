@@ -224,6 +224,38 @@ h1 {
   background: #fdeaea;
 }
 
+.bubble.emergency {
+  background: #b3261e;
+  color: #fff;
+  border: 2px solid #7a1a15;
+  font-weight: 700;
+}
+
+.bubble.emergency .who,
+.bubble.emergency .meta {
+  color: #fff;
+}
+
+.emergency-notice {
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  background: #fdecea;
+  color: #7a1a15;
+  border: 1px solid #b3261e;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.office-line {
+  margin-top: 2px;
+}
+
+.bubble.thinking {
+  font-style: italic;
+  color: #555b66;
+}
+
 .who {
   font-size: 0.75rem;
   font-weight: 600;

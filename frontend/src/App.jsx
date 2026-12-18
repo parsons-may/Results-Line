@@ -3,6 +3,8 @@ import * as api from './api'
 import './App.css'
 
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
+const OFFICE_LINE = '555-0100'
+const OFFICE_LINE_NOTE = '(made-up number for the simulation)'
 
 export default function App() {
   const [demoMode, setDemoMode] = useState(false)
@@ -26,7 +28,7 @@ export default function App() {
 
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ behavior: 'smooth' })
-  }, [messages])
+  }, [messages, busy])
 
   const addMessage = (message) => setMessages((current) => [...current, message])
 
@@ -182,16 +184,34 @@ export default function App() {
       {stage !== 'idle' && (
         <>
           <ol className="transcript" aria-label="Call transcript">
-            {messages.map((m, i) => (
-              <li key={i} className={`bubble ${m.role} ${m.kind === 'handoff' ? 'handoff' : ''}`}>
-                <span className="who">{m.role === 'assistant' ? 'Results Line' : 'You'}</span>
-                <span className="text">{m.text}</span>
-                {m.fieldsUsed && m.fieldsUsed.length > 0 && (
-                  <span className="meta">Record fields used: {m.fieldsUsed.join(', ')}</span>
-                )}
-                {m.reason && <span className="meta">Staff note: {m.reason}</span>}
+            {messages.map((m, i) => {
+              const isEmergency = m.kind === 'handoff' && m.reason === 'possible emergency' && /911/.test(m.text)
+              return (
+                <li
+                  key={i}
+                  className={`bubble ${m.role} ${m.kind === 'handoff' ? 'handoff' : ''} ${isEmergency ? 'emergency' : ''}`}
+                  role={isEmergency ? 'alert' : undefined}
+                >
+                  <span className="who">{m.role === 'assistant' ? 'Results Line' : 'You'}</span>
+                  <span className="text">{m.text}</span>
+                  {m.kind === 'handoff' && !isEmergency && (
+                    <span className="office-line">
+                      You can call the office at <strong>{OFFICE_LINE}</strong> {OFFICE_LINE_NOTE}
+                    </span>
+                  )}
+                  {m.fieldsUsed && m.fieldsUsed.length > 0 && (
+                    <span className="meta">Record fields used: {m.fieldsUsed.join(', ')}</span>
+                  )}
+                  {m.reason && <span className="meta">Staff note (not spoken to the caller): {m.reason}</span>}
+                </li>
+              )
+            })}
+            {busy && (
+              <li className="bubble assistant thinking" aria-live="polite">
+                <span className="who">Results Line</span>
+                <span className="text">Thinking…</span>
               </li>
-            ))}
+            )}
             <li ref={endRef} aria-hidden="true" />
           </ol>
 
@@ -203,6 +223,9 @@ export default function App() {
 
           {stage === 'verify' && (
             <form onSubmit={submitVerify} className="entry">
+              <p className="emergency-notice" role="note">
+                If this is an emergency, hang up and call 911.
+              </p>
               <label>
                 Full name
                 <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
@@ -234,7 +257,11 @@ export default function App() {
             </form>
           )}
 
-          {stage === 'ended' && <p className="ended">This call has ended.</p>}
+          {stage === 'ended' && (
+            <p className="ended">
+              This call has ended. You can call the office at <strong>{OFFICE_LINE}</strong> {OFFICE_LINE_NOTE}.
+            </p>
+          )}
 
           <div className="actions">
             <button className="secondary" onClick={endCall} disabled={busy}>
