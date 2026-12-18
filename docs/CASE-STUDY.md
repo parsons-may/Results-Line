@@ -1,6 +1,6 @@
 # Results Line: case study (DRAFT)
 
-**Status (2026-12-17):** all eight sections are drafted. Section 8 still has two placeholders (the PR link and a new screenshot) that must be filled before submitting. Every number names its source.
+**Status (2026-12-18):** all eight sections are written, and section 8 links the pull request. Every number names its source.
 
 **One-line summary:** Results Line is a simulated phone assistant that answers a patient's procedure-result questions only from their verified record, and hands everything else to staff.
 
@@ -98,7 +98,7 @@ All of this would stay on synthetic data, and none of it would be medical advice
 
 ## 8. Try it
 
-- **The pull request:** *[PLACEHOLDER: link to PR #4, to be filled in before submitting]*
+- **The pull request:** [pull request #4](https://github.com/parsons-may/Results-Line/pull/4)
 - **Run it from a fresh clone** (Java 21, Maven and Node):
 
 ```bash
