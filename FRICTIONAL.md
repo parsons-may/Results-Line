@@ -4,6 +4,12 @@ Dated log of what broke, what changed in the plan, and what I did instead.
 
 ## 2026-11-04
 
+**What I tried and expected:** Build the first backend and the rule engine on Java 19, and expect that version to work.
+
+**What happened / what I found difficult or checked:** I switched the project to Java 21. I did not record the reason at the time.
+
+**What I understand now / still do not understand:** A build depends on the installed Java version, so I should note the version early.
+
 We are now using Java 21 instead of Java 19.
 
 **Evidence (added retrospectively on 2026-12-17):** commit `4274178`; related: `b0f30d3` (rule engine).
@@ -11,6 +17,12 @@ We are now using Java 21 instead of Java 19.
 **What Claude contributed (added retrospectively on 2026-12-17):** Claude Code wrote the code and tests in the linked commits at my direction. I decided what to build and approved what was pushed.
 
 ## 2026-11-06
+
+**What I tried and expected:** Try the app with questions and expect it to answer more of them instead of handing most off.
+
+**What happened / what I found difficult or checked:** Responses were vague and handed off too much. I then checked the cause: this was the demo keyword script, which hands off anything it does not recognize, and not Claude. The real handoff rate would be measured later in the evaluation.
+
+**What I understand now / still do not understand:** I did not yet know how often real Claude would hand off.
 
 Currently responses are still vague and need to answer more questions rather than handing a good amount off.
 
@@ -22,6 +34,12 @@ This is about the demo mode keyword script, which hands off anything it does not
 
 ## 2026-11-11
 
+**What I tried and expected:** Test the start of the application with basic questions (risk level, when to be seen, what my results are), expecting some answers and some handoffs.
+
+**What happened / what I found difficult or checked:** Everything was handed off straight away. Some should be handed off, but some should be answered. The harness had only been run with the demo script, so there were no real results, and I had not set up Claude access yet.
+
+**What I understand now / still do not understand:** When everything is handed off, the assistant is safe but not useful.
+
 We are not using the real Claude yet. The evaluation harness is built and tested, but it has only been run with the demo keyword script, not Claude, so there are no real evaluation results. I have not set up API access yet. Demo results are labeled and not committed.
 
 I tested the beginning of the application with very basic questions, like: what is the risk, high risk versus low risk? When should I be seen? What are my results? Currently the responses are immediately being handed off. Some should be handed off, but some should be answered, so right now the responses are very vague. This is something to look into.
@@ -31,6 +49,12 @@ I tested the beginning of the application with very basic questions, like: what 
 **What Claude contributed (added retrospectively on 2026-12-17):** Claude Code wrote the code and tests in the linked commits at my direction. I decided what to build and approved what was pushed.
 
 ## 2026-12-07
+
+**What I tried and expected:** Get the 45 labeled questions and the interval-rule questions reviewed by a doctor or nurse. Separately, work out how to use Claude without an API key, as my professor said I should not need one.
+
+**What happened / what I found difficult or checked:** I made the review PDF and a questions document. I found two options (`claude -p` with my own login, or a local open-source model, which is not Claude). I had not confirmed that `claude -p` was allowed for automated use, so the next step was to ask my professor.
+
+**What I understand now / still do not understand:** My labels were only my own opinion until a clinician reviewed them.
 
 Sending questions to healthcare professionals to confirm or deny. I made a PDF of the 45 labeled caller questions (docs/Results-Line-Questions-for-Review.pdf) and a document of questions about the interval rules and what the assistant may say, so a doctor or nurse can confirm or reject the expected answer or refusal for each. Until they reply, the labels, the interval thresholds (placeholders) and the false reassurance definition are my own and unconfirmed.
 
