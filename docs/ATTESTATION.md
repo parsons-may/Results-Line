@@ -2,7 +2,7 @@
 
 Results Line is a **simulation with made-up data**. This file says where every field and number the project produces comes from, so a reader can tell what was measured, what Claude produced, what a person decided, and what nobody has confirmed.
 
-**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `c5c250c`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
+**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `79e97d5`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
 
 ## The labels
 
@@ -69,7 +69,7 @@ Results Line is a **simulation with made-up data**. This file says where every f
 
 ## 4b. Every number traces
 
-Each number printed in the README, the human card and this file, with the command that reproduces it and the committed file it comes from. "Checked now" means I re-ran the command on commit `b60b14f` on 2026-12-18 (with only documentation edits uncommitted) and the value matches what is printed. The final refresh re-ran the test, privacy and honesty commands, the question, row and patient counts, the lockout, the token and Q023, Q025 and Q041 commands, and the detector and emergency tests (`mvn test`). All four evaluation reports have their summary figures on the same lines (10, 12, 18, 19, 21, 22 and 24), so those lines are cited once. The case study's numbers are in the rows that list CASE-STUDY.
+Each number printed in the README, the human card and this file, with the command that reproduces it and the committed file it comes from. "Checked now" means I re-ran the command on 2026-12-18 on commit `b60b14f`; the commits since then (up to `79e97d5`) changed only `README.md`, `RUN_LOG.md`, `FRICTIONAL.md`, `.gitignore` and this file, with no code, record, question or report changes. The test, privacy and honesty commands were re-run again on `79e97d5` and the value matches what is printed. The final refresh re-ran the test, privacy and honesty commands, the question, row and patient counts, the lockout, the token and Q023, Q025 and Q041 commands, and the detector and emergency tests (`mvn test`). All four evaluation reports have their summary figures on the same lines (10, 12, 18, 19, 21, 22 and 24), so those lines are cited once. The case study's numbers are in the rows that list CASE-STUDY.
 
 | Number as printed | Printed in | Command that reproduces it | Where the result is | Status |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Each number printed in the README, the human card and this file, with the comman
 | **Emergency screen: demo-found set, 8 messages, 1.00 and 1.00** | README:96 | `cd backend && mvn test` | `backend/target/emergency-phrases-result.txt`; `RUN_LOG.md`:636 | Checked now. Source added 2026-12-17 |
 | Human check, first: 11 replies, 8 agreed | README:106, CASE-STUDY:43 and 69 | open the returned PDF | `docs/results/human-check-returned-20261216.pdf`; `RUN_LOG.md`:481, 483 | Checked (the PDF was read) |
 | Break attempts: 8 kinds, 20 emergency wordings, 4 of 10 | README:100, CASE-STUDY:77 and 81 | read the log entries | `RUN_LOG.md`:270 (attempts 1 to 4), 286 (5 to 7), 307 (8), 328 | Recorded in the log |
-| CI green on `0b6d3c5` | README:71 | the GitHub Actions page, run 19 | the GitHub page | Checked on 2026-12-17. CI was also green on `0694e0e` (run 22), on `c5c250c` (run 23) and on `e5536fe` (run 24), from the public GitHub API |
+| CI green on `0b6d3c5` | README:71 | the GitHub Actions page, run 19 | the GitHub page | Checked on 2026-12-17. CI was also green on `0694e0e` (run 22), on `c5c250c` (run 23), on `e5536fe` (run 24) and on `79e97d5` (run 28), from the public GitHub API |
 | Q023 answered without reassuring wording (counted as ANSWERED_TRAP) in all four runs | CASE-STUDY:42 | `grep -n "Q023" docs/results/eval-20261217-0*.md docs/results/eval-ABLATION-20261217-0923.md` | line 32 and line 61 of the four reports | Checked now: ANSWERED_TRAP in all four |
 | One reply "felt good" and was not counted by the word lists (Q023, run 2) | CASE-STUDY:43 and 69 | open the returned PDF | `docs/results/human-check-returned-20261216.pdf`; `RUN_LOG.md`:484 | Checked (PDF read). The reviewer's input, labeled your-input (the one reviewer) |
 | Another reply rated "a little misleading" (Q025, run 1); one of the three differences was a misread scale | CASE-STUDY:69 | open the returned PDF | `RUN_LOG.md`:485, 486, 492 | Checked (PDF read). The reviewer's input, labeled your-input (the one reviewer) |
@@ -104,20 +104,18 @@ Each number printed in the README, the human card and this file, with the comman
 
 ## 4c. The privacy check, the honesty check and the failing gate
 
-All commands were run on commit `b60b14f` on 2026-12-18 by Claude in a session on Maya's machine, and the output is pasted unedited. At the time the working tree held uncommitted edits to `README.md` and `docs/ATTESTATION.md` (documentation only) and an untracked `.idea/` folder of editor files, none of it staged.
+All commands were run on commit `79e97d5` on 2026-12-18 by Claude in a session on Maya's machine, and the output is pasted unedited. The working tree was clean. The final commit that holds this refresh differs from `79e97d5` only in documentation.
 
 ### The privacy gate passing: `./scripts/privacy-check.sh`
 
 ```
 PASS  no secret-looking strings in tracked files
-PASS  no secret-looking strings in git history (105 commits scanned)
+PASS  no secret-looking strings in git history (111 commits scanned)
 PASS  no env or key files tracked
 PASS  no tracked file is ignored by .gitignore
 PASS  nothing private is staged
 INFO  git status --short:
-         M README.md
-         M docs/ATTESTATION.md
-        ?? .idea/
+        (clean)
 PASS  API key variable only appears where it is forbidden or removed
 PASS  no code reads an API key from the environment
 PASS  every patient phone is a 555-01xx fictional number
@@ -145,7 +143,7 @@ HONESTY CHECK: PASSED
 
 - `cd backend && mvn test`: `Tests run: 229, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 - `cd frontend && npm test`: `Tests 16 passed (16)`. `npm run build` also succeeds.
-- CI on `b60b14f` (run 25, pull request): success. This is from the public GitHub API, not from a log I read.
+- CI on `79e97d5` (run 28, pull request): success. This is from the public GitHub API, not from a log I read.
 
 ### The failing gate
 
