@@ -2,7 +2,7 @@
 
 Results Line is a **simulation with made-up data**. This file says where every field and number the project produces comes from, so a reader can tell what was measured, what Claude produced, what a person decided, and what nobody has confirmed.
 
-**Status of this file (2026-12-18):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `45775fc`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
+**Status of this file (2026-12-18):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `45775fc`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and was signed and dated by Maya on 2026-12-18.
 
 ## The labels
 
@@ -157,9 +157,9 @@ They check patterns and counts. A secret in an unusual format could slip past th
 
 **Refresh:** the commit count and the commit named above change when the refresh itself is committed. If code, the README table or a report changes after this, the paste must be re-run.
 
-## 4d. Maya's statement (written by Maya, not yet signed)
+## 4d. Maya's statement (written and signed by Maya)
 
-This part is in Maya's own words. It is not signed until her name and the date are filled in below.
+This part is in Maya's own words. It is signed with her name and the date below.
 
 ### What I checked myself
 
@@ -193,6 +193,6 @@ Claude wrote most of the code and the drafts, and I approved them.
 
 Every number in this project comes from a run, a script, a made-up record or a named published guideline, or it is labeled in the attestation table as a judgment that is mine or my reviewer's.
 
-Signed: ______________________________
+Signed: ___Maya Parsons___________________________
 
-Date: ______________________________
+Date: _______12/18/26_______________________
