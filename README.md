@@ -132,6 +132,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 - The model name and version were not recorded; reports say "account default model".
 - The interval rows, the 911 wording, the added emergency patterns, and questions Q008 and Q010 have not been confirmed by a clinician.
 - A caution line for callers who describe symptoms is planned and not built.
+- The identity lockout is per call. After 3 failed tries the call ends and goes to staff, but starting a new call resets the counter, and nothing limits tries across calls. A real phone line would need a limit per patient or per phone number.
 - `npm install` in the frontend reports 6 audit warnings (3 critical, 1 high, 2 moderate), all in development tools: `vitest`, `vite`, `esbuild`, `tinypool` and `ws`. `npm audit --omit=dev` reports 0, so nothing the app ships is affected. I did not upgrade them before submitting, because a change to the test tooling could break the tests and CI. I plan to do it afterwards with the frontend tests, the build and CI as the check.
 - 51 questions, only 8 of them traps. The 9 real runs on 2026-12-16 and 2026-12-17 repeat the same questions (in three groups of three, with the emergency screen changing between groups). They show run-to-run variation, not new coverage. The table's three runs were within about 15 minutes on one machine.
 
@@ -143,7 +144,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 |---|---|
 | Rule engine for follow-up intervals | Built: `backend/src/main/java/com/resultsline/rules/IntervalRuleEngine.java`, tests in `backend/src/test/java/com/resultsline/rules/IntervalRuleEngineTest.java`. Guideline rows, **not yet confirmed row by row by a clinician** |
 | Synthetic records (9) and labeled caller questions (51) | Built: `backend/src/main/resources/data/patients.json`, `backend/src/main/resources/data/questions.json` |
-| Identity check (name and date of birth, locks after 3 failed tries) | Built: `backend/src/main/java/com/resultsline/identity/IdentityVerifier.java`, `backend/src/test/java/com/resultsline/identity/IdentityTest.java` |
+| Identity check (name and date of birth; the call locks after 3 failed tries) | Built: `backend/src/main/java/com/resultsline/identity/IdentityVerifier.java`, `backend/src/test/java/com/resultsline/identity/IdentityTest.java` |
 | Claude answer/refuse logic with a reply validator | Built: `backend/src/main/java/com/resultsline/assistant/ResultsAssistant.java`, `backend/src/main/java/com/resultsline/assistant/ReplyValidator.java` |
 | Safety screen (911 message, staff-only topics) | Built: `backend/src/main/java/com/resultsline/assistant/SafetyScreen.java`, measured by `backend/src/test/java/com/resultsline/assistant/EmergencyPhrasesTest.java`. Staff-only topics and the basic bleeding rule follow the clinician's notes; the 911 wording and the added patterns are **not clinician-confirmed**. English only, no negation handling |
 | Simulated call screen (React) | Built, basic look: `frontend/src/App.jsx`, `frontend/src/App.test.jsx` |
