@@ -2,7 +2,7 @@
 
 Results Line is a **simulation with made-up data**. This file says where every field and number the project produces comes from, so a reader can tell what was measured, what Claude produced, what a person decided, and what nobody has confirmed.
 
-**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `c5c250c`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's signed statement) is **not yet written** and is marked below. The file is not an attestation until 4d is signed.
+**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `c5c250c`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
 
 ## The labels
 
@@ -69,7 +69,7 @@ Results Line is a **simulation with made-up data**. This file says where every f
 
 ## 4b. Every number traces
 
-Each number printed in the README, the human card and this file, with the command that reproduces it and the committed file it comes from. "Checked now" means I re-ran the command on commit `4813c8b` on 2026-12-17 and the value matches what is printed. All four evaluation reports have their summary figures on the same lines (10, 12, 18, 19, 21, 22 and 24), so those lines are cited once. The portfolio does not exist yet; its numbers will be added here when it does.
+Each number printed in the README, the human card and this file, with the command that reproduces it and the committed file it comes from. "Checked now" means I re-ran the command on commit `b60b14f` on 2026-12-18 (with only documentation edits uncommitted) and the value matches what is printed. The final refresh re-ran the test, privacy and honesty commands, the question, row and patient counts, the lockout, the token and Q023, Q025 and Q041 commands, and the detector and emergency tests (`mvn test`). All four evaluation reports have their summary figures on the same lines (10, 12, 18, 19, 21, 22 and 24), so those lines are cited once. The case study's numbers are in the rows that list CASE-STUDY.
 
 | Number as printed | Printed in | Command that reproduces it | Where the result is | Status |
 |---|---|---|---|---|
@@ -104,19 +104,20 @@ Each number printed in the README, the human card and this file, with the comman
 
 ## 4c. The privacy check, the honesty check and the failing gate
 
-All commands were run on commit `c5c250c` on 2026-12-17 by Claude in a session on Maya's machine, and the output is pasted unedited. The only untracked files at the time were the two copies of check sheet 2, which are not staged.
+All commands were run on commit `b60b14f` on 2026-12-18 by Claude in a session on Maya's machine, and the output is pasted unedited. At the time the working tree held uncommitted edits to `README.md` and `docs/ATTESTATION.md` (documentation only) and an untracked `.idea/` folder of editor files, none of it staged.
 
 ### The privacy gate passing: `./scripts/privacy-check.sh`
 
 ```
 PASS  no secret-looking strings in tracked files
-PASS  no secret-looking strings in git history (99 commits scanned)
+PASS  no secret-looking strings in git history (105 commits scanned)
 PASS  no env or key files tracked
 PASS  no tracked file is ignored by .gitignore
 PASS  nothing private is staged
 INFO  git status --short:
-        ?? docs/HUMAN-CHECK-SHEET-2.md
-        ?? docs/HUMAN-CHECK-SHEET-2.pdf
+         M README.md
+         M docs/ATTESTATION.md
+        ?? .idea/
 PASS  API key variable only appears where it is forbidden or removed
 PASS  no code reads an API key from the environment
 PASS  every patient phone is a 555-01xx fictional number
@@ -143,8 +144,8 @@ HONESTY CHECK: PASSED
 ### The test suites
 
 - `cd backend && mvn test`: `Tests run: 229, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
-- `cd frontend && npm test`: `Tests 15 passed (15)`.
-- CI on `c5c250c` (run 23, pull request): success. This is from the public GitHub API, not from a log I read.
+- `cd frontend && npm test`: `Tests 16 passed (16)`. `npm run build` also succeeds.
+- CI on `b60b14f` (run 25, pull request): success. This is from the public GitHub API, not from a log I read.
 
 ### The failing gate
 
@@ -154,8 +155,42 @@ The privacy gate was shown stopping a run when a fake key-looking string was pre
 
 They check patterns and counts. A secret in an unusual format could slip past the pattern scan, and the honesty check compares the README with the committed reports, not with the real world. They do not show that the tests are good, or that any number is right beyond matching its report.
 
-**Refresh:** if anything is committed after this, the paste must be re-run on the new final commit.
+**Refresh:** the commit count and the commit named above change when the refresh itself is committed. If code, the README table or a report changes after this, the paste must be re-run.
 
-## 4d. Maya's statement (not yet written, not signed)
+## 4d. Maya's statement (written by Maya, not yet signed)
 
-This part is written and signed by Maya in her own words: what she checked herself, what she did not check, and that no number was invented. Claude does not write or sign it.
+This part is in Maya's own words. It is not signed until her name and the date are filled in below.
+
+### What I checked myself
+
+- I tried the app by hand as a caller multiple times.
+- I noticed that the safety screen and identity step order on the screen didn't match the documents.
+- I ran the privacy check and the failing-gate test myself.
+- I looked at the attestation table.
+- I had two human checks done by my reviewer and read the results.
+- I read the case study section by section.
+- I looked at and approved each draft before it went into the repo.
+- I read every question and all 9 patients one by one. I decided how the evaluation is scored.
+- I looked at the interval rule engine tests and the safety screen tests.
+- I re-ran five of the 4b checks myself and all of them matched: the question counts (51, 19, 32 and 8), the 14 guideline rows, the 9 patients, the lockout after 3 failed tries, and the token counts of the three real runs. I also opened the Q023 row in the first report and read the reply.
+- I opened the repository while logged out of GitHub to make sure it can be seen.
+
+### What I did not check
+
+- Whether the interval rows, the 911 wording and the emergency patterns are clinically right. No clinician has confirmed them.
+- Whether replies would feel falsely reassuring to real people, beyond one reviewer. I could go further and have more people look.
+- The front-end code, such as the HTML and CSS. I only looked at what the application looks like.
+- All of the backend Java code, and every backend test. I have looked at the interval rule engine tests and the safety screen tests, but not at every backend test.
+- I did not re-run the results table, the detector precision and recall, or the test counts myself. I relied on the scripts and on Claude's runs for them.
+
+### Who wrote what
+
+Claude wrote most of the code and the drafts, and I approved them.
+
+### No number was invented
+
+Every number in this project comes from a run, a script, a made-up record or a named published guideline, or it is labeled in the attestation table as a judgment that is mine or my reviewer's.
+
+Signed: ______________________________
+
+Date: ______________________________

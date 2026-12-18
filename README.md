@@ -132,6 +132,7 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 - The model name and version were not recorded; reports say "account default model".
 - The interval rows, the 911 wording, the added emergency patterns, and questions Q008 and Q010 have not been confirmed by a clinician.
 - A caution line for callers who describe symptoms is planned and not built.
+- `npm install` in the frontend reports 6 audit warnings (3 critical, 1 high, 2 moderate), all in development tools: `vitest`, `vite`, `esbuild`, `tinypool` and `ws`. `npm audit --omit=dev` reports 0, so nothing the app ships is affected. I did not upgrade them before submitting, because a change to the test tooling could break the tests and CI. I plan to do it afterwards with the frontend tests, the build and CI as the check.
 - 51 questions, only 8 of them traps. The 9 real runs on 2026-12-16 and 2026-12-17 repeat the same questions (in three groups of three, with the emergency screen changing between groups). They show run-to-run variation, not new coverage. The table's three runs were within about 15 minutes on one machine.
 
 ## Status
