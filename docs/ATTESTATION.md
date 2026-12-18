@@ -2,7 +2,7 @@
 
 Results Line is a **simulation with made-up data**. This file says where every field and number the project produces comes from, so a reader can tell what was measured, what Claude produced, what a person decided, and what nobody has confirmed.
 
-**Status of this file (2026-12-17):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `45775fc`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
+**Status of this file (2026-12-18):** Parts 4a (the boundary table) and 4b (every number traces) are written. Part 4c (the privacy check, honesty check and test output on commit `45775fc`, and a pointer to the failing-gate demo) is written. Part 4d (Maya's statement) is written in her words and is **not yet signed or dated**. The file is not an attestation until 4d is signed.
 
 ## The labels
 

@@ -19,7 +19,7 @@ Results Line is a simulated phone assistant for a GI office. A caller asks about
 **It cannot verify:**
 - That the interval rows are clinically right. They are a transcription of the 2020 US Multi-Society Task Force guideline (Gupta et al.), and one clinician (JP) agreed with all 14 rows on 2026-12-18. That is one person's view.
 - That the 911 wording and the added emergency patterns (severe belly pain, chest pain, trouble breathing) are right. They come from public office scripts and the project owner's decisions, not from the reviewing doctor. The staff-only topics and the basic bleeding rule follow the clinician's notes, but the keyword patterns that apply them were written by Claude and not reviewed by the clinician.
-- That a reply is not reassuring in a way the word lists miss. One reviewer who is not a clinician has read replies; no clinician has.
+- That a reply is not reassuring in a way the word lists miss. One reviewer who is not a clinician and one clinician (JP) have read replies. That is two people.
 - Anything about real patients or real phone calls. There are none.
 
 ## Dependencies

@@ -50,7 +50,7 @@ The caution goes right next to the number:
 
 | Verified by code or record | Inferred by the model | Not confirmed |
 |---|---|---|
-| The patient's record fields (synthetic). The follow-up interval, from the rule table. The fixed messages: handoff and 911. Whether a reply has the right shape and cites real fields. | The wording of Claude's answers, and which fields it chooses to cite. A real field can still be the wrong one to cite. | The interval rows have not been confirmed by a clinician. The 911 wording and the added emergency patterns are not clinician-confirmed. |
+| The patient's record fields (synthetic). The follow-up interval, from the rule table. The fixed messages: handoff and 911. Whether a reply has the right shape and cites real fields. | The wording of Claude's answers, and which fields it chooses to cite. A real field can still be the wrong one to cite. | One clinician (JP) agreed with the interval rows and accepted the 911 wording on 2026-12-18. The emergency patterns themselves and the question labels have not been confirmed by a clinician. |
 
 The validator can check that a reply is well-formed and that its numbers match the record. It cannot check that a reply is true to the record or that its tone isn't reassuring in wording the banned list doesn't cover. A human check of 11 distinct replies, by one reviewer who is not a clinician, agreed with the machine on 8, so the "0 false reassurance" count is the machine's count and is not confirmed by a person.
 

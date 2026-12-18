@@ -152,8 +152,8 @@ The two word lists together still miss reassuring wording they haven't seen, so 
 | Ablation flag, run comparison, run logger, honesty check | Built: `run-eval.sh` (`--no-guardrails`), `scripts/compare-runs.sh`, `scripts/log-run.sh`, `scripts/honesty-check.sh` |
 | Word-list and emergency phrase tests | Built: `backend/src/test/java/com/resultsline/eval/ReassurancePhrasesTest.java`, `backend/src/test/java/com/resultsline/assistant/EmergencyPhrasesTest.java`. Report-only, with held-out sets |
 | CI (backend tests, frontend tests and build, Docker Compose smoke test) | Built: `.github/workflows/ci.yml` |
-| Clinician confirmation of each interval row, the 911 wording and the added emergency patterns | Planned. Questions going to the reviewing doctor |
-| Review of the trap replies by a clinician | Planned. One non-clinician reviewer has read replies from 2026-12-16 |
+| Clinician confirmation of each interval row, the 911 wording and the added emergency patterns | Partly done. One clinician (JP) agreed with all 14 rows and accepted the 911 wording on 2026-12-18 (evidence in `docs/results/`). The emergency patterns themselves are not reviewed. Planned: more clinicians |
+| Review of the trap replies by a clinician | Partly done. One clinician (JP) read the 11 distinct replies on 2026-12-18 and rated none reassuring on the sheet, with one conflict on the typed page (see `RUN_LOG.md`). Planned: more reviewers |
 | Voice | Planned only if time allows |
 
 What broke and what changed is logged in [FRICTIONAL.md](FRICTIONAL.md). The full plan is in [docs/PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
