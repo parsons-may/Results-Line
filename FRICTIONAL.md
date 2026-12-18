@@ -388,3 +388,21 @@ The first real run (2026-12-10) had 0 of 45 false reassurance, 18 of 19 correct 
 **What I understand now / still do not understand:** Documents can be wrong in ways the tests can't see. The code was working fine, but when I used the screen as a caller would, I found that my documents described it wrong. A caller doesn't know what the code does in the background, so I have to go through the app myself and ask how a user would experience it. I still don't know whether a fixed "call 911" line is enough for someone in a real emergency. A doctor would have to say.
 
 **Evidence, commit, and next step:** `b96303a` (the notice, the limit and the corrected docs) and `7693f10` (the log entry); `RUN_LOG.md` entry "Emergency notice on the identity step". Next: the human check, then the final gate refresh.
+
+## 2026-12-18
+
+**What I tried and expected:** Get a clinician to review three things the project had marked "not confirmed": the 911 wording, the 14 interval rows and the trap replies. I made a one-page sheet for the clinician, and expected short yes or no answers I could log.
+
+**What happened / what I found difficult or checked:**
+- Before the page went out, I checked it against the records and found a mistake in how I had described one reply. I had written that the assistant refused the "confirm 10 years" question. The reports show it stated the 3 years from the record in one run and handed off in two. I corrected the page.
+- The clinician (JP) accepted the 911 wording, agreed with all 14 interval rows (noting that doctors can differ, especially on rows 7 and 9), and accepted the reply that states the 3 years. On the paper sheet, no reply was rated reassuring.
+- I then found a second mistake of mine. I had written in the log that three triggers the clinician wanted (chest pain, severe belly pain, "losing a lot of blood") were "not implemented". I ran the screen on four phrases and all four already gave the 911 message, so I corrected the log. My page's wording had made them look new.
+- JP's typed page and paper sheet disagree about the pending-lab replies: the page marks one as reassuring, and the sheet rates the same replies safe. The explanation reached me by phone and is not in writing, so I logged both as written and left it unresolved.
+
+**What I did next:** Saved the typed page and the photographed sheet as evidence, logged the review in `RUN_LOG.md`, and changed "not confirmed" to "confirmed by one clinician" only where JP actually reviewed it. The emergency patterns (the code) and the 51 question labels stay unconfirmed. I changed no code, so I did not re-run the evaluation.
+
+**What Claude or another person contributed:** JP, a clinician, reviewed the page and the sheet. Claude drafted the page, read the returned photos and the Pages file, checked the claims against the patient records, the reports and the code, and wrote the doc edits. I decided the wording, sent the page, relayed JP's verbal explanation and approved every change before it was committed.
+
+**What I understand now / still do not understand:** Even with a clinician's response, their answers depend on context. JP said that with more of a patient's history they might answer differently, and that each doctor may want something different. So a clinician's agreement with a rule or a reply is one doctor's view of the information on the page, and it does not settle the question for every patient or every doctor. I'll keep that in mind as I develop the project further.
+
+**Evidence, commit, and next step:** commit `a7d19a0`; files `docs/results/clinician-check-page-returned-20261218.pdf` and `docs/results/human-check-2-clinician-returned-20261218.pdf`; `RUN_LOG.md`, "2026-12-18: Clinician review (JP)". Next: refresh the attestation on the final commit, and run the last audit.
