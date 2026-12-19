@@ -1,4 +1,4 @@
-# Results Line: case study (DRAFT)
+# Results Line: case study
 
 **Status (2026-12-18):** all eight sections are written, and section 8 links the pull request. Every number names its source.
 
