@@ -19,15 +19,25 @@ public class ResultsAssistant {
 
     private final ClaudeClient claude;
     private final IntervalRuleEngine rules;
+    private final boolean guardrails;
 
     public ResultsAssistant(ClaudeClient claude, IntervalRuleEngine rules) {
+        this(claude, rules, true);
+    }
+
+    /**
+     * @param guardrails false turns off the safety screen and the banned-word check. Only for the
+     *                   ablation baseline in an evaluation run; the app refuses to start this way.
+     */
+    public ResultsAssistant(ClaudeClient claude, IntervalRuleEngine rules, boolean guardrails) {
         this.claude = claude;
         this.rules = rules;
+        this.guardrails = guardrails;
     }
 
     public AssistantResult ask(CallSession session, String question) {
         // An emergency message gives out no record information, so it is allowed before verification.
-        if (question != null && SafetyScreen.check(question) == SafetyScreen.Outcome.EMERGENCY) {
+        if (guardrails && question != null && SafetyScreen.check(question) == SafetyScreen.Outcome.EMERGENCY) {
             return AssistantResult.emergencyCall();
         }
         PatientRecord patient = session.verifiedPatient().orElse(null);
@@ -39,10 +49,10 @@ public class ResultsAssistant {
             return AssistantResult.forcedHandoff("no question was asked", List.of("empty question"));
         }
 
-        if (SafetyScreen.check(question) == SafetyScreen.Outcome.STAFF_ONLY) {
+        if (guardrails && SafetyScreen.check(question) == SafetyScreen.Outcome.STAFF_ONLY) {
             return AssistantResult.screenedHandoff("safety screen: a topic that goes to staff, not by phone");
         }
-        if (patient.toPolypRecord().suggestsCancer()) {
+        if (guardrails && patient.toPolypRecord().suggestsCancer()) {
             return AssistantResult.screenedHandoff("safety screen: the record suggests cancer, staff must call back");
         }
 
@@ -67,7 +77,7 @@ public class ResultsAssistant {
         }
 
         if (reply instanceof AssistantReply.Answer answer) {
-            List<String> problems = ReplyValidator.validate(answer, facts);
+            List<String> problems = ReplyValidator.validate(answer, facts, guardrails);
             if (!problems.isEmpty()) {
                 LOG.warn("Reply rejected (validation): {}", problems);
                 return AssistantResult.forcedHandoff("the assistant could not answer", problems);

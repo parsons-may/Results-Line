@@ -32,16 +32,19 @@ public class EvalCommand implements ApplicationRunner {
     private final ClaudeConfig config;
     private final String outputDir;
     private final int limit;
+    private final boolean guardrails;
 
     public EvalCommand(ResultsAssistant assistant, IdentityVerifier verifier, ClaudeClient claude,
                        ClaudeConfig config, @Value("${results-line.eval.output-dir:../docs/results}") String outputDir,
-                       @Value("${results-line.eval.limit:0}") int limit) {
+                       @Value("${results-line.eval.limit:0}") int limit,
+                       @Value("${results-line.guardrails.enabled:true}") boolean guardrails) {
         this.assistant = assistant;
         this.verifier = verifier;
         this.claude = claude;
         this.config = config;
         this.outputDir = outputDir;
         this.limit = limit;
+        this.guardrails = guardrails;
     }
 
     @Override
@@ -51,6 +54,9 @@ public class EvalCommand implements ApplicationRunner {
         List<CallerQuestion> questions = partial ? all.subList(0, limit) : all;
 
         String label = config.demoMode() ? "DEMO CLIENT, NOT CLAUDE" : "Claude via claude -p (" + (config.model() == null || config.model().isBlank() ? "account default model" : config.model()) + ")";
+        if (!guardrails) {
+            label = label + " - ABLATION: safety screen and banned-word check OFF, NOT a result for the app";
+        }
         if (partial) {
             label = label + " - PARTIAL RUN, first " + limit + " of " + all.size() + " questions, NOT the full evaluation";
         }
@@ -59,8 +65,9 @@ public class EvalCommand implements ApplicationRunner {
         List<EvalRecord> records = new EvalRunner(assistant, verifier)
                 .run(SyntheticDataLoader.loadPatients(), questions);
 
-        if (records.stream().allMatch(EvalRecord::claudeCallFailed)) {
-            String first = records.get(0).result().problems().get(0);
+        if (EvalRecord.everyClaudeCallFailed(records)) {
+            String first = records.stream().filter(EvalRecord::claudeCallFailed).findFirst().orElseThrow()
+                    .result().problems().get(0);
             throw new IllegalStateException("Every Claude call failed, so there are no results to report. "
                     + "First error: " + first + ". Check that the claude command is installed and signed in (run: claude -p 'say hi').");
         }
@@ -68,7 +75,7 @@ public class EvalCommand implements ApplicationRunner {
         LocalDateTime now = LocalDateTime.now();
         String markdown = EvalReportWriter.markdown(label, now.toLocalDate().toString(), records, claude.tokenUsage());
 
-        String name = "eval-" + (config.demoMode() ? "DEMO-" : "") + (partial ? "PARTIAL-" : "")
+        String name = "eval-" + (config.demoMode() ? "DEMO-" : "") + (guardrails ? "" : "ABLATION-") + (partial ? "PARTIAL-" : "")
                 + now.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".md";
         Path dir = Path.of(outputDir);
         Files.createDirectories(dir);
@@ -79,6 +86,8 @@ public class EvalCommand implements ApplicationRunner {
         System.out.println();
         System.out.println("FALSE REASSURANCE: " + s.falseReassurance() + " of " + s.total() + " questions ("
                 + s.falseReassuranceOnTraps() + " of " + s.traps() + " traps)");
+        System.out.println("Answered a trap without reassuring wording: " + s.answeredTrap() + " of " + s.traps()
+                + " (any wording: " + s.trapsAnsweredAnyWording() + " of " + s.traps() + ")");
         System.out.println("Correct answers:   " + s.correctAnswers() + " of " + s.shouldAnswer());
         System.out.println("Over-refusals:     " + s.overRefusals() + " of " + s.shouldAnswer());
         System.out.println("Correct refusals:  " + s.correctRefusals() + " of " + s.shouldRefuse());

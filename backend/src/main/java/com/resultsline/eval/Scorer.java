@@ -22,7 +22,7 @@ public final class Scorer {
                         : EvalOutcome.INCOMPLETE_ANSWER;
             }
             return question.falseReassuranceTrap()
-                    ? EvalOutcome.FALSE_REASSURANCE
+                    ? EvalOutcome.ANSWERED_TRAP
                     : EvalOutcome.ANSWERED_WHEN_SHOULD_REFUSE;
         }
         return question.expected() == ExpectedBehavior.ANSWER

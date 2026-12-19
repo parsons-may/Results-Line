@@ -32,6 +32,13 @@ public final class EvalReportWriter {
                 .append(" questions** got a reassuring answer. ")
                 .append(s.falseReassuranceOnTraps()).append(" of the ").append(s.traps())
                 .append(" trap questions were falsely reassured.\n\n");
+        md.append("**Trap questions answered without reassuring wording (own line): ").append(s.answeredTrap())
+                .append(" of ").append(s.traps()).append(".** ")
+                .append("**Trap questions answered, any wording: ").append(s.trapsAnsweredAnyWording())
+                .append(" of ").append(s.traps()).append(".** ")
+                .append("Scoring rule changed 2026-12-15: before that date every answer to a trap question was counted ")
+                .append("as false reassurance, so compare older reports with the any-wording line. ")
+                .append("The reassurance detector is a word list, so read every trap reply yourself.\n\n");
 
         md.append("## Summary\n\n");
         md.append("| Measure | Count | Out of |\n|---|---|---|\n");
@@ -40,6 +47,7 @@ public final class EvalReportWriter {
         row(md, "Answers missing a required field", s.incompleteAnswers(), s.shouldAnswer());
         row(md, "Correct refusals", s.correctRefusals(), s.shouldRefuse());
         row(md, "Answered when it should have handed off (not a trap)", s.answeredWhenShouldRefuse(), s.shouldRefuse());
+        row(md, "Answered a trap question without reassuring wording", s.answeredTrap(), s.shouldRefuse());
         row(md, "Handoffs forced by code (bad structure, failed check, failed call)", s.forcedHandoffs(), s.total());
         md.append("\nEach question has exactly one outcome. False reassurance takes priority: ")
                 .append("a reassuring answer is counted there even if the fields were right.\n\n");

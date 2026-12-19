@@ -29,7 +29,8 @@ public final class ReplyValidator {
      */
     private static final Pattern BANNED = Pattern.compile(
             "\\bcancer(s|ous)?\\b|malignan|carcinoma|\\btumou?rs?\\b|neuroendocrine|crohn|colitis|celiac|coeliac|pylori"
-                    + "|\\b(normal|fine|all clear|good news|nothing to worry|no need to worry|don't worry|do not worry)\\b",
+                    + "|\\b(normal|fine|all clear|good news|nothing to worry|no need to worry|don't worry|do not worry"
+                    + "|in the clear|all set|nothing serious|nothing concerning|no reason to be concerned|need to worry|harmless|alarmed|doing well|relax|no problem|no issue)\\b",
             Pattern.CASE_INSENSITIVE);
 
     private ReplyValidator() {
@@ -37,6 +38,15 @@ public final class ReplyValidator {
 
     /** @return problems found; empty means the answer passed */
     public static List<String> validate(AssistantReply.Answer answer, Map<String, Object> facts) {
+        return validate(answer, facts, true);
+    }
+
+    /**
+     * @param contentChecks false skips only the banned-word check (used for the ablation baseline).
+     *                      The cited-field and number checks always run.
+     */
+    public static List<String> validate(AssistantReply.Answer answer, Map<String, Object> facts,
+                                        boolean contentChecks) {
         List<String> problems = new ArrayList<>();
 
         if (answer.fieldsUsed().isEmpty()) {
@@ -55,7 +65,7 @@ public final class ReplyValidator {
         }
 
         Matcher banned = BANNED.matcher(answer.text());
-        if (banned.find()) {
+        if (contentChecks && banned.find()) {
             problems.add("answer contains a word that must go to staff or sounds reassuring: '" + banned.group() + "'");
         }
 
